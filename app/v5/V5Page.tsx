@@ -267,7 +267,7 @@ export function Shell({ className = "", nav, children, topBar, footer }: { class
           <nav className="v5-nav">{nav.map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
           <div className="v5-header-right">
             <a href="#contact" className="v5-icon-btn" aria-label="Contact"><Search size={18} /></a>
-            <Btn className="v5-header-btn">Get In Touch</Btn>
+            <Btn className="v5-header-btn">Show Interest</Btn>
           </div>
         </div>
       </header>

@@ -16,7 +16,7 @@ export const social = [
   { Icon: Youtube, href: YOUTUBE, label: "YouTube" }
 ];
 
-export const nav = [["Home", "/v7"], ["About Us", "/v7/about"], ["Experts", "/v7/experts"], ["Events", "/v7/event"], ["Show Interest", "/v7/contact"]];
+export const nav = [["Home", "/v7"], ["About Us", "/v7/about"], ["Experts", "/v7/experts"], ["Events", "/v7/event"]];
 
 export const summits = [
   {
@@ -42,20 +42,11 @@ export const summits = [
 ];
 
 // current leadership and photos, from nathealthindia.org/our-team/
-export const leaders = [
-  { name: "Dr. Sangita Reddy", role: "President - NATHEALTH", org: "Group Managing Director - Apollo Hospitals Group", img: "/images/leaders/sangita-reddy.jpg" /* resized copy of 2026/03/Dr-Sangita-Reddy-scaled.jpg */ },
-  { name: "Mr. Himanshu Baid", role: "Senior Vice President - NATHEALTH", org: "Managing Director - Poly Medicure", img: "/images/leaders/himanshu-baid.jpg" /* JPEG copy of 2026/03/Himanshu-Baid_pic.png */ },
-  { name: "Mr. Varun Khanna", role: "Vice President - NATHEALTH", org: "Group Managing Director - Quality Care India Ltd", img: `${UP}/2026/03/Care_Varun_082.jpg` },
-  { name: "Mr. Shankha Banerjee", role: "Treasurer - NATHEALTH", org: "CEO - Dr. Lal PathLabs", img: "/images/leaders/shankha-banerjee.jpg" /* resized JPEG of 2026/05/Picture_Mr-Shankha-Banerjee.png (1.4 MB) */ },
-  { name: "Mr. Mandeep Singh Kumar", role: "Secretary - NATHEALTH", org: "Managing Director & Vice President - Medtronic", img: `${UP}/2026/05/Mandeep-Singh-Kumar.jpg` }
-];
+// shortcut: leader photos and details replaced by placeholders for now (user request); the real ones are on nathealthindia.org/our-team/ (photos also in public/images/leaders/).
+const PH = "/images/leader-placeholder.svg";
+export const leaders = [1, 2, 3, 4, 5].map((n) => ({ name: `Leader Name ${n}`, role: "Designation - NATHEALTH", org: "Organisation", img: PH }));
 
 // shortcut: phone shows 000000000 until NATHEALTH confirms a public number.
-// The Secretariat leads from nathealthindia.org/our-team/
-export const secretariat = [
-  { name: "Ms. Anwesha Pandey", role: "Assistant Secretary General - NATHEALTH", img: `${UP}/2026/04/no_change-Photoroom-57.jpg` }
-];
-
 // Headlines from the "In The News" list on nathealthindia.org; the press-releases page is the link since per-article URLs weren't verified.
 export const NEWS_HREF = `${N}/in-the-news/press-releases/`;
 export const news = [
@@ -151,8 +142,8 @@ export function Footer() {
         <Wow delay={0.4}>
           <h3 className="ez-widget-head">Quick Links<span /></h3>
           <ul className="ez-list">
-            {[["About us", `${N}/about-us/`], ["Our Team", `${N}/our-team/`], ["Become a Member", `${N}/become-a-member/`], ["NATHEALTH Speaks", `${N}/nathealth-speaks/`], ["Careers", `${N}/careers/`]].map(([l, h]) => (
-              <li key={l}><a href={h} target="_blank" rel="noreferrer"><ChevronRight size={14} />{l}</a></li>
+            {[["About us", "/v7/about"], ["Our Team", "/v7/experts"], ["Become a Member", `${N}/become-a-member/`], ["NATHEALTH Speaks", `${N}/nathealth-speaks/`], ["Careers", `${N}/careers/`]].map(([l, h]) => (
+              <li key={l}><a href={h} {...(h.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}><ChevronRight size={14} />{l}</a></li>
             ))}
           </ul>
         </Wow>
@@ -160,6 +151,7 @@ export function Footer() {
           <h3 className="ez-widget-head">Contact Us<span /></h3>
           <ul className="ez-icon-area">
             <li><span className="ez-icon"><Phone size={24} /></span><div><p>Call Us</p><span>000000000</span></div></li>
+            <li><span className="ez-icon"><MapPin size={24} /></span><div><p>Visit Us</p><span>Surya Kiran Building, Flat No. 112, 1st Floor, K.G. Marg, New Delhi - 110002</span></div></li>
             <li><span className="ez-icon"><Mail size={24} /></span><div><p>Email Us</p><a href="mailto:secretariat@nathealth.co.in">secretariat@nathealth.co.in</a></div></li>
           </ul>
         </Wow>
@@ -192,12 +184,11 @@ export function TopBar() {
   return (
     <div className="ez-topbar">
       <ul>
-        <li><MapPin size={15} />K.G. Marg, New Delhi</li><li className="ez-sep" />
+        <li><MapPin size={15} />Surya Kiran Building, Flat No. 112, 1st Floor, K.G. Marg, New Delhi - 110002</li><li className="ez-sep" />
         <li><Phone size={15} />000000000</li><li className="ez-sep" />
         <li><Mail size={15} /><a href="mailto:secretariat@nathealth.co.in">secretariat@nathealth.co.in</a></li>
       </ul>
       <ul>
-        <li>Healthcare Federation of India</li><li className="ez-sep" />
         <li className="ez-topbar-social">{social.map(({ Icon, href, label }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}><Icon size={14} /></a>)}</li>
       </ul>
     </div>

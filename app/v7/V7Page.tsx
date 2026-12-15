@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Building2, CalendarDays, Check, Clock, Facebook, Globe, HeartPulse, Linkedin, MapPin, Mic, MonitorSmartphone, Phone, Plus, Rocket, Target, UserRound, Users } from "lucide-react";
 import { Counter, InlineVideo, SUMMIT_VIDEO, IMG, ImgReveal, Wow } from "../v5/V5Page";
-import { BrandSlider, N, NEWS_HREF, Parallax, SecTitle, ThemeBtn, V7Frame, leaders, news, secretariat, social, summits } from "./shared";
+import { BrandSlider, N, NEWS_HREF, Parallax, SecTitle, ThemeBtn, V7Frame, leaders, news, social, summits } from "./shared";
 
 // /v7: the Evenza home page (nayonacademy.com/html/evenzax), section for section, rebuilt in our own code with NATHEALTH content.
 // Content and every outbound link come from nathealthindia.org (home, about-us, etn/annual-summit-2023/2024/2025). See docs/context/nathealth-v7.md.
@@ -93,7 +93,7 @@ export default function V7Page() {
             </Wow>
             <Wow delay={0.7}><p className="ez-about-text-2">Our vision: be the credible and unified voice of the healthcare ecosystem in improving access and quality of healthcare.</p></Wow>
             <Wow delay={0.9} className="ez-about-bottom">
-              <ThemeBtn href={`${N}/about-us/`}>About Us</ThemeBtn>
+              <ThemeBtn href="/v7/about">About Us</ThemeBtn>
               <div className="ez-client-phn">
                 <span className="ez-client-avatar"><span className="ez-phone-icon"><Phone size={22} fill="currentColor" /></span></span>
                 <span><p>Call Us:</p><strong>000000000</strong></span>
@@ -173,7 +173,7 @@ export default function V7Page() {
             </div>
           </div>
           <div className="ez-team-more">
-            {[...leaders.slice(3), ...secretariat].map((l, i) => (
+            {leaders.slice(3).map((l, i) => (
               <Wow key={l.name} delay={0.3 + 0.2 * i} className="ez-team-thumb">
                 <img src={l.img} alt="" /><img src={l.img} alt={l.name} />
                 <ul className="ez-team-icons">{social.slice(0, 3).map(({ Icon, href, label }) => <li key={label}><a href={href} target="_blank" rel="noreferrer" aria-label={`NATHEALTH on ${label}`}><Icon size={15} /></a></li>)}</ul>
@@ -247,7 +247,7 @@ export default function V7Page() {
                 <div className="ez-pricing-header"><h3>{p.name}</h3><p>What NATHEALTH delivers</p></div>
                 <h4>WHAT WE STAND FOR</h4>
                 <ul>{p.points.map((pt) => <li key={pt}><Check size={16} />{pt}</li>)}</ul>
-                <ThemeBtn href={`${N}/about-us/`}>Read More</ThemeBtn>
+                <ThemeBtn href="/v7/about">Read More</ThemeBtn>
               </Wow>
             ))}
           </div>

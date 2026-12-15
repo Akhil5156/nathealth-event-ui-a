@@ -9,7 +9,7 @@ import { Breadcrumb, SecTitle, V7Frame, social } from "../shared";
 const EMAIL = "secretariat@nathealth.co.in";
 const ADDRESS = "Surya Kiran Building, Flat No. 112, 1st Floor, K.G. Marg, New Delhi - 110002";
 // The site has no map embed; this is Google Maps' keyless embed searched for the communication address above.
-const MAP = `https://maps.google.com/maps?q=${encodeURIComponent("Surya Kiran Building, K.G. Marg, New Delhi 110002")}&z=16&output=embed`;
+const MAP = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&z=16&output=embed`;
 
 // shortcut: no form backend, so Send opens the visitor's mail app with the message to the secretariat; wire a backend before launch.
 function send(e: React.FormEvent<HTMLFormElement>) {
@@ -29,7 +29,7 @@ export default function ContactPage() {
       <section className="ez-section">
         <div className="ez-container ez-location">
           <div className="ez-location-left">
-            <SecTitle sub="Get In Touch" title="Contact NATHEALTH For Any Help" />
+            <SecTitle sub="Show Your Interest" title="Contact NATHEALTH For Any Help" />
             <Wow delay={0.3}><p className="ez-mt">Questions about membership, our summits or our work with policy makers? Write to the NATHEALTH secretariat or call us.</p></Wow>
             <div className="ez-contact-list">
               <ul>
@@ -41,7 +41,6 @@ export default function ContactPage() {
                 <li><Wow><span>Our Email:</span><p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p></Wow></li>
               </ul>
             </div>
-            <Wow delay={0.2}><p className="ez-reg-address"><span>Registration Address:</span> 1005, Roots Tower, Plot No. 7, Laxmi Nagar District Centre, Delhi - 110092</p></Wow>
           </div>
           <Wow delay={0.3} className="ez-map">
             <iframe src={MAP} title="Map of the NATHEALTH office, K.G. Marg, New Delhi" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />

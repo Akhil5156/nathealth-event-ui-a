@@ -1,11 +1,10 @@
 "use client";
 
 import { Wow } from "../../v5/V5Page";
-import { Breadcrumb, N, SecTitle, ThemeBtn, V7Frame, leaders, secretariat, social } from "../shared";
+import { Breadcrumb, N, SecTitle, ThemeBtn, V7Frame, leaders, social } from "../shared";
 
-// /v7/experts: the leadership team and secretariat from nathealthindia.org/our-team/.
+// /v7/experts: the leadership team from nathealthindia.org/our-team/.
 export default function ExpertsPage() {
-  const people = [...leaders, ...secretariat.map((s) => ({ ...s, org: "" }))];
   return (
     <V7Frame inner>
       <Breadcrumb title="Experts" img="speaker" />
@@ -14,7 +13,7 @@ export default function ExpertsPage() {
         <div className="ez-container">
           <div className="ez-center"><SecTitle sub="The Leadership Team" title="Leaders From Every Facet of Healthcare" /></div>
           <div className="ez-team3-grid ez-experts-grid">
-            {people.map((l, i) => (
+            {leaders.map((l, i) => (
               <Wow key={l.name} delay={0.1 * (i + 1)} className="ez-team3">
                 <div className="ez-team3-thumb">
                   <img src={l.img} alt="" /><img src={l.img} alt={l.name} />

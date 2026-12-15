@@ -37,17 +37,34 @@
 .v7 .v5-header { padding: 0; }
 .ez-topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
 .ez-topbar ul { display: flex; align-items: center; gap: 30px; }
-.ez-topbar li { display: flex; align-items: center; gap: 10px; color: #fff; }
+.ez-topbar li { display: flex; align-items: center; gap: 10px; color: #fff; white-space: nowrap; font-size: 15px; }
+.ez-topbar svg { flex: none; }
 .ez-topbar a { color: #fff !important; }
 .ez-topbar .ez-sep { width: 1px; height: 20px; border: 1px solid #fff; opacity: .2; padding: 0; }
 .ez-topbar-social { gap: 12px !important; }
 .ez-topbar-social a:hover { color: var(--theme) !important; }
+@media (max-width: 1399px) { .ez-topbar ul { gap: 18px; } .ez-topbar li { font-size: 14px; } }
 .v7 .v5-header-bar { padding: 25px 30px; }
 .v7 .v5-header.sticky .v5-header-bar { padding: 15px 0; }
 .v7 .v5-icon-btn { width: 55px; height: 55px; background: transparent !important; border: 1px solid #D8DDE1; }
 .v7 .v5-icon-btn:hover { color: var(--theme); border-color: var(--theme); }
 .v7 .v5-top { background: transparent; border: 1px solid var(--theme); color: var(--theme); }
 .v7 .v5-header-btn { padding: 22px 35px; }
+
+/* event gallery (evenzax/gallery.html, gallery-section-2) */
+.ez-gallery2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ez-gallery2-thumb { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 30px; overflow: hidden; background: none; cursor: pointer; aspect-ratio: 4 / 3; }
+.ez-gallery2-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 30px; display: block; }
+.ez-gallery2-thumb::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 30px; background: linear-gradient(99.96deg, rgba(37,99,235,.87) 0.93%, rgba(226,30,38,.87) 100%); transform: scale(.7); opacity: 0; visibility: hidden; transition: .5s; }
+.ez-gallery2-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; color: #fff; opacity: 0; transition: all .4s ease-in-out; }
+.ez-gallery2-thumb:hover::before, .ez-gallery2-thumb:focus-visible::before { transform: none; opacity: 1; visibility: visible; }
+.ez-gallery2-thumb:hover .ez-gallery2-icon, .ez-gallery2-thumb:focus-visible .ez-gallery2-icon { opacity: 1; }
+.ez-lightbox { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 40px; background: rgba(0,13,68,.9); cursor: zoom-out; }
+.ez-lightbox img { max-width: min(1100px, 100%); max-height: 85vh; border-radius: 20px; cursor: default; }
+.ez-lightbox-close { position: absolute; top: 24px; right: 24px; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: none; color: #fff; cursor: pointer; }
+.ez-lightbox-close:hover { background: var(--accent); border-color: var(--accent); }
+@media (max-width: 1199px) { .ez-gallery2 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 767px) { .ez-gallery2 { grid-template-columns: 1fr; } }
 
 /* inner pages: transparent header over the breadcrumb with a hairline, as on evenzax/about.html */
 .v7-inner .v5-header:not(.sticky) .v5-header-bar { background: transparent; box-shadow: none; border-radius: 0; padding: 25px 0; border-bottom: 1px solid rgba(255,255,255,.2); }
@@ -331,6 +348,7 @@
 .ez-icon-area p { color: #fff; margin-bottom: 5px !important; }
 .ez-icon-area a { color: #fff !important; font-size: 18px; font-weight: 600; word-break: break-all; }
 .ez-icon-area a:hover { color: var(--theme) !important; }
+.ez-icon-area span:not(.ez-icon) { color: #fff; font-size: 15px; line-height: 1.5; }
 .ez-recent li { display: flex; align-items: center; gap: 20px; }
 .ez-recent li:not(:last-child) { margin-bottom: 30px; }
 .ez-recent img { flex: none; width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
@@ -495,7 +513,7 @@
 /* about: team circles (team-box-items-3) */
 .ez-team3-grid.ez-experts-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 80px; padding: 0 80px; }
 @media (max-width: 767px) { .ez-team3-grid.ez-experts-grid { grid-template-columns: 1fr 1fr; gap: 24px; padding: 0; } }
-.ez-team-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+.ez-team-more { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 24px; }
 @media (max-width: 767px) { .ez-team-more { grid-template-columns: 1fr; } }
 .ez-team3-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-bottom: 50px; }
 .ez-team3 { margin-top: 30px; text-align: center; }
