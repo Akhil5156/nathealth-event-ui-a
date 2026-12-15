@@ -1,10 +1,10 @@
 "use client";
 
-import { Award, Gavel, Landmark, Lightbulb, MapPinned, Network, Users } from "lucide-react";
+import { Award, Facebook, Gavel, Landmark, Lightbulb, Linkedin, MapPinned, Network, Users } from "lucide-react";
 import { ImgReveal, Wow } from "../../v5/V5Page";
-import { art, lineup } from "../data";
+import { art, leaders, lineup } from "../data";
 import { SpeakerCard } from "../sections/SpeakerCard";
-import { BrandSlider, Breadcrumb, N, SecTitle, ThemeBtn, V7Frame } from "../shared";
+import { BrandSlider, Breadcrumb, N, SecTitle, ThemeBtn, V7Frame, social } from "../shared";
 
 // /v7/about: the Evenza about page (evenzax/about.html), section for section, with text from nathealthindia.org
 // about-us and become-a-member.
@@ -15,6 +15,17 @@ const milestones = [
   { year: "2023", Icon: MapPinned, title: "Regional Roadshows" },
   { year: "2026", Icon: Award, title: "12th Annual Summit" }
 ];
+
+const TEAM = `${N}/our-team/`;
+
+// Photo card with the name plate; hover zooms the photo inside the frame.
+const LeaderCard = ({ leader, delay }: { leader: (typeof leaders)[number]; delay: number }) => (
+  <Wow delay={delay} className="ez-team-thumb">
+    <img src={leader.img} alt={leader.name} />
+    <ul className={`ez-team-icons ${leader.whiteIcons ? "on-dark" : ""}`}>{social.slice(0, 3).map(({ Icon, href, label }) => <li key={label}><a href={href} target="_blank" rel="noreferrer" aria-label={`NATHEALTH on ${label}`}><Icon size={15} /></a></li>)}</ul>
+    <div className="ez-team-name"><h3><a href={TEAM} target="_blank" rel="noreferrer">{leader.name}</a></h3><p>{leader.role}</p><span className="ez-team-org">{leader.org}</span></div>
+  </Wow>
+);
 
 // "Why Join?" on nathealthindia.org/become-a-member/
 const whyJoin = [
@@ -101,6 +112,32 @@ export default function AboutPage() {
             </div>
             <Wow delay={0.8}><h3 className="ez-achieve-quote">We provide quality platforms to smaller and medium healthcare providers.</h3></Wow>
             <Wow delay={0.9}><ThemeBtn className="ez-mt-btn">Show Interest</ThemeBtn></Wow>
+          </div>
+        </div>
+      </section>
+
+      {/* Team: leadership */}
+      <section className="ez-section" id="leadership">
+        <div className="ez-container">
+          <div className="ez-title-area">
+            <SecTitle sub="The Leadership Team" title="Leaders From Every Facet of Healthcare" />
+            <Wow delay={0.3}><ThemeBtn href={TEAM}>Meet The Full Team</ThemeBtn></Wow>
+          </div>
+          <div className="ez-team">
+            <Wow delay={0.3} className="ez-team-left">
+              <div className="ez-team-image"><img src={leaders[0].img} alt={leaders[0].name} /></div>
+              <div className="ez-team-content">
+                <h3><a href={TEAM} target="_blank" rel="noreferrer">{leaders[0].name}</a></h3>
+                <p>{leaders[0].role}</p>
+                <div className="ez-team-line" />
+                <span className="ez-team-org">{leaders[0].org}</span>
+                <div className="ez-team-social">
+                  <a href={social[0].href} target="_blank" rel="noreferrer" aria-label="NATHEALTH on Facebook"><Facebook size={16} /></a>
+                  <a href={social[2].href} target="_blank" rel="noreferrer" aria-label="NATHEALTH on LinkedIn" className="color-2"><Linkedin size={16} /></a>
+                </div>
+              </div>
+            </Wow>
+            <div className="ez-team-right">{leaders.slice(1).map((l, i) => <LeaderCard key={l.name} leader={l} delay={0.4 + 0.15 * i} />)}</div>
           </div>
         </div>
       </section>

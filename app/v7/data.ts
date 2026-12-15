@@ -48,6 +48,17 @@ export const sponsorTiers: { tier: string; sponsors: Sponsor[] }[] = [
 // Neutral illustrations (no real people, no event branding). Used wherever we hold no photo that truly belongs to the text beside it.
 export const art = (name: "stage" | "audience" | "panel" | "podium" | "network" | "roundtable" | "award" | "delhi" | "person") => `/images/generic/${name}.svg`;
 
+// NATHEALTH leadership team, as listed on nathealthindia.org (names, roles and photo links unchanged). The President comes first.
+const UPLOADS = `${N}/wp-content/uploads`;
+// whiteIcons: the photo is too dark or warm for the red outlined icons.
+export const leaders: { name: string; role: string; org: string; img: string; whiteIcons?: boolean }[] = [
+  { name: "Dr. Sangita Reddy", role: "President, NATHEALTH", org: "Group Managing Director, Apollo Hospitals Group", img: `${UPLOADS}/2026/03/Dr-Sangita-Reddy-scaled.jpg` },
+  { name: "Mr. Himanshu Baid", role: "Senior Vice President, NATHEALTH", org: "Managing Director, Poly Medicure", img: `${UPLOADS}/2025/03/Himanshu-Baid.jpg` },
+  { name: "Mr. Varun Khanna", role: "Vice President, NATHEALTH", org: "Managing Director & Group CEO, Aster DM Quality Care", img: `${UPLOADS}/2025/03/Varun-Khanna-Photo.jpg` },
+  { name: "Mr. Shankha Banerjee", role: "Treasurer, NATHEALTH", org: "CEO, Dr. Lal PathLabs", img: `${UPLOADS}/2026/05/Picture_Mr-Shankha-Banerjee.png`, whiteIcons: true },
+  { name: "Mr. Mandeep Singh Kumar", role: "Secretary, NATHEALTH", org: "Managing Director & Vice President, Medtronic", img: `${UPLOADS}/2026/05/Mandeep-Singh-Kumar.jpg`, whiteIcons: true }
+];
+
 // Nobody is confirmed for 2027 yet, so every profile is a placeholder. When someone is confirmed, fill in name, role, org and photo.
 export type Profile = { slug: string; group: string; label: string; kind: string; name?: string; role?: string; org?: string; photo?: string; about?: string };
 const slots = (group: string, kind: string, slug: string, n: number): Profile[] =>

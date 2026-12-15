@@ -132,9 +132,9 @@
   mask: radial-gradient(circle at 0 50%, transparent 18px, #000 19px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 18px, #000 19px) right / 51% 100% no-repeat; }
 /* the template's image wipe: a second copy blurs in from the right while the first blurs out to the left */
 .ez-service-thumb img, .ez-news-thumb img, .ez-team-image img, .ez-team-thumb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: all 500ms ease; }
-.ez-service-thumb img:first-child, .ez-news-thumb img:first-child, .ez-team-image img:first-child, .ez-team-thumb > img:first-child { z-index: 1; transform: translate(50%) scaleX(2); opacity: 0; filter: blur(10px); }
-.ez-service-box:hover .ez-service-thumb img:first-child, .ez-news-box:hover .ez-news-thumb img:first-child, .ez-team-left:hover .ez-team-image img:first-child, .ez-team-thumb:hover > img:first-child { transform: none; opacity: 1; filter: blur(0); }
-.ez-service-box:hover .ez-service-thumb img:nth-child(2), .ez-news-box:hover .ez-news-thumb img:nth-child(2), .ez-team-left:hover .ez-team-image img:nth-child(2), .ez-team-thumb:hover > img:nth-child(2) { transform: translateX(-50%) scaleX(2); opacity: 0; filter: blur(10px); }
+.ez-service-thumb img:first-child, .ez-news-thumb img:first-child { z-index: 1; transform: translate(50%) scaleX(2); opacity: 0; filter: blur(10px); }
+.ez-service-box:hover .ez-service-thumb img:first-child, .ez-news-box:hover .ez-news-thumb img:first-child { transform: none; opacity: 1; filter: blur(0); }
+.ez-service-box:hover .ez-service-thumb img:nth-child(2), .ez-news-box:hover .ez-news-thumb img:nth-child(2) { transform: translateX(-50%) scaleX(2); opacity: 0; filter: blur(10px); }
 .ez-date-item { position: absolute; top: 20px; left: 20px; z-index: 9; display: inline-flex; align-items: center; gap: 6px; padding: 10px 22px; border-radius: 50px; background: #fff; color: var(--header); font-size: 14px; line-height: 1; }
 .ez-date-item svg { color: var(--theme); }
 /* the details and "View Details" sit at the bottom, so a long title pushes nothing out of line */
@@ -158,6 +158,47 @@
 /* ---- team ---- */
 .ez-title-area { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
 .ez-title-area .ez-title { margin-bottom: 0; max-width: 640px; }
+.ez-team { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.ez-team-left { display: flex; align-items: center; gap: 30px; padding: 30px; background: #F5F7FA; border-radius: 30px 30px 150px 30px; height: 100%; box-sizing: border-box; }
+.ez-team-image { position: relative; z-index: 9; overflow: hidden; border-radius: 20px; flex: none; width: 260px; height: 300px; }
+.ez-team-image img { border-radius: 20px; object-position: top; background: #fff; }
+.ez-team-image::before { content: ""; position: absolute; inset: 13px 7px; border: 1px solid var(--theme); border-radius: 20px; z-index: 11; pointer-events: none; }
+.ez-team-content h3 { font-size: 24px !important; }
+.ez-team-content h3 a:hover { color: var(--theme); }
+.ez-team-content > p { color: var(--theme); margin-top: 5px !important; }
+.ez-team-line { width: 75px; height: 1px; background: var(--theme); margin: 13px 0 15px; }
+.ez-team-org { color: #788094; }
+.ez-team-social { display: flex; gap: 7px; margin-top: 20px; }
+.ez-team-social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent) !important; transition: .3s; }
+.ez-team-social a.color-2 { border-color: var(--theme); color: var(--theme) !important; }
+.ez-team-social a:hover { border-color: var(--header); color: var(--header) !important; }
+.ez-team-right { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.ez-team-thumb { position: relative; width: 100%; aspect-ratio: 1 / 1.15; min-height: 358px; overflow: hidden; border-radius: 30px; }
+.ez-team-thumb > img { border-radius: 30px; object-position: top; background: #F5F7FA; }
+.ez-team-icons { position: absolute; top: 40%; right: 20px; transform: translateY(-50%); z-index: 9; display: grid; gap: 10px; }
+.ez-team-icons li { transform: scaleX(0); transition: .4s ease-in-out; }
+.ez-team-thumb:hover .ez-team-icons li { transform: scaleX(1); }
+.ez-team-icons a { display: grid; place-items: center; width: 37px; height: 37px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent) !important; transition: .4s; }
+.ez-team-icons.on-dark a { border-color: #fff; color: #fff !important; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .5)); }
+.ez-team-icons a:hover, .ez-team-icons.on-dark a:hover { border-color: var(--theme); color: var(--theme) !important; }
+.ez-team-name { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 99; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; height: 112px; padding: 8px; border-radius: 25px; background: #fff; text-align: center; line-height: 1; }
+.ez-team-name h3 { font-size: 20px !important; line-height: 1.3; }
+.ez-team-name h3 a:hover { color: var(--theme); }
+.ez-team-name p { font-size: 13px; line-height: 1.4; margin-top: 4px !important; }
+.ez-team-name .ez-team-org { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; }
+.ez-team-name p { color: var(--theme); }
+/* Every plate is the same height (room for a two-line title), so they line up across the row */
+.ez-team-name .ez-team-org { text-wrap: balance; }
+@media (min-width: 1200px) and (max-width: 1399px), (min-width: 576px) and (max-width: 767px) { .ez-team-name h3 { font-size: 18px !important; } }
+/* Leaders: a slow zoom inside the frame. The template's blur-wipe stretches faces and spills out of the large card. */
+.ez-team-image img, .ez-team-thumb > img { transform-origin: 50% 25%; transition: transform .9s cubic-bezier(.22, .61, .36, 1); }
+.ez-team-left:hover .ez-team-image img, .ez-team-thumb:hover > img { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .ez-team-image img, .ez-team-thumb > img { transition: none; } }
+/* Hairline edge, so a photo with a white background still reads as a card */
+.ez-team-thumb::after { content: ""; position: absolute; inset: 0; z-index: 8; border: 1px solid rgba(0, 13, 68, .12); border-radius: 30px; pointer-events: none; }
+/* Desktop: the President's card is as tall as the two rows of leaders beside it */
+@media (min-width: 1200px) { .ez-team-left { flex-direction: column; align-items: stretch; } .ez-team-image { flex: 1; width: 100%; height: auto; min-height: 300px; } }
+@media (max-width: 575px) { .ez-team-left { flex-direction: column; align-items: flex-start; border-radius: 30px; } .ez-team-image { width: 100%; height: 320px; } }
 
 /* ---- experience ---- */
 .ez-experience { z-index: 9; isolation: isolate; background: center / cover; }
@@ -328,7 +369,6 @@
   .ez-year-area, .ez-countdown-wrapper, .ez-cta-wrapper, .ez-title-area, .ez-icon-items-area, .ez-about-bottom { flex-direction: column; align-items: flex-start; gap: 24px; }
   .ez-feature-grid, .ez-news-grid { grid-template-columns: repeat(2, 1fr); }
   .ez-gallery { grid-template-columns: repeat(2, 1fr); }
-  .ez-team-left { flex-direction: column; align-items: flex-start; border-radius: 30px; }
 }
 @media (max-width: 575px) {
   .ez-service-grid, .ez-pricing-grid, .ez-feature-grid, .ez-news-grid, .ez-footer-grid, .ez-team-right, .ez-about-images { grid-template-columns: 1fr; }
@@ -451,7 +491,6 @@
 
 /* about: team circles (team-box-items-3) */
 @media (max-width: 767px) { .ez-team3-grid.ez-experts-grid { grid-template-columns: 1fr 1fr; gap: 24px; padding: 0; } }
-@media (max-width: 767px) { .ez-team-more { grid-template-columns: 1fr; } }
 
 /* event: schedule list (event-section-3) */
 .ez-event3 { background: #F5F7FA; }

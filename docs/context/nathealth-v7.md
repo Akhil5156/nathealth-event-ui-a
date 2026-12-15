@@ -33,6 +33,7 @@
 - **Summit date**: 25 December 2027 is the user's working date, labelled "Tentative"; it is Christmas Day, while past summits were in March. It drives the countdown. Venue is "to be announced". Set `SUMMIT` in data.ts.
 - **Sponsor logos**: copied from one.nathealthindia.org/sponsored/, a members' page marked confidential. Confirm they may be shown publicly, and whether sponsors approve use on a 2027 page.
 - **FAQ**: nathealthindia.org publishes none. The answers restate facts from their site and the community portal.
+- **Leadership**: the five confirmed leaders on `/v7/about` are `leaders` in data.ts, President first; photos load directly from nathealthindia.org, as the user asked, so they break if moved there. Hover is a gentle zoom, not the template's blur-wipe, which the user rejected on these photos.
 - **Line-up**: fill in `lineup` in data.ts as people confirm (name, role, org, photo, about).
 - **Sponsor videos**: stills, names and roles come from the 12th summit videos (roles as of March 2026).
 - **2024 session titles** are gallery headings on the 2024 page; the 2023 page repeats the same list, so check them.
