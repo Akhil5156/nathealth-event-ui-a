@@ -13,7 +13,7 @@ export { EASE, Reveal };
 export const IMG = "/images/summit-2025";
 export const yt = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 export const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
-export const REGISTER = "https://nathealthindia.org/contact-us/";
+export const REGISTER = "/v7/contact"; // our own Show Interest page
 
 const nav = [["Home", "/v4"], ["About", "/v4/about"], ["Events", "/v4/events"], ["Speakers", "/nathealth-speaks"], ["News", "/v4/news"], ["Contact", "/v4/contact"]];
 
@@ -168,7 +168,7 @@ export function ExperienceCta() {
         <span className="v4-kicker"><Split kind="sub" text="Get the experience" /></span>
         <h2><Split kind="title" text="Two days that set the *agenda for health* in Bharat" /></h2>
         <p>Join the conversations, partnerships and commitments that carry into the year ahead.</p>
-        <a className="v4-btn v4-btn-lg" href={REGISTER} target="_blank" rel="noreferrer">Register now <ArrowRight size={18} /></a>
+        <a className="v4-btn v4-btn-lg" href={REGISTER}>Register now <ArrowRight size={18} /></a>
       </Reveal>
     </section>
   );
@@ -187,7 +187,7 @@ export function Pricing() {
               <div className="v4-price">On request</div>
               <h4>What&apos;s included</h4>
               <ul>{t.items.map(it => <li key={it}><Check size={16} /> {it}</li>)}</ul>
-              <a className="v4-btn" href={REGISTER} target="_blank" rel="noreferrer">Enquire now <ArrowRight size={16} /></a>
+              <a className="v4-btn" href={REGISTER}>Enquire now <ArrowRight size={16} /></a>
             </Reveal>
           ))}
         </div>
@@ -252,7 +252,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <nav className="v4-nav" aria-label="Primary">
             {nav.map(([l, h]) => <Link key={l} href={h}>{l}</Link>)}
           </nav>
-          <a className="v4-btn" href={REGISTER} target="_blank" rel="noreferrer">Get a ticket <ArrowUpRight size={16} /></a>
+          <a className="v4-btn" href={REGISTER}>Get a ticket <ArrowUpRight size={16} /></a>
           <button className="v4-icon-btn" onClick={() => setMenu(true)} aria-label="Open menu"><Menu size={20} /></button>
         </header>
 
@@ -267,9 +267,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 <h4>Contact info</h4>
                 <ul className="v4-info">
                   <li><MapPin size={16} /> New Delhi, India</li>
-                  <li><Mail size={16} /> <a href={REGISTER} target="_blank" rel="noreferrer">nathealthindia.org/contact-us</a></li>
+                  <li><Mail size={16} /> <a href="mailto:secretariat@nathealth.co.in">secretariat@nathealth.co.in</a></li>
                 </ul>
-                <a className="v4-btn" href={REGISTER} target="_blank" rel="noreferrer">Get a ticket <ArrowUpRight size={16} /></a>
+                <a className="v4-btn" href={REGISTER}>Get a ticket <ArrowUpRight size={16} /></a>
               </motion.aside>
             </>
           )}

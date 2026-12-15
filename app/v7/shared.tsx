@@ -56,36 +56,6 @@ export const secretariat = [
   { name: "Ms. Anwesha Pandey", role: "Assistant Secretary General - NATHEALTH", img: `${UP}/2026/04/no_change-Photoroom-57.jpg` }
 ];
 
-// "The Governing Council" list on nathealthindia.org/our-team/ (names only there, no photos)
-export const council: [string, string][] = [
-  ["Dr. Sangita Reddy", "Apollo Hospitals Group"],
-  ["Mr. Himanshu Baid", "Poly Medicure Ltd"],
-  ["Mr. Varun Khanna", "Quality Care India Ltd"],
-  ["Mr. Shankha Banerjee", "Dr. Lal PathLabs Ltd"],
-  ["Mr. Mandeep Singh Kumar", "Medtronic India"],
-  ["Dr. Rishubh Gupta", "Roche Diagnostics India"],
-  ["Mr. Sanjay Murdeshwar", "Danaher India"],
-  ["Mr. Jaivardhan Iyer", "IQVIA Consulting and Information Services India"],
-  ["Mr. Anuj Virmani", "Johnson & Johnson Pvt Ltd"],
-  ["Mr. Aman Rishi", "Stryker India Pvt. Ltd."],
-  ["Mr. Ramesh Swaminathan", "Lupin Limited"],
-  ["Mr. Mohit Khullar", "Alvarez and Marsal India"],
-  ["Dr. Anand K", "Agilus Diagnostics Ltd."],
-  ["Dr. Vishal Goyal", "GPT Healthcare Limited"],
-  ["Mr. Rohitt Mahajan", "Intuitive Surgical India"],
-  ["Dr. Ankit Thakker", "Jupiter Life Line Hospitals Ltd."],
-  ["Dr. Mradul Kaushik", "Max Healthcare Institute Ltd"],
-  ["Mr. Gautam Khanna", "PD Hinduja Hospital and MRC"],
-  ["Mr. Yash Mutha", "Krsnaa Diagnostics Ltd"],
-  ["Mr. Prashant Sharma", "Charnok Hospitals Pvt Ltd"],
-  ["Mr. Shishir Agarwal", "Terumo India Pvt Ltd"],
-  ["Ms. Ameera Shah", "Metropolis Healthcare"],
-  ["Mr. Bharat R Sesha", "Philips India Ltd"],
-  ["Mr. Chaitanya Sarawate", "Wipro GE Healthcare Pvt Ltd"],
-  ["Mr. Manu Kapila", "Fortis Healthcare Ltd."],
-  ["Dr. Upasana Arora", "Yashoda Super Speciality Hospitals"]
-];
-
 // Headlines from the "In The News" list on nathealthindia.org; the press-releases page is the link since per-article URLs weren't verified.
 export const NEWS_HREF = `${N}/in-the-news/press-releases/`;
 export const news = [
@@ -209,7 +179,7 @@ export function Footer() {
         <div className="ez-container">
           <p>©2026 Healthcare Federation of India. All rights reserved.</p>
           <ul>
-            <li><a href={`${N}/contact-us/`} target="_blank" rel="noreferrer">Contact us</a></li>
+            <li><a href="/v7/contact">Show Interest</a></li>
             <li><a href={`${N}/ucpmp/`} target="_blank" rel="noreferrer">UCPMP</a></li>
           </ul>
         </div>

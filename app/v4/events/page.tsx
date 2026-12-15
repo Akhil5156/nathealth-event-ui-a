@@ -39,7 +39,7 @@ export default function EventsPage() {
                       <li><Clock size={16} /> {s.time}</li>
                     </ul>
                   </div>
-                  <a className="v4-btn" href={REGISTER} target="_blank" rel="noreferrer">Register <ArrowRight size={16} /></a>
+                  <a className="v4-btn" href={REGISTER}>Register <ArrowRight size={16} /></a>
                 </motion.article>
               ))}
             </motion.div>

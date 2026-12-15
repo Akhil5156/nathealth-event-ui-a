@@ -1,10 +1,9 @@
 "use client";
 
 import { Wow } from "../../v5/V5Page";
-import { Breadcrumb, N, SecTitle, ThemeBtn, V7Frame, council, leaders, secretariat, social } from "../shared";
+import { Breadcrumb, N, SecTitle, ThemeBtn, V7Frame, leaders, secretariat, social } from "../shared";
 
-// /v7/experts: the leadership team, secretariat and governing council from nathealthindia.org/our-team/.
-// The council has no photos on the site, so each name gets an initials avatar.
+// /v7/experts: the leadership team and secretariat from nathealthindia.org/our-team/.
 export default function ExpertsPage() {
   const people = [...leaders, ...secretariat.map((s) => ({ ...s, org: "" }))];
   return (
@@ -28,10 +27,6 @@ export default function ExpertsPage() {
             ))}
           </div>
 
-          <Wow className="ez-council">
-            <h3>The Governing Council</h3>
-            <ul>{council.map(([n, o]) => <li key={n}><i aria-hidden>{n.replace(/^(Dr|Mr|Ms)\.?\s+/, "").split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2).join("")}</i><div><strong>{n}</strong><span>{o}</span></div></li>)}</ul>
-          </Wow>
           <Wow delay={0.3} className="ez-center ez-mt"><ThemeBtn href={`${N}/our-team/`}>View Full Team</ThemeBtn></Wow>
         </div>
       </section>

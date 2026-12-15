@@ -437,7 +437,7 @@ export default function LandingPage({ heroVariant = "photo" }: { heroVariant?: "
             <Reveal className="kicker kicker-light">The next chapter starts together</Reveal>
             <SplitHeading className="closing-title" lines={["Let’s shape a", "*healthier tomorrow.*"]} />
             <Reveal delay={0.2} className="cta-pair">
-              <a className="pill pill-accent pill-lg" href="https://nathealthindia.org/contact-us/" target="_blank" rel="noreferrer">Connect with NATHEALTH <ArrowUpRight size={18} /></a>
+              <a className="pill pill-accent pill-lg" href="/v7/contact">Connect with NATHEALTH <ArrowUpRight size={18} /></a>
               <a className="pill pill-ghost pill-lg" href="#partners">Become a partner</a>
             </Reveal>
           </div>

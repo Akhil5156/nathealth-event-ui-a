@@ -68,6 +68,7 @@
 .v5-header.sticky .v5-header-bar { box-shadow: none; }
 @keyframes v5-drop { from { transform: translateY(-100%); } }
 .v5-logo img { height: 44px; width: auto; }
+.v5-logo .v5-logo-light { display: none; }
 .v5-nav { display: flex; gap: 36px; }
 .v5-nav a { font: 500 16px "Bricolage Grotesque", sans-serif; text-transform: uppercase; color: var(--header); transition: color .4s ease-in-out; }
 .v5-nav a:hover { color: var(--theme); }

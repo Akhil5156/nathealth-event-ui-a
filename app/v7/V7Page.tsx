@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Building2, CalendarDays, Check, Clock, Facebook, Globe, HeartPulse, Linkedin, MapPin, Mic, MonitorSmartphone, Phone, Plus, Rocket, Target, Users } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, Check, Clock, Facebook, Globe, HeartPulse, Linkedin, MapPin, Mic, MonitorSmartphone, Phone, Plus, Rocket, Target, UserRound, Users } from "lucide-react";
 import { Counter, InlineVideo, SUMMIT_VIDEO, IMG, ImgReveal, Wow } from "../v5/V5Page";
 import { BrandSlider, N, NEWS_HREF, Parallax, SecTitle, ThemeBtn, V7Frame, leaders, news, secretariat, social, summits } from "./shared";
 
@@ -131,7 +131,7 @@ export default function V7Page() {
                 <div className="ez-service-bottom">
                   <a href={s.href} target="_blank" rel="noreferrer" className="ez-events-btn"><span className="icon"><ArrowRight size={16} /></span><span className="text">View Details</span></a>
                   <a href="#leadership" className="ez-speakers" aria-label="Speakers">
-                    <span className="ez-speakers-faces">{leaders.slice(0, 3).map((l) => <img key={l.name} src={l.img} alt="" />)}</span>
+                    <span className="ez-speakers-faces">{[0, 1, 2].map((i) => <span key={i}><UserRound size={20} /></span>)}</span>
                     <span className="ez-speakers-label"><span>Sp</span>eakers</span>
                   </a>
                 </div>
@@ -174,13 +174,10 @@ export default function V7Page() {
           </div>
           <div className="ez-team-more">
             {[...leaders.slice(3), ...secretariat].map((l, i) => (
-              <Wow key={l.name} delay={0.2 + 0.15 * i} className="ez-team3">
-                <div className="ez-team3-thumb">
-                  <img src={l.img} alt="" /><img src={l.img} alt={l.name} />
-                  <div className="ez-team3-social">{social.slice(0, 3).map(({ Icon, href, label }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={`NATHEALTH on ${label}`}><Icon size={16} /></a>)}</div>
-                </div>
-                <h3><a href={`${N}/our-team/`} target="_blank" rel="noreferrer">{l.name}</a></h3>
-                <p>{l.role.replace(" - NATHEALTH", "")}</p>
+              <Wow key={l.name} delay={0.3 + 0.2 * i} className="ez-team-thumb">
+                <img src={l.img} alt="" /><img src={l.img} alt={l.name} />
+                <ul className="ez-team-icons">{social.slice(0, 3).map(({ Icon, href, label }) => <li key={label}><a href={href} target="_blank" rel="noreferrer" aria-label={`NATHEALTH on ${label}`}><Icon size={15} /></a></li>)}</ul>
+                <div className="ez-team-name"><h3><a href={`${N}/our-team/`} target="_blank" rel="noreferrer">{l.name}</a></h3><p>{l.role}</p></div>
               </Wow>
             ))}
           </div>

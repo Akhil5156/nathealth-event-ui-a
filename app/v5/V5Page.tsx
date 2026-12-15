@@ -8,7 +8,7 @@ import "./v5.css";
 
 export const IMG = "/images/summit-2025";
 export const UP = "https://nathealthindia.org/wp-content/uploads";
-export const REGISTER = "https://nathealthindia.org/contact-us/";
+export const REGISTER = "/v7/contact"; // our own Show Interest page, not nathealthindia.org/contact-us/
 // Summit year 2027 (user, 2026-12-15); 25 December kept from the date the user gave, year moved to 2027 — confirm. the 10:00 IST start is carried over from the 2025 edition. The countdown and every date label read these.
 export const EVENT_START = new Date("2027-12-25T10:00:00+05:30");
 export const DATE_SHORT = "25 Dec 2027";
@@ -263,7 +263,7 @@ export function Shell({ className = "", nav, children, topBar, footer }: { class
       <header className={`v5-header${sticky ? " sticky" : ""}`}>
         {topBar && !sticky && <div className="v5-wrap">{topBar}</div>}
         <div className="v5-wrap v5-header-bar">
-          <a href="#top" className="v5-logo"><img src={`${UP}/2022/08/nathealth-logo.webp`} alt="NATHEALTH" /></a>
+          <a href="#top" className="v5-logo"><img src={`${UP}/2022/08/nathealth-logo.webp`} alt="NATHEALTH" /><img className="v5-logo-light" src="/images/nathealth-logo-light.png" alt="" /></a>
           <nav className="v5-nav">{nav.map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
           <div className="v5-header-right">
             <a href="#contact" className="v5-icon-btn" aria-label="Contact"><Search size={18} /></a>

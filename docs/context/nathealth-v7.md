@@ -47,6 +47,6 @@ Facebook https://www.facebook.com/nathealthindia, X https://x.com/nathealthindia
 ## Dec 15 changes
 - Nav: Home, About Us, Experts (`/v7/experts`), Events, Show Interest (`/v7/contact`). The News page stays at `/v7/news` but is out of the nav; nav labels may change on Jyotsana's recommendation.
 - `/v7/contact` is the public "Show Your Interest" form: name, email, organisation, phone, designation (mailto shortcut, no backend). The RSVP form for invitees is separate and not built.
-- `/v7/experts`: 5 leaders + Anwesha Pandey (circle photos) and the 26-member Governing Council (initials avatars; the site has no council photos).
+- `/v7/experts`: 5 leaders + Anwesha Pandey in a 3+3 grid of circle photos. The Governing Council list was removed at the user's request.
 - Siddhartha Bhattacharya's photo is removed everywhere (user request). Phone shows the placeholder 000000000 everywhere until a real number is given.
 - Membership pricing section removed from `/v7/event`.

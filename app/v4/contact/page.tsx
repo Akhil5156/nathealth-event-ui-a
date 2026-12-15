@@ -9,7 +9,7 @@ const info = [
   { Icon: Globe, label: "Website", lines: [["nathealthindia.org", "https://nathealthindia.org/"]] },
   { Icon: Youtube, label: "NATHEALTH Speaks", lines: [["Watch the video series", "/nathealth-speaks"]] },
   { Icon: MapPin, label: "Our location", lines: [["New Delhi, India", ""]] },
-  { Icon: Mail, label: "Write to us", lines: [["nathealthindia.org/contact-us", REGISTER]] }
+  { Icon: Mail, label: "Write to us", lines: [["secretariat@nathealth.co.in", "mailto:secretariat@nathealth.co.in"]] }
 ];
 
 export default function ContactPage() {

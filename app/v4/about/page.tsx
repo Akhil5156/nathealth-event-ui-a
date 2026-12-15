@@ -39,7 +39,7 @@ export default function AboutPage() {
                 <li><Check size={16} /> Conversations that feed into policy</li>
                 <li><Check size={16} /> Partnerships that outlast the summit</li>
               </ul>
-              <a className="v4-btn" href={REGISTER} target="_blank" rel="noreferrer">Join the summit <ArrowRight size={16} /></a>
+              <a className="v4-btn" href={REGISTER}>Join the summit <ArrowRight size={16} /></a>
             </Reveal>
           </div>
         </div>
@@ -87,7 +87,7 @@ export default function AboutPage() {
                 <div><span className="v4-ic"><Lightbulb size={22} /></span><strong>Exclusive keynotes</strong></div>
                 <div><span className="v4-ic"><Handshake size={22} /></span><strong>Industry roundtables</strong></div>
               </div>
-              <a className="v4-btn" href={REGISTER} target="_blank" rel="noreferrer">Book a seat <ArrowRight size={16} /></a>
+              <a className="v4-btn" href={REGISTER}>Book a seat <ArrowRight size={16} /></a>
             </Reveal>
           </div>
           <Reveal className="v4-duo">

@@ -154,7 +154,7 @@ export default function SpeaksPage() {
             <Reveal className="kicker kicker-light">Become a member</Reveal>
             <SplitHeading className="closing-title" lines={["Add your voice", "to *the conversation.*"]} />
             <Reveal delay={0.2} className="cta-pair">
-              <a className="pill pill-accent pill-lg" href="https://nathealthindia.org/contact-us/" target="_blank" rel="noreferrer">Let’s get started <ArrowUpRight size={18} /></a>
+              <a className="pill pill-accent pill-lg" href="/v7/contact">Let’s get started <ArrowUpRight size={18} /></a>
               <Link className="pill pill-ghost pill-lg" href="/">Back to the summit</Link>
             </Reveal>
           </div>

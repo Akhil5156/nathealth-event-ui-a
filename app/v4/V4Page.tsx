@@ -59,7 +59,7 @@ export default function V4Page() {
                 <strong>12 – 13 Feb, 2025</strong>
                 <span><MapPin size={16} /> New Delhi, India</span>
               </div>
-              <a className="v4-btn v4-btn-lg" href={REGISTER} target="_blank" rel="noreferrer">Get a ticket <ArrowRight size={18} /></a>
+              <a className="v4-btn v4-btn-lg" href={REGISTER}>Get a ticket <ArrowRight size={18} /></a>
               <a className="v4-avatars" href="#speakers">
                 {["speaker", "opening-address", "award", "panel"].map(g => <Image key={g} src={`${IMG}/${g}.webp`} alt="" width={48} height={48} />)}
                 <span>Speakers</span>
@@ -86,7 +86,7 @@ export default function V4Page() {
                   <div><span className="v4-ic"><Mic size={22} /></span><strong>Connect with policy & industry</strong></div>
                 </div>
                 <div className="v4-about-cta">
-                  <a className="v4-btn" href={REGISTER} target="_blank" rel="noreferrer">Book a seat <ArrowRight size={16} /></a>
+                  <a className="v4-btn" href={REGISTER}>Book a seat <ArrowRight size={16} /></a>
                   <span className="v4-call"><span className="v4-ic sm"><Phone size={16} /></span><span><small>Get in touch</small>nathealthindia.org</span></span>
                 </div>
               </Reveal>
@@ -118,7 +118,7 @@ export default function V4Page() {
                       <li><Clock size={16} /> Timing: {s.time}</li>
                       <li><MapPin size={16} /> Location: New Delhi</li>
                     </ul>
-                    <a className="v4-link" href={REGISTER} target="_blank" rel="noreferrer">View details <ArrowRight size={16} /></a>
+                    <a className="v4-link" href={REGISTER}>View details <ArrowRight size={16} /></a>
                   </article>
                 ))}
               </motion.div>

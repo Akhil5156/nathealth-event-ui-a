@@ -53,7 +53,9 @@
 .v7-inner .v5-header:not(.sticky) .v5-header-bar { background: transparent; box-shadow: none; border-radius: 0; padding: 25px 0; border-bottom: 1px solid rgba(255,255,255,.2); }
 .v7-inner .v5-header:not(.sticky) .v5-nav a { color: #fff; }
 .v7-inner .v5-header:not(.sticky) .v5-nav a:hover { color: var(--accent); }
-.v7-inner .v5-header:not(.sticky) .v5-logo img { filter: brightness(0) invert(1); }
+/* light logo: red NAT and cross kept, blue and grey ink turned white (public/images/nathealth-logo-light.png) */
+.v7-inner .v5-header:not(.sticky) .v5-logo img { display: none; }
+.v7-inner .v5-header:not(.sticky) .v5-logo .v5-logo-light { display: block; }
 .v7-inner .v5-header:not(.sticky) .v5-icon-btn { color: #fff; border-color: rgba(255,255,255,.3); }
 
 /* ---- hero ---- */
@@ -157,10 +159,10 @@
 /* template's speaker stack: overlapping faces on coloured discs, then a theme disc holding the "Sp" of "Speakers" */
 .ez-speakers { display: flex; align-items: center; }
 .ez-speakers-faces { display: flex; }
-.ez-speakers-faces img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; object-position: top; margin-left: -12px; background: #3B82F6; }
-.ez-speakers-faces img:first-child { margin-left: 0; }
-.ez-speakers-faces img:nth-child(2) { background: #F59E0B; }
-.ez-speakers-faces img:nth-child(3) { background: #A78BFA; }
+.ez-speakers-faces > span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; margin-left: -12px; color: #fff; background: var(--theme); }
+.ez-speakers-faces > span:first-child { margin-left: 0; }
+.ez-speakers-faces > span:nth-child(2) { background: var(--header); }
+.ez-speakers-faces > span:nth-child(3) { background: #3B82F6; }
 .ez-speakers-label { position: relative; z-index: 0; margin-left: 2px; padding-left: 8px; font: 500 17px "Bricolage Grotesque", sans-serif; color: var(--header); }
 .ez-speakers-label::before { content: ""; position: absolute; z-index: -1; left: -6px; top: 50%; translate: 0 -50%; width: 42px; height: 42px; border-radius: 50%; background: var(--theme); border: 2px solid #fff; }
 .ez-speakers-label > span { color: #fff; }
@@ -491,21 +493,10 @@
 .ez-achieve-quote { margin-top: 25px !important; font-size: 24px !important; }
 
 /* about: team circles (team-box-items-3) */
-.ez-experts-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 80px; padding: 0 80px; }
-@media (max-width: 767px) { .ez-experts-grid { grid-template-columns: 1fr 1fr; gap: 24px; padding: 0; } }
-.ez-team-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 80px; margin-top: 30px; padding: 0 120px; }
-.ez-council { margin-top: 60px; padding: 40px; background: #F5F7FA; border-radius: 30px; }
-.ez-council h3 { font-size: 24px !important; margin-bottom: 24px !important; }
-.ez-council ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 24px; list-style: none; padding: 0; margin: 0; }
-.ez-council li { display: flex; align-items: center; gap: 12px; }
-.ez-council li > div { display: grid; gap: 3px; }
-.ez-council i { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--theme); color: #fff; font-style: normal; font-weight: 600; font-size: 15px; }
-.ez-council li:nth-child(even) i { background: var(--accent); }
-.ez-council strong { color: var(--header); font-size: 15px; }
-.ez-council span { color: #788094; font-size: 13px; line-height: 1.4; }
-@media (max-width: 1199px) { .ez-team-more { padding: 0; gap: 24px; } .ez-council ul { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 767px) { .ez-team-more { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 575px) { .ez-team-more { padding: 0; } .ez-council ul { grid-template-columns: 1fr; } .ez-council { padding: 24px; } }
+.ez-team3-grid.ez-experts-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 80px; padding: 0 80px; }
+@media (max-width: 767px) { .ez-team3-grid.ez-experts-grid { grid-template-columns: 1fr 1fr; gap: 24px; padding: 0; } }
+.ez-team-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+@media (max-width: 767px) { .ez-team-more { grid-template-columns: 1fr; } }
 .ez-team3-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-bottom: 50px; }
 .ez-team3 { margin-top: 30px; text-align: center; }
 .ez-team3-thumb { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 50%; background: #fff; }

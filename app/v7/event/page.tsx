@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { CalendarDays, MapPin } from "lucide-react";
+import { CalendarDays, MapPin, UserRound } from "lucide-react";
 import { IMG, Wow } from "../../v5/V5Page";
-import { Breadcrumb, N, SecTitle, ThemeBtn, V7Frame, leaders } from "../shared";
+import { Breadcrumb, N, SecTitle, ThemeBtn, V7Frame } from "../shared";
 
 // /v7/event: the Evenza events page (evenzax/event.html). Events, dates and links are from nathealthindia.org/events/ and
 // the annual-summit pages; the site gives no venue for roundtables and forums, so those rows show the city only when the title names it.
@@ -68,7 +68,7 @@ export default function EventPage() {
                       {e.place && <li><MapPin size={16} />{e.place}</li>}
                       <li><CalendarDays size={16} />{e.kind}</li>
                     </ul>
-                    <span className="ez-speakers-faces">{leaders.slice(0, 3).map((l) => <img key={l.name} src={l.img} alt="" />)}</span>
+                    <span className="ez-speakers-faces">{[0, 1, 2].map((i) => <span key={i}><UserRound size={20} /></span>)}</span>
                   </div>
                 </div>
                 <ThemeBtn href={e.href} className="ez-btn-dark">View Details</ThemeBtn>

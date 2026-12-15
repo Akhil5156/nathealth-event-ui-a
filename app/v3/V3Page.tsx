@@ -81,7 +81,7 @@ export default function V3Page() {
                 <p className="v3-lead">India’s Premier Healthcare Leadership Summit</p>
                 <p className="v3-sub">Driving Collaboration, Integration and Reimagination<br />for a Healthier Bharat</p>
                 <div className="v3-ctas" id="register">
-                  <a className="v3-btn v3-btn-primary v3-btn-lg" href="https://nathealthindia.org/contact-us/" target="_blank" rel="noreferrer">Register Now <ArrowRight size={16} /></a>
+                  <a className="v3-btn v3-btn-primary v3-btn-lg" href="/v7/contact">Register Now <ArrowRight size={16} /></a>
                   <a className="v3-btn v3-btn-outline v3-btn-lg" href="#agenda"><CalendarDays size={16} /> View Agenda</a>
                 </div>
                 <div className="v3-meta">
