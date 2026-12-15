@@ -53,6 +53,9 @@
 
 /* Custom cursor (template .mouseCursor) */
 .v5-cursor > div { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 10000001; }
+/* template main.css: the dot glides to the mouse in .24s and the ring in .4s, so the ring trails behind */
+.v5-cursor .cursor-outer { transition: transform .4s ease-out; will-change: transform; }
+.v5-cursor .cursor-inner { transition: transform .24s ease-out; will-change: transform; }
 .v5-cursor span { display: block; border-radius: 50%; background: var(--theme); transition: transform .3s ease, opacity .3s; }
 .cursor-outer span { width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 1px solid var(--theme); opacity: .34; }
 .cursor-inner span { width: 10px; height: 10px; margin: -5px 0 0 -5px; }

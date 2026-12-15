@@ -1,12 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Building2, CalendarDays, Check, Clock, Facebook, Globe, HeartPulse, Linkedin, MapPin, Mic, MonitorSmartphone, Phone, Plus, Rocket, Target, UserRound, Users } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, Check, Clock, Globe, HeartPulse, MapPin, Mic, MonitorSmartphone, Phone, Plus, Rocket, Target, Users } from "lucide-react";
 import { Counter, InlineVideo, SUMMIT_VIDEO, IMG, ImgReveal, Wow } from "../v5/V5Page";
-import { BrandSlider, N, NEWS_HREF, Parallax, SecTitle, ThemeBtn, V7Frame, leaders, news, social, summits } from "./shared";
+import { N, SUMMIT, art, galleryPhotos, galleryTitle, lineup, sessionArt, summits } from "./data";
+import { About2 } from "./sections/About2";
+import { Community } from "./sections/Community";
+import { Countdown } from "./sections/Countdown";
+import { Faq } from "./sections/Faq";
+import { SpeakerCard } from "./sections/SpeakerCard";
+import { Sponsors } from "./sections/Sponsors";
+import { Stories } from "./sections/Stories";
+import { Venue } from "./sections/Venue";
+import { BrandSlider, NEWS_HREF, Parallax, SecTitle, ThemeBtn, V7Frame, news } from "./shared";
 
-// /v7: the Evenza home page (nayonacademy.com/html/evenzax), section for section, rebuilt in our own code with NATHEALTH content.
+// /v7: the two Evenza home pages (evenzax/index.html and index-2.html) combined, rebuilt in our own code around the 2027 summit.
 // Content and every outbound link come from nathealthindia.org (home, about-us, etn/annual-summit-2023/2024/2025). See docs/context/nathealth-v7.md.
 const themes = [
   { Icon: Building2, title: "Capacity & Infrastructure", desc: "Health sector capacity expansion and infrastructure build up, with affordable care in Tier II–IV cities." },
@@ -28,17 +38,20 @@ const pillars = [
   { tag: "Members", name: "To Members", points: ["A Progressive Business Environment", "A Positive Industry Brand"] }
 ];
 
-const gallery = ["hero-hall", "panel-wide", "opening-address", "audience", "ministry-session", "panel", "award", "group"];
+const past = summits.filter((x) => x.year !== "2026"); // 2026 is in the Venue tabs above
+
+const gallery = galleryPhotos.slice(0, 8);
+
+const homeLineup = [0, 1, 4, 5, 8].map((i) => lineup[i]); // two speakers, two experts, one special invitee
 
 export default function V7Page() {
   const [tab, setTab] = useState(0);
-  // const { done, parts } = useCountdown(EVENT_START); // countdown hidden, see below
-  const s = summits[tab];
+  const s = past[tab];
 
   return (
     <V7Frame>
       {/* Hero */}
-      <section className="ez-hero" style={{ backgroundImage: `url(${IMG}/hero-hall.webp)` }}>
+      <section className="ez-hero" style={{ backgroundImage: `url(${art("stage")})` }}>
         <div className="ez-hero-light" aria-hidden /><div className="ez-hero-light2" aria-hidden />
         <div className="ez-container ez-hero-container">
           <div className="ez-hero-content">
@@ -48,40 +61,40 @@ export default function V7Page() {
               <h3 className="ez-hero-text" aria-label="2027"><span aria-hidden>2</span><span className="ez-zero" aria-hidden /><span aria-hidden>27</span></h3>
               <div className="ez-year-content">
                 <p className="ez-upcoming"><CalendarDays size={14} /> Upcoming Summit</p>
-                <h4>Coming Soon <span>Dates to be announced</span></h4>
-                <h5>13th NATHEALTH Annual Arogya Bharat Summit, New Delhi</h5>
+                <h4>{SUMMIT.dateLabel} {!SUMMIT.confirmed && <span>{SUMMIT.dateNote}</span>}</h4>
+                <h5>{SUMMIT.name}, {SUMMIT.city}</h5>
               </div>
             </motion.div>
             <motion.div className="ez-hero-bottom" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.5 }}>
               <ThemeBtn className="ez-btn-white-fill">Show Interest</ThemeBtn>
-              <a href="#leadership" className="ez-client-image">
-                <span>{leaders.slice(0, 3).map((l) => <img key={l.name} src={l.img} alt="" />)}</span>
-                <p>Our Leaders</p>
-              </a>
+              <Link href="/v7/speakers" className="ez-client-image">
+                <span>{[0, 1, 2, 3].map((n) => <img key={n} src={art("person")} alt="" />)}</span>
+                <p>Speakers To Be Announced</p>
+              </Link>
             </motion.div>
           </div>
-          <motion.div className="ez-hero-image" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.2 }}>
-            <img src="/images/leaders/sangita-reddy.jpg" alt="Dr. Sangita Reddy, President, NATHEALTH" />
-            <div className="ez-hero-tag"><strong>Dr. Sangita Reddy</strong><span>President, NATHEALTH</span></div>
-          </motion.div>
         </div>
       </section>
+
+      <About2 />
+      <Venue />
+      <Sponsors />
 
       {/* About */}
       <section className="ez-section" id="about">
         <div className="ez-container ez-about">
           <div className="ez-about-images">
             <Wow delay={0.3}>
-              <div className="ez-about-image1"><ImgReveal src={`${IMG}/group.webp`} alt="NATHEALTH leaders on stage" from="left" /></div>
+              <div className="ez-about-image1"><ImgReveal src={art("podium")} alt="" from="left" /></div>
               <div className="ez-about-counters">
                 <Mic size={52} strokeWidth={1.25} aria-hidden />
-                <h2><Counter to={15} suffix="+" /></h2>
-                <p>Iconic<br />Speakers</p>
+                <h2><Counter to={SUMMIT.edition - 1} /></h2>
+                <p>Annual Summits<br />Held</p>
               </div>
             </Wow>
             <Wow delay={0.5}>
-              <div className="ez-about-image2"><img src={`${IMG}/award.webp`} alt="Award presentation" /></div>
-              <div className="ez-about-image3"><img src={`${IMG}/panel.webp`} alt="Panel discussion" /></div>
+              <div className="ez-about-image2"><img src={art("award")} alt="" /></div>
+              <div className="ez-about-image3"><img src={art("panel")} alt="" /></div>
             </Wow>
           </div>
           <div className="ez-about-content">
@@ -106,94 +119,66 @@ export default function V7Page() {
       {/* Schedule: previous summits */}
       <section className="ez-section ez-service" id="summits">
         <div className="ez-title-center-wrap">
-          <SecTitle sub="Previous Events" title="Our Annual Summits So Far" center />
-          <Wow delay={0.3}><p className="ez-service-lead">A cross sectorial thought leadership conclave for the Healthcare 2047 roadmap and beyond.</p></Wow>
+          <SecTitle sub="Previous Events" title="Highlights From Our Annual Summits" center />
+          <Wow delay={0.3}><p className="ez-service-lead">A cross-sectoral thought leadership conclave for the Healthcare 2047 roadmap and beyond.</p></Wow>
           <ul className="ez-tabs">
-            {summits.map((x, i) => (
+            {past.map((x, i) => (
               <Wow key={x.year} delay={0.2 * (i + 1)}><li><button type="button" className={i === tab ? "active" : ""} onClick={() => setTab(i)} aria-pressed={i === tab}>{x.year}</button></li></Wow>
             ))}
           </ul>
         </div>
         <motion.div key={s.year} className="ez-service-grid" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
-          {s.cards.map(([img, title], i) => (
+          {(s.cards.length ? s.cards : [s.theme]).map((title, i) => {
+            const img = sessionArt[s.year][i];
+            return (
             <Wow key={title} delay={0.1 * (i % 4)} className="ez-service-box">
               <div className="ez-service-thumb">
-                {img ? <><img src={`${IMG}/${img}.webp`} alt="" /><img src={`${IMG}/${img}.webp`} alt="" /></> : <div className="ez-year-tile">{s.year}</div>}
+                <img src={img} alt="" /><img src={img} alt="" />
                 <span className="ez-date-item"><CalendarDays size={14} />{s.date}</span>
               </div>
               <div className="ez-service-content">
                 <h3><a href={s.href} target="_blank" rel="noreferrer">{title}</a></h3>
                 <ul>
                   <li><span className="ez-svc-icon"><CalendarDays size={16} /></span><p>Edition: <span>{s.year} Annual Summit</span></p></li>
-                  <li><span className="ez-svc-icon"><Clock size={16} /></span><p>Timing: <span>10:00 – 16:00</span></p></li>
+                  {s.time && <li><span className="ez-svc-icon"><Clock size={16} /></span><p>Summit timing: <span>{s.time}</span></p></li>}
                   <li><span className="ez-svc-icon"><MapPin size={16} /></span><p>Location: <span>{s.venue}</span></p></li>
                 </ul>
                 <div className="ez-service-bottom">
                   <a href={s.href} target="_blank" rel="noreferrer" className="ez-events-btn"><span className="icon"><ArrowRight size={16} /></span><span className="text">View Details</span></a>
-                  <a href="#leadership" className="ez-speakers" aria-label="Speakers">
-                    <span className="ez-speakers-faces">{[0, 1, 2].map((i) => <span key={i}><UserRound size={20} /></span>)}</span>
-                    <span className="ez-speakers-label"><span>Sp</span>eakers</span>
-                  </a>
                 </div>
               </div>
             </Wow>
-          ))}
+            );
+          })}
         </motion.div>
       </section>
 
-      {/* Team: leadership */}
-      <section className="ez-section" id="leadership">
+      {/* Speakers */}
+      <section className="ez-section" id="speakers">
         <div className="ez-container">
           <div className="ez-title-area">
-            <SecTitle sub="The Leadership Team" title="Leaders From Every Facet of Healthcare" />
-            <Wow delay={0.3}><ThemeBtn href="/v7/experts">Meet All Experts</ThemeBtn></Wow>
+            <SecTitle sub="Summit Speakers" title="Speakers To Be Announced Soon" />
+            <Wow delay={0.3}><ThemeBtn href="/v7/speakers">View The Line-Up</ThemeBtn></Wow>
           </div>
-          <div className="ez-team">
-            <Wow delay={0.3} className="ez-team-left">
-              <div className="ez-team-image"><img src={leaders[0].img} alt="" /><img src={leaders[0].img} alt={leaders[0].name} /></div>
-              <div className="ez-team-content">
-                <h3><a href={`${N}/our-team/`} target="_blank" rel="noreferrer">{leaders[0].name}</a></h3>
-                <p>{leaders[0].role}</p>
-                <div className="ez-team-line" />
-                <span className="ez-team-org">{leaders[0].org}</span>
-                <div className="ez-team-social">
-                  <a href={social[0].href} target="_blank" rel="noreferrer" aria-label="NATHEALTH on Facebook"><Facebook size={16} /></a>
-                  <a href={social[2].href} target="_blank" rel="noreferrer" aria-label="NATHEALTH on LinkedIn" className="color-2"><Linkedin size={16} /></a>
-                </div>
-              </div>
-            </Wow>
-            <div className="ez-team-right">
-              {leaders.slice(1, 3).map((l, i) => (
-                <Wow key={l.name} delay={0.5 + 0.2 * i} className="ez-team-thumb">
-                  <img src={l.img} alt="" /><img src={l.img} alt={l.name} />
-                  <ul className="ez-team-icons">{social.slice(0, 3).map(({ Icon, href, label }) => <li key={label}><a href={href} target="_blank" rel="noreferrer" aria-label={`NATHEALTH on ${label}`}><Icon size={15} /></a></li>)}</ul>
-                  <div className="ez-team-name"><h3><a href={`${N}/our-team/`} target="_blank" rel="noreferrer">{l.name}</a></h3><p>{l.role}</p></div>
-                </Wow>
-              ))}
-            </div>
-          </div>
-          <div className="ez-team-more">
-            {leaders.slice(3).map((l, i) => (
-              <Wow key={l.name} delay={0.3 + 0.2 * i} className="ez-team-thumb">
-                <img src={l.img} alt="" /><img src={l.img} alt={l.name} />
-                <ul className="ez-team-icons">{social.slice(0, 3).map(({ Icon, href, label }) => <li key={label}><a href={href} target="_blank" rel="noreferrer" aria-label={`NATHEALTH on ${label}`}><Icon size={15} /></a></li>)}</ul>
-                <div className="ez-team-name"><h3><a href={`${N}/our-team/`} target="_blank" rel="noreferrer">{l.name}</a></h3><p>{l.role}</p></div>
-              </Wow>
-            ))}
+          <div className="ez-home-speakers">
+            {homeLineup.map((x, i) => <SpeakerCard key={x.slug} profile={x} delay={0.15 * i} />)}
           </div>
         </div>
       </section>
 
-      {/* Experience */}
-      <section className="ez-section ez-experience" style={{ backgroundImage: `url(${IMG}/panel-wide.webp)` }}>
+      {/* Experience: the 2027 summit */}
+      <section className="ez-section ez-experience" style={{ backgroundImage: `url(${art("delhi")})` }}>
         <div className="ez-container">
           <div className="ez-experience-content">
-            <SecTitle sub="Healthcare Federation of India" title="The Voice that Leads Indian Healthcare" light />
-            <Wow delay={0.3}><p className="ez-experience-text">This is the time to collaborate, innovate and reimagine healthcare. NATHEALTH brings providers, medtech, diagnostics, insurance, home care, senior care, education and investors together as one unified industry voice.</p></Wow>
-            <Wow delay={0.5}><ThemeBtn href={`${N}/become-a-member/`}>Become a Member</ThemeBtn></Wow>
+            <SecTitle sub="Upcoming Annual Summit 2027" title="Be Part of the 13th Arogya Bharat Summit" light />
+            <Wow delay={0.3}><p className="ez-experience-text">{SUMMIT.lead} Tell us you are interested and the secretariat will write to you as dates, agenda and delegate registration are confirmed.</p></Wow>
+            <Wow delay={0.5}><ThemeBtn>Show Interest</ThemeBtn></Wow>
           </div>
         </div>
       </section>
+
+      <Community />
+      <Stories />
 
       {/* Features: key themes */}
       <section className="ez-section" id="themes">
@@ -218,8 +203,9 @@ export default function V7Page() {
       <section className="ez-reasons">
         <div className="ez-reasons-wrapper">
           <div className="ez-reasons-thumb">
-            <Parallax src={`${IMG}/hero-hall.webp`} alt="Delegates at the NATHEALTH Annual Summit" />
+            <Parallax src={art("audience")} alt="" />
             <InlineVideo src={SUMMIT_VIDEO} className="ez-video-btn" label="Play the Annual Summit 2024 video" size={20} />
+            <span className="ez-film-note">Annual Summit 2024 film</span>
           </div>
           <div className="ez-reasons-content">
             <SecTitle sub="Vision and Mission" title="Navigating Challenges, Together" light />
@@ -228,7 +214,7 @@ export default function V7Page() {
               {objectives.map((col, i) => <ul key={i}>{col.map((o) => <li key={o}><span><Check size={20} strokeWidth={2.5} /></span>{o}</li>)}</ul>)}
             </Wow>
             <Wow delay={0.7} className="ez-counters">
-              {[[11, "Annual Summits"], [4, "Regional Chapters"], [5, "Key Themes"]].map(([n, l]) => (
+              {[[SUMMIT.edition - 1, "Annual Summits"], [4, "Regional Chapters"], [5, "Key Themes"]].map(([n, l]) => (
                 <div key={l} className="ez-counter"><div className="ez-counter-ring"><h2><Counter to={n as number} /></h2></div><h5>{l}</h5></div>
               ))}
             </Wow>
@@ -255,10 +241,11 @@ export default function V7Page() {
       </section>
 
       {/* Gallery */}
+      <div className="ez-container ez-gallery-title"><SecTitle sub="Gallery" title={galleryTitle} center /></div>
       <div className="ez-gallery" id="gallery">
-        {gallery.map((g, i) => (
+        {gallery.map(([g, alt], i) => (
           <Wow key={g} delay={0.2 * ((i % 4) + 1)} className="ez-gallery-item cursor-pointer">
-            <img src={`${IMG}/${g}.webp`} alt="" />
+            <img src={`${IMG}/${g}.webp`} alt={`${alt}, 11th Annual Summit 2025`} loading="lazy" />
             <span className="ez-gallery-icon"><Plus size={38} /></span>
           </Wow>
         ))}
@@ -272,21 +259,13 @@ export default function V7Page() {
         </div>
       </section>
 
-      {/* Countdown: hidden until the 2027 date is announced
-      <section className="ez-section ez-cta-countdown" style={{ backgroundImage: `url(${IMG}/audience.webp)` }}>
-        <div className="ez-container ez-countdown-wrapper">
-          <SecTitle sub="Countdown" title={done ? "The 2027 Summit Has Concluded" : "Countdown Until The Annual Summit 2027"} light />
-          <Wow delay={0.3} className="ez-timer">
-            {parts.map(([n, l]) => <div key={l} className="ez-timer-box"><h2>{String(n).padStart(2, "0")}<span>{l}</span></h2></div>)}
-          </Wow>
-        </div>
-      </section>
-      */}
+      <Countdown />
+      <Faq />
 
       {/* News */}
       <section className="ez-section">
         <div className="ez-container">
-          <SecTitle sub="In The News" title="NATHEALTH Press Releases" center />
+          <SecTitle sub="In The News" title="Latest NATHEALTH Headlines" center />
           <div className="ez-news-grid">
             {news.map((n, i) => (
               <Wow key={n.title} delay={0.2 * (i + 1)} className="ez-news-box">

@@ -1,17 +1,19 @@
 "use client";
 
 import { Award, Gavel, Landmark, Lightbulb, MapPinned, Network, Users } from "lucide-react";
-import { IMG, ImgReveal, Wow } from "../../v5/V5Page";
-import { BrandSlider, Breadcrumb, N, SecTitle, ThemeBtn, V7Frame, leaders, social } from "../shared";
+import { ImgReveal, Wow } from "../../v5/V5Page";
+import { art, lineup } from "../data";
+import { SpeakerCard } from "../sections/SpeakerCard";
+import { BrandSlider, Breadcrumb, N, SecTitle, ThemeBtn, V7Frame } from "../shared";
 
 // /v7/about: the Evenza about page (evenzax/about.html), section for section, with text from nathealthindia.org
-// about-us, become-a-member and our-team.
+// about-us and become-a-member.
 const unique = [["A Unified Apex Healthcare Body", "Represents Entire Healthcare Ecosystem"], ["Goto for Public Private Partnership", "A Decision Making Forum"]];
 
 const milestones = [
   { year: "2012", Icon: Landmark, title: "NATHEALTH Established" },
   { year: "2023", Icon: MapPinned, title: "Regional Roadshows" },
-  { year: "2025", Icon: Award, title: "11th Annual Summit" }
+  { year: "2026", Icon: Award, title: "12th Annual Summit" }
 ];
 
 // "Why Join?" on nathealthindia.org/become-a-member/
@@ -25,7 +27,7 @@ const whyJoin = [
 export default function AboutPage() {
   return (
     <V7Frame inner>
-      <Breadcrumb title="About Us" />
+      <Breadcrumb title="About Us" img="audience" />
 
       {/* About creativity: the NATHEALTH story */}
       <section className="ez-section">
@@ -42,7 +44,7 @@ export default function AboutPage() {
           <div className="ez-creativity-right">
             <Wow delay={0.2}>
               <div className="ez-creativity-thumb">
-                <ImgReveal src={`${IMG}/group.webp`} alt="NATHEALTH leaders on stage" />
+                <ImgReveal src={art("roundtable")} alt="" />
                 <div className="ez-est-badge"><h2>2012</h2><p>Established</p></div>
               </div>
             </Wow>
@@ -67,7 +69,7 @@ export default function AboutPage() {
       </section>
 
       {/* Join event: why join NATHEALTH */}
-      <section className="ez-section ez-join" style={{ backgroundImage: `url(${IMG}/audience.webp)` }}>
+      <section className="ez-section ez-join" style={{ backgroundImage: `url(${art("network")})` }}>
         <div className="ez-container">
           <SecTitle sub="Join NATHEALTH" title="Why You Should Join Our Federation" center light />
           <Wow delay={0.2}><p className="ez-join-lead">Shaping India&apos;s health system by owning and influencing strategic healthcare agenda and being at epicentre of health ecosystem.</p></Wow>
@@ -87,8 +89,8 @@ export default function AboutPage() {
       <section className="ez-section">
         <div className="ez-container ez-achieve">
           <Wow delay={0.2} className="ez-achieve-thumb">
-            <img src={`${IMG}/opening-address.webp`} alt="Opening address at the NATHEALTH Annual Summit" />
-            <div className="ez-achieve-sm"><img src={`${IMG}/award.webp`} alt="" /></div>
+            <img src={art("podium")} alt="" />
+            <div className="ez-achieve-sm"><img src={art("award")} alt="" /></div>
           </Wow>
           <div className="ez-achieve-content">
             <SecTitle sub="Vision and Mission" title="Navigating Challenges, Together" />
@@ -103,24 +105,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team: office bearers */}
+      {/* Team: the 2027 line-up */}
       <section className="ez-section ez-soft">
         <div className="ez-container">
-          <SecTitle sub="Office Bearers" title="Meet the NATHEALTH Leadership" center />
-          <div className="ez-team3-grid">
-            {leaders.map((l, i) => (
-              <Wow key={l.name} delay={0.2 * (i + 1)} className="ez-team3">
-                <div className="ez-team3-thumb">
-                  <img src={l.img} alt="" /><img src={l.img} alt={l.name} />
-                  <div className="ez-team3-social">{social.slice(0, 3).map(({ Icon, href, label }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={`NATHEALTH on ${label}`}><Icon size={16} /></a>)}</div>
-                </div>
-                <h3><a href={`${N}/our-team/`} target="_blank" rel="noreferrer">{l.name}</a></h3>
-                <p>{l.role.replace(" - NATHEALTH", "")}</p>
-                <span>{l.org}</span>
-              </Wow>
-            ))}
+          <SecTitle sub="Summit Speakers" title="The 2027 Line-Up Will Be Announced Soon" center />
+          <div className="ez-home-speakers">
+            {[0, 1, 4, 5, 8].map((n, i) => <SpeakerCard key={lineup[n].slug} profile={lineup[n]} delay={0.15 * i} />)}
           </div>
-          <Wow delay={0.3} className="ez-center"><ThemeBtn href={`${N}/our-team/`}>View Full Team</ThemeBtn></Wow>
+          <Wow delay={0.3} className="ez-center ez-mt-btn"><ThemeBtn href="/v7/speakers">View The Line-Up</ThemeBtn></Wow>
         </div>
       </section>
 

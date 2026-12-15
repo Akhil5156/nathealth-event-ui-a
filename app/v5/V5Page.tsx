@@ -101,7 +101,7 @@ export function SplitTitle({ text, as: Tag = "h2", className = "" }: { text: str
 }
 
 // img-custom-anim-*: clip-path wipe plus a 5% slide.
-export function ImgReveal({ src, alt = "", className = "", from = "right", delay = 0.2 }: { src: string; alt?: string; className?: string; from?: "left" | "right" | "top"; delay?: number }) {
+export function ImgReveal({ src, alt = "", className = "", from = "right", delay = 0.4 }: { src: string; alt?: string; className?: string; from?: "left" | "right" | "top"; delay?: number }) {
   // Same units at both ends so the clip interpolates instead of snapping.
   const clip = { left: "inset(0% 100% 0% 0%)", right: "inset(0% 0% 0% 100%)", top: "inset(0% 0% 100% 0%)" }[from];
   // The unclipped wrapper is what's watched: a fully clipped target can read as "not visible" and never trigger.
@@ -232,7 +232,8 @@ export function Hero({ tree, second = false }: { tree: boolean; second?: boolean
 }
 
 // Page frame shared by /v5, /v6 and /v7: preloader, cursor, sticky header, footer, back-to-top.
-export function Shell({ className = "", nav, children, topBar, footer }: { className?: string; nav: string[][]; children: React.ReactNode; topBar?: React.ReactNode; footer?: React.ReactNode }) {
+// header: replaces the default header; it gets whether the page has scrolled past the hero top.
+export function Shell({ className = "", nav = [], children, topBar, header, footer }: { className?: string; nav?: string[][]; children: React.ReactNode; topBar?: React.ReactNode; header?: (sticky: boolean) => React.ReactNode; footer?: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [sticky, setSticky] = useState(false);
   const [atBottom, setAtBottom] = useState(false);
@@ -254,12 +255,13 @@ export function Shell({ className = "", nav, children, topBar, footer }: { class
         style={{ pointerEvents: loading ? "auto" : "none" }} aria-hidden>
         <div className="v5-spinner-wrap">
           <div className="v5-spinner" />
-          <img className="v5-preloader-logo" src={`${UP}/2022/08/nathealth-logo.webp`} alt="" />
+          <img className="v5-preloader-logo" src="/images/nathealth-logo.webp" alt="" />
         </div>
       </motion.div>
       <Cursor />
 
       {/* Header: rounded white bar, fixed white strip after 250px */}
+      {header ? header(sticky) : (
       <header className={`v5-header${sticky ? " sticky" : ""}`}>
         {topBar && !sticky && <div className="v5-wrap">{topBar}</div>}
         <div className="v5-wrap v5-header-bar">
@@ -271,6 +273,7 @@ export function Shell({ className = "", nav, children, topBar, footer }: { class
           </div>
         </div>
       </header>
+      )}
 
       <main>{children}</main>
 
@@ -307,7 +310,7 @@ export function Shell({ className = "", nav, children, topBar, footer }: { class
       </footer>
       )}
 
-      <button className={`v5-top${atBottom ? " show" : ""}`} aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}><ArrowUp size={20} /></button>
+      <button className={`v5-top${atBottom ? " show" : ""}`} aria-label="Back to top" onClick={() => animate(window.scrollY, 0, { duration: 0.8, ease: "easeInOut", onUpdate: (v) => window.scrollTo({ top: v, behavior: "instant" }) })}><ArrowUp size={20} /></button>
     </div>
   );
 }

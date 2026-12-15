@@ -1,0 +1,147 @@
+// Single source of content for every /v7 page. No JSX and no "use client", so server files (metadata, sitemap) can import it.
+// Sources are noted per block; anything unconfirmed is marked. See docs/context/nathealth-v7.md.
+
+export const N = "https://nathealthindia.org";
+export const COMMUNITY = "https://community.nathealthindia.org";
+export const INTEREST = "/v7/contact"; // the Show Interest form
+
+// The 2027 summit. The date is the one the user gave (25 December 2027) and NATHEALTH has not announced it, so every label says
+// "tentative". When it is confirmed: change `start`, the labels below, and set `confirmed` to true; the countdown and all pages follow.
+export const SUMMIT = {
+  edition: 13,
+  name: "13th NATHEALTH Annual Arogya Bharat Summit",
+  start: "2027-12-25T10:00:00+05:30",
+  confirmed: false,
+  dateLabel: "25 December 2027",
+  dateNote: "Tentative, to be confirmed",
+  timeLabel: "Timings to be announced",
+  city: "New Delhi",
+  venueLabel: "Venue to be announced",
+  lead: "The 13th Arogya Bharat Summit brings policymakers, healthcare leaders, clinicians, innovators and investors to one stage in New Delhi.",
+  description: "Following the 12th edition's call for a true partnership towards Viksit Bharat 2047, the 2027 summit continues the work of catalysing value, stimulating innovation and strengthening healthcare service delivery and supply chains. Register your interest to hear first about dates, the agenda and delegate registration."
+};
+
+// 12th summit sponsors, in the order shown on one.nathealthindia.org/sponsored/ ("12th NATHEALTH Arogya Bharat Summit 2026").
+// Logos are local copies of that page's files, all 750x313 on white.
+const L = "/images/sponsors";
+export type Sponsor = { name: string; logo: string };
+export const sponsorTiers: { tier: string; sponsors: Sponsor[] }[] = [
+  { tier: "Gold", sponsors: [
+    { name: "Apollo Hospitals", logo: `${L}/gold-1.png` }, { name: "Indium Capital", logo: `${L}/gold-2.png` }, { name: "IQVIA", logo: `${L}/gold-3.png` },
+    { name: "Jupiter Hospital", logo: `${L}/gold-4.png` }, { name: "Marengo Asia Hospitals", logo: `${L}/gold-5.png` }, { name: "Peerless Hospital", logo: `${L}/gold-6.png` },
+    { name: "Philips", logo: `${L}/gold-7.png` }, { name: "Polymed", logo: `${L}/gold-8.jpg` }, { name: "Roche", logo: `${L}/gold-9.png` }, { name: "Thyrocare", logo: `${L}/gold-10.png` }
+  ] },
+  { tier: "Silver", sponsors: [
+    { name: "Affordplan", logo: `${L}/silver-1.jpeg` }, { name: "Metropolis", logo: `${L}/silver-2.png` }, { name: "Quality Care India Ltd.", logo: `${L}/silver-3.png` }
+  ] },
+  { tier: "Bronze", sponsors: [
+    { name: "BD", logo: `${L}/bronze-1.png` }, { name: "BPL Medical Technologies", logo: `${L}/bronze-2.png` }, { name: "Charnock Hospitals", logo: `${L}/bronze-3.png` },
+    { name: "Dr Lal PathLabs", logo: `${L}/bronze-4.png` }, { name: "Fortis", logo: `${L}/bronze-5.png` }, { name: "Intuitive", logo: `${L}/bronze-6.jpeg` },
+    { name: "P. D. Hinduja Hospital & Medical Research Centre", logo: `${L}/bronze-7.jpeg` }, { name: "Wipro GE HealthCare", logo: `${L}/bronze-8.png` }
+  ] },
+  { tier: "Session", sponsors: [
+    { name: "Agilus Diagnostics", logo: `${L}/session-1.png` }, { name: "Ambuja Neotia Healthcare Venture Limited", logo: `${L}/session-2.png` }, { name: "Khaitan & Co", logo: `${L}/session-3.jpeg` },
+    { name: "Mediversal", logo: `${L}/session-4.jpeg` }, { name: "RAD365", logo: `${L}/session-5.png` }, { name: "Stryker", logo: `${L}/session-6.png` }
+  ] }
+];
+
+// Neutral illustrations (no real people, no event branding). Used wherever we hold no photo that truly belongs to the text beside it.
+export const art = (name: "stage" | "audience" | "panel" | "podium" | "network" | "roundtable" | "award" | "delhi" | "person") => `/images/generic/${name}.svg`;
+
+// Nobody is confirmed for 2027 yet, so every profile is a placeholder. When someone is confirmed, fill in name, role, org and photo.
+export type Profile = { slug: string; group: string; label: string; kind: string; name?: string; role?: string; org?: string; photo?: string; about?: string };
+const slots = (group: string, kind: string, slug: string, n: number): Profile[] =>
+  Array.from({ length: n }, (_, i) => ({ slug: `${slug}-${i + 1}`, group, kind, label: `${kind} ${String(i + 1).padStart(2, "0")}` }));
+export const lineup: Profile[] = [...slots("Speakers", "Speaker", "speaker", 4), ...slots("Experts", "Expert", "expert", 4), ...slots("Special Invitees", "Special Invitee", "special-invitee", 4)];
+export const TBA = "To be announced";
+
+// Sponsor videos of the 12th summit (2026) on youtube.com/@nathealthindia. Names and roles are the captions inside the videos, stills are frames of them.
+export const photo = (slug: string) => `/images/speakers/${slug}.webp`;
+export const sponsorVideos = [
+  { slug: "varun-khanna", name: "Mr. Varun Khanna", role: "Group Managing Director", org: "Quality Care India Ltd.", video: "S1nXx_2fHAg", sponsor: "Silver Sponsor" },
+  { slug: "himanshu-baid", name: "Mr. Himanshu Baid", role: "Managing Director", org: "Poly Medicure Ltd.", video: "VLZoO-ARBc0", sponsor: "Gold Sponsor" },
+  { slug: "rishubh-gupta", name: "Dr. Rishubh Gupta", role: "Managing Director", org: "Roche Diagnostics India and Neighbouring Markets", video: "ytRR8s7P1TY", sponsor: "Gold Sponsor" },
+  { slug: "shravan-subramanyam", name: "Dr. Shravan Subramanyam", role: "Managing Director & Group CEO", org: "BPL Medical Technologies", video: "1MMDtVLP_E0", sponsor: "Bronze Sponsor" },
+  { slug: "prashant-sharma", name: "Mr. Prashant Sharma", role: "Managing Director", org: "Charnock Hospitals", video: "TyRh1BaJ6Sk", sponsor: "Bronze Sponsor" }
+];
+
+// 12th summit session recordings on the same channel.
+export const recordings = [
+  { title: "Session 1: Allied Healthcare Professionals", video: "0MbjhtbQR-E", img: "/images/speakers/summit-2026-session1.webp" },
+  { title: "Startup Session", video: "-ZOvoxmAcnA", img: "/images/speakers/summit-2026-startup.webp" }
+];
+
+// Summits by year: nathealthindia.org/etn/annual-summit-20xx/. 2026 date, venue and theme are from the summit's own video artwork,
+// its topics from NATHEALTH's pre-event release (biovoicenews.com). 2024 cards are photo-gallery headings (the page lists no sessions).
+export const summits = [
+  { year: "2026", edition: "12th", date: "24–25 Mar 2026", time: "", venue: "The Lalit, New Delhi", href: "https://www.youtube.com/@nathealthindia", theme: "True partnership towards Viksit Bharat 2047",
+    cards: ["Scaling Allied Healthcare Professionals", "Startups and Innovation", "AI and Digital Health at Population Scale", "Provider–MedTech Convergence", "Financing Access and Affordability", "Healthcare Deregulation and Structural Reform"] },
+  { year: "2025", edition: "11th", date: "19 Mar 2025", time: "10:00 – 16:00", venue: "Shangri La Eros, New Delhi", href: `${N}/etn/annual-summit-2025/`, theme: "Ideas to propel healthcare in India towards Viksit Bharat",
+    cards: ["Viksit Bharat – Catalyzing Stronger Partnerships between Public and Private Sector", "A New Look at Healthcare Compliances in India and ways to accelerate sectorial momentum while ensuring adherence", "Realizing the full potential of MedTech Industry in India 2.0", "Accelerating Digital Health Adoption & Creating Pathways for Scalable Healthcare Innovations", "Role of National Health Claim Exchange (NHCX) in Digital Health Convergence", "Igniting Medical Value Travel (MVT) and Building the Heal in India Brand"] },
+  { year: "2024", edition: "10th", date: "21–22 Mar 2024", time: "10:00 – 16:00", venue: "The Lalit, New Delhi", href: `${N}/etn/annual-summit-2024/`, theme: "Building Blocks and Role of Private Sector Ecosystem",
+    cards: ["Curtain Raiser", "Health Financing", "Digital Health", "Patient Safety", "NATHEALTH Healthcare CSR Awards", "Startup Pavilion"] },
+  { year: "2023", edition: "9th", date: "22–23 Mar 2023", time: "10:00 – 16:00", venue: "The Lalit, New Delhi", href: `${N}/etn/annual-summit-2023/`, theme: "Addressing current barriers & unlocking critical pathways towards universal health coverage", cards: [] as string[] }
+];
+
+// Other events by year, from nathealthindia.org/events/.
+export type Ev = { day: string; mon: string; title: string; kind: string; place?: string; href: string };
+const E = (slug: string) => `${N}/etn/${slug}/`;
+export const events: Record<string, Ev[]> = {
+  "2026": [{ day: "24", mon: "March", title: "12th Annual Arogya Bharat Summit", kind: "Annual Summit", place: "The Lalit, New Delhi", href: "https://www.youtube.com/@nathealthindia" }],
+  "2025": [
+    { day: "18", mon: "December", title: "Investment Workshop & Kolkata Roundtable", kind: "Roundtable", place: "Kolkata", href: E("investment-workshop-kolkata-roundtable") },
+    { day: "12", mon: "September", title: "Cross Regional Roundtable", kind: "Roundtable", href: E("cross-regional-roundtable-12-september-2025") },
+    { day: "04", mon: "June", title: "Pune Roundtable", kind: "Roundtable", place: "Pune", href: E("pune-roundtable-4-june-2025") },
+    { day: "02", mon: "June", title: "NATHEALTH Western Region Networking", kind: "Networking", href: E("nathealth-western-region-networking-june-2") },
+    { day: "25", mon: "April", title: "NATHEALTH Providers Forum", kind: "Forum", href: E("nathealth-providers-forum-25th-april-2025") },
+    { day: "24", mon: "April", title: "NATHEALTH Diagnostic Forum", kind: "Forum", href: E("nathealth-diagnostic-forum-24th-april-2025") },
+    { day: "19", mon: "March", title: "11th Annual Arogya Bharat Summit", kind: "Annual Summit", place: "Shangri La Eros, New Delhi", href: E("annual-summit-2025") }
+  ],
+  "2024": [{ day: "21", mon: "March", title: "10th Annual Arogya Bharat Summit", kind: "Annual Summit", place: "The Lalit, New Delhi", href: E("annual-summit-2024") }],
+  "2023": [
+    { day: "08", mon: "December", title: "Northern Region Roadshow: UKGIS Dehradun", kind: "Roadshow", place: "Dehradun", href: E("northern-region-roadshow-ukgis-dehradun") },
+    { day: "29", mon: "September", title: "Guwahati Roadshow", kind: "Roadshow", place: "Guwahati", href: E("guwahati-roadshow-29-september") },
+    { day: "27", mon: "July", title: "Chennai Roadshow", kind: "Roadshow", place: "Chennai", href: E("chennai-roadshow-27-july") },
+    { day: "21", mon: "July", title: "Mohali Roadshow", kind: "Roadshow", place: "Mohali", href: E("mohali-roadshow-21-july") },
+    { day: "22", mon: "March", title: "9th Annual Summit", kind: "Annual Summit", place: "The Lalit, New Delhi", href: E("annual-summit-2023") }
+  ],
+  "2022": [
+    { day: "25", mon: "November", title: "Western Region Roadshow", kind: "Roadshow", place: "Nagpur", href: E("western-region-roadshow-2022") },
+    { day: "28", mon: "March", title: "Annual Summit 2022", kind: "Annual Summit", place: "Hybrid", href: E("annual-summit-2022") }
+  ]
+};
+
+// "What are the BENEFITS?" on community.nathealthindia.org/register. The headings are the page's own wording; the one-line texts are ours.
+export const communityBenefits = [
+  { title: "Leverage the Expertise of the Ecosystem", desc: "Connect with providers, diagnostics, MedTech, insurance and startups in one digital community." },
+  { title: "Learn From Industry's Best Practices", desc: "Upgrade your professional skill sets and pick up strategies to scale up your business." },
+  { title: "Play a Part in Improving Policies & Systems", desc: "Add your voice to the issues NATHEALTH takes to policymakers." },
+  { title: "Stay Ahead With Latest Innovations and Trends", desc: "Get access to vital thought leadership papers, and create social impact through collaborative philanthropy." }
+];
+
+// nathealthindia.org publishes no FAQ (checked 2026-12-15: no page, no search result), so these answers restate facts published on
+// nathealthindia.org and the community portal. Replace with NATHEALTH's approved FAQ when there is one.
+export const faqs = [
+  { q: "What is the Arogya Bharat Summit?", a: "It is NATHEALTH's annual flagship: a cross-sectoral thought leadership conclave for the Healthcare 2047 roadmap and beyond, bringing policymakers and every segment of the healthcare industry to one stage." },
+  { q: "When and where is the 2027 summit?", a: "The 13th edition is planned for 2027 in New Delhi. The final date and venue will be announced by NATHEALTH. Show your interest and we will write to you when they are confirmed." },
+  { q: "How do I take part or become a sponsor?", a: "Fill in the Show Interest form with your name, organisation and designation, or write to secretariat@nathealth.co.in. The NATHEALTH secretariat will get back to you." },
+  { q: "What is the One NATHEALTH Community?", a: "It is NATHEALTH's digital membership: an online community where healthcare organisations and startups learn from best practices, access thought leadership papers and take part in improving policies and systems. You can register on the community portal." },
+  { q: "Who are NATHEALTH's members?", a: "Hospitals, labs and diagnostics, home care, senior care, suppliers, investors, technology companies, academia and not-for-profit organisations. NATHEALTH was established in 2012." }
+];
+
+// Illustration per 2025/2024 session title and per event kind, so picture and text always agree.
+export const sessionArt: Record<string, ReturnType<typeof art>[]> = {
+  "2025": [art("roundtable"), art("podium"), art("stage"), art("network"), art("panel"), art("delhi")],
+  "2024": [art("stage"), art("podium"), art("network"), art("audience"), art("award"), art("roundtable")],
+  "2023": [art("panel")]
+};
+export const kindArt: Record<string, string> = { "Annual Summit": art("stage"), Roundtable: art("roundtable"), Networking: art("network"), Forum: art("panel"), Roadshow: art("podium") };
+
+// The only real event photos on the site. All nine were taken at the 11th Annual Summit (its backdrop and date are in the pictures).
+// The people are not identified by NATHEALTH, so captions describe the scene only.
+export const galleryTitle = "Moments From the 11th Annual Summit, March 2025";
+export const galleryPhotos: [string, string][] = [
+  ["hero-hall", "The summit hall"], ["opening-address", "An address from the podium"], ["audience", "Delegates applauding"],
+  ["panel", "A panel session on stage"], ["ministry-session", "A session joined by video"], ["award", "An award presentation"],
+  ["panel-wide", "A felicitation on stage"], ["group", "A group photograph"], ["speaker", "A speaker on stage"]
+];

@@ -1,52 +1,43 @@
-# /v7: NATHEALTH site in the Evenza layout
+# /v7: the 2027 Annual Summit site
 
-The `/v7` pages copy the Evenza event template (nayonacademy.com/html/evenzax) closely. The code is our own, but it uses the template's real sizes, fonts and motion values. Every piece of text and every outbound link comes from nathealthindia.org. No template images or speaker photos are shipped.
+`/v7` is the live site; `/` redirects to it (next.config.ts). It combines both Evenza home pages (evenzax/index.html and index-2.html) in our own code, in blue, around the 13th Arogya Bharat Summit 2027 and the One NATHEALTH Community. No template images are shipped.
 
 ## Pages
-| Route | Template page | Content source |
+| Route | Template page | Content |
 |---|---|---|
-| `/v7` | index.html | home, about-us, etn/annual-summit-2023/2024/2025 |
-| `/v7/about` | about.html | about-us, become-a-member ("Why Join?", "What's Unique?"), our-team |
-| `/v7/event` | event.html | events (roundtables, forums, roadshows), annual-summit pages, become-a-member (fees) |
-| `/v7/news` | news-grid.html | home "In The News" headlines and recent events from /events/ |
-| `/v7/contact` | contact.html | contact-us (address, phone, email, form fields, social links) |
+| `/v7` | index.html + index-2.html | 2027 summit, schedule banner, sponsors, community, speakers, sponsor videos, countdown, FAQ |
+| `/v7/about` | about.html | about-us, become-a-member |
+| `/v7/speakers`, `/v7/speakers/[slug]` | team.html, team-details.html | 2027 line-up: Speakers, Experts, Special Invitees, all placeholders until confirmed (`/v7/experts` redirects here) |
+| `/v7/event` | event.html + gallery.html | events by year, then the photo gallery. Heading is "Events" only; no pricing (user request) |
+| `/v7/news` | news-grid.html | "In The News" headlines and recent events; not in the nav |
+| `/v7/contact` | contact.html | the Show Interest form |
 
 ## Code
-- `app/v7/shared.tsx` holds what every page uses:
-  - data: nav, leaders, summits, news, social
-  - motion: `Scrub` for the SplitText wave, `SecTitle`
-  - layout: `ThemeBtn`, `Footer`, `TopBar`, `Cta`, `Breadcrumb`, and `V7Frame`, which is the Shell plus CTA plus footer
-- The page frame (preloader, cursor and sticky header) is `Shell` in `app/v5/V5Page.tsx`.
-- All `ez-*` styles are in `app/v7/v7.css`. The inner-page styles are in the "inner pages" block.
+- `app/v7/data.ts`: all content, with the source of each block. Change the summit date, sponsors, speakers, events and FAQ here only.
+- `app/v7/Header.tsx`: header, search and mobile menu. `app/v7/shared.tsx`: titles, buttons, footer, page frame. `app/v7/sections/`: home sections.
+- `app/v7/submit.ts`: both forms. Posts JSON to `NEXT_PUBLIC_INTEREST_ENDPOINT`, or opens the visitor's mail app when it is not set.
+- `app/v7/responsive.css`: header and large-screen rules.
 
-## Colour
-- The main colour is blue: `--theme: #2563EB`.
-- The logo red is `--accent: #E21E26`. It appears only on small details:
-  - the hero call-to-action button and the red fill on button hover
-  - the marks under titles and some icons
-  - the date badges
-  - the back-to-top button and the loading spinner
+## Decisions (user, 2026-12-15)
+- Must present well on large screens and phones. Body container widens at 1700px; from 2200px `zoom` scales header, main and footer, so never use vh/vw for text or fixed heights.
+- Header uses the template's wide containers (1536/1621px). The logo is always the original artwork in its own red and dark blue, never recoloured (user, 2026-12-15, after trying white and bright blue). Use `nathealth-logo.webp` as it is everywhere (byte-identical to nathealthindia.org/wp-content/uploads/2022/08/nathealth-logo.webp): no recolour, outline, filter, or anything white behind it, also on the dark header and footer. The user insisted after trying every alternative, knowing the dark blue is faint on navy.
+- Dr. Sangita Reddy's photo is removed from the hero. 
+- "Become a Member" is no longer the main action: every main button is Show Interest.
+- The template's testimonials are the sponsors' videos from the 12th summit.
+- Colour: blue `--theme` #2563EB, logo red `--accent` #E21E26 on small details only.
 
-## Content gaps and placeholders
-- **2027 summit:** no date or venue has been announced. The hero says "Coming Soon / Dates to be announced", and the countdown is commented out.
-- **"15+ Iconic Speakers"** in the home about block is a figure taken from the template. It is not confirmed.
-- **Press releases:** the list on nathealthindia.org renders no items, so the news grid mixes the three known headlines with recent events.
-- **Event photos:** the site gives no photos for roundtables and forums. Those cards use 2025 summit photos, which are decorative only.
-- **Membership:** the site's join button links to `#`. "Join Now" goes to the become-a-member page.
-- **Contact:**
-  - The site has no map embed. The map is Google Maps' keyless embed, searched for the K.G. Marg address.
-  - The form has no backend. Send opens the visitor's mail app, addressed to secretariat@nathealth.co.in.
-- **Newsletter:** the form is not wired up.
-- **Leader photos:**
-  - Dr. Sangita Reddy, Himanshu Baid and Shankha Banerjee use resized local copies in `public/images/leaders/`.
-  - The other leader photos load from nathealthindia.org.
+- **No wrong photo beside any text** (user, 2026-12-15; the clients are senior and non-technical). Nobody is confirmed for 2027, so people are labelled placeholders ("Speaker 01", "To be announced"). Pictures are neutral illustrations (`public/images/generic`, `art()` in data.ts). Real photos appear only in the two galleries, titled "11th Annual Summit, March 2025", with scene-only captions, and in the sponsor videos of the 12th summit.
+- Motion follows the template's main.js and main.css timings, including eased wheel scrolling (`useSmoothWheel.ts`). Exception: buttons fill logo red on hover.
+
+## To confirm with NATHEALTH before launch
+- **Summit date**: 25 December 2027 is the user's working date, labelled "Tentative"; it is Christmas Day, while past summits were in March. It drives the countdown. Venue is "to be announced". Set `SUMMIT` in data.ts.
+- **Sponsor logos**: copied from one.nathealthindia.org/sponsored/, a members' page marked confidential. Confirm they may be shown publicly, and whether sponsors approve use on a 2027 page.
+- **FAQ**: nathealthindia.org publishes none. The answers restate facts from their site and the community portal.
+- **Line-up**: fill in `lineup` in data.ts as people confirm (name, role, org, photo, about).
+- **Sponsor videos**: stills, names and roles come from the 12th summit videos (roles as of March 2026).
+- **2024 session titles** are gallery headings on the 2024 page; the 2023 page repeats the same list, so check them.
+- **Phone**: shows 000000000 until a real number is given.
+- **12th summit topics** come from the pre-event press release, not a final agenda.
 
 ## Social links (confirmed by the user)
-Facebook https://www.facebook.com/nathealthindia, X https://x.com/nathealthindia, LinkedIn https://www.linkedin.com/company/nathealthindia/, YouTube https://www.youtube.com/@nathealthindia. Use these on every page.
-
-## Dec 15 changes
-- Nav: Home, About Us, Experts (`/v7/experts`), Events, Show Interest (`/v7/contact`). The News page stays at `/v7/news` but is out of the nav; nav labels may change on Jyotsana's recommendation.
-- `/v7/contact` is the public "Show Your Interest" form: name, email, organisation, phone, designation (mailto shortcut, no backend). The RSVP form for invitees is separate and not built.
-- `/v7/experts`: the 5 leaders in a 3-column grid of circle photos (Anwesha Pandey removed at the user's request). The Governing Council list was removed at the user's request.
-- Siddhartha Bhattacharya's photo is removed everywhere (user request). Phone shows the placeholder 000000000 everywhere until a real number is given.
-- Membership pricing section removed from `/v7/event`.
+Facebook https://www.facebook.com/nathealthindia, X https://x.com/nathealthindia, LinkedIn https://www.linkedin.com/company/nathealthindia/, YouTube https://www.youtube.com/@nathealthindia. In `app/v7/social.ts`.

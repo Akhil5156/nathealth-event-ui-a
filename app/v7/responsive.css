@@ -1,0 +1,80 @@
+/* Header, off-canvas menu, search, and the large-screen rules shared by every /v7 page. */
+.v5.v7 :is(h1, h2, h3, h4, h5, h6) { letter-spacing: 0; } /* globals.css tightens h1/h2; the template does not */
+
+/* ---- header ---- */
+.ez-header { position: absolute; inset: 0 0 auto; z-index: 9999; }
+.ez-header-wrap { width: min(1536px, calc(100% - 48px)); margin: 0 auto; box-sizing: border-box; }
+.ez-header-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 30px; border-radius: 100px; background: #fff; }
+/* inner pages: the template's see-through header */
+.ez-header.inner .ez-header-wrap { width: min(1621px, calc(100% - 48px)); }
+.ez-header.inner:not(.sticky) { border-bottom: 1px solid rgba(255,255,255,.3); }
+.ez-header.inner .ez-header-bar { padding: 18px 0; border-radius: 0; background: none; }
+.ez-header.inner:not(.sticky) .ez-nav a { color: #fff; }
+.ez-header.inner:not(.sticky) .ez-round:not(:hover) { color: #fff; border-color: rgba(255,255,255,.7); }
+.ez-header.sticky { position: fixed; background: #fff; box-shadow: rgba(149,157,165,.2) 0 8px 24px; animation: v5-drop .5s ease; }
+.ez-header.sticky .ez-header-bar { padding: 14px 0; border-radius: 0; }
+.ez-logo img { display: block; height: 48px; width: auto; }
+.ez-nav { display: flex; gap: 40px; }
+.ez-nav a { position: relative; font: 500 16px/1.6 "Bricolage Grotesque", sans-serif; text-transform: uppercase; color: var(--header); transition: color .4s ease-in-out; }
+.ez-nav a::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: var(--accent); transition: width .4s ease-in-out; }
+.ez-nav a:hover::after, .ez-nav a.active::after { width: 100%; }
+.ez-nav a:hover, .ez-nav a.active { color: var(--theme); }
+.ez-header-right { display: flex; align-items: center; gap: 14px; }
+.ez-header-btn { padding: 21px 34px; }
+.ez-round { flex: none; display: grid; place-items: center; width: 55px; height: 55px; padding: 0; border-radius: 50%; border: 1px solid #D8DDE1; background: none; color: var(--header); cursor: pointer; transition: .4s; }
+.ez-round:hover { background: var(--theme); border-color: var(--theme); color: #fff; }
+.ez-burger { display: none; }
+
+/* ---- off-canvas menu ---- */
+.ez-offcanvas-wrap, .ez-search { position: fixed; inset: 0; z-index: 100000; background: rgba(0,13,68,.6); overscroll-behavior: contain; }
+.ez-offcanvas { position: absolute; inset: 0 0 0 auto; width: min(420px, 100%); box-sizing: border-box; padding: 28px; overflow-y: auto; background: #fff; display: flex; flex-direction: column; gap: 28px; }
+.ez-offcanvas-top { display: flex; align-items: center; justify-content: space-between; }
+.ez-offcanvas-top img { height: 44px; }
+.ez-offcanvas nav { display: grid; }
+.ez-offcanvas nav a { padding: 14px 0; border-bottom: 1px solid #D8DDE1; font: 600 20px "Bricolage Grotesque", sans-serif; color: var(--header); }
+.ez-offcanvas nav a:hover, .ez-offcanvas nav a.active { color: var(--theme); }
+.ez-offcanvas .ez-btn { justify-content: center; }
+.ez-offcanvas ul { display: grid; gap: 16px; }
+.ez-offcanvas li { display: flex; gap: 12px; color: var(--header); }
+.ez-offcanvas li svg { flex: none; margin-top: 5px; color: var(--accent); }
+.ez-offcanvas li a { color: inherit; word-break: break-all; }
+.ez-offcanvas-social { display: flex; gap: 12px; }
+.ez-offcanvas-social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #D8DDE1; color: var(--header); }
+
+/* ---- search ---- */
+.ez-search { padding: 120px 24px 24px; }
+.ez-search-box { width: min(760px, 100%); margin: 0 auto; box-sizing: border-box; padding: 24px; border-radius: 30px; background: #fff; }
+.ez-search-field { display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 22px; border: 1px solid #D8DDE1; border-radius: 60px; color: var(--theme); }
+.ez-search-field:focus-within { border-color: var(--theme); }
+.ez-search-field input { flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: none; font: 400 18px "DM Sans", sans-serif; color: var(--header); }
+.ez-search-field button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--theme); color: #fff; cursor: pointer; }
+.ez-search-box ul { margin-top: 14px !important; }
+.ez-search-box li a { display: flex; justify-content: space-between; gap: 20px; padding: 12px 22px; border-radius: 14px; color: var(--header); font-weight: 500; }
+.ez-search-box li a:hover { background: #F5F7FA; color: var(--theme); }
+.ez-search-box em { flex: none; font-style: normal; font-size: 14px; color: var(--text); }
+.ez-search-box p { padding: 18px 22px 4px !important; }
+
+/* ---- large screens ----
+   From 1700px the body container widens. From 2200px (QHD, 4K, stage and lobby displays) the whole page scales up, so a 4K wall shows
+   the same composition as a 1920px laptop instead of small text in the middle. zoom is on header, main and footer, not on the root:
+   the custom cursor must keep 1:1 pointer coordinates. Sections must not use vh/vw for text or fixed heights, zoom multiplies them. */
+@media (min-width: 1700px) { .v7 { --ez-w: 1480px; } }
+@media (min-width: 2200px) { .v7 { --k: 1.2; } }
+@media (min-width: 2500px) { .v7 { --k: 1.36; } }
+@media (min-width: 3000px) { .v7 { --k: 1.6; } }
+@media (min-width: 3600px) { .v7 { --k: 2; } }
+@media (min-width: 2200px) { .v7 > header, .v7 > main, .v7 > footer, .v7 > .ez-search, .v7 > .ez-offcanvas-wrap { zoom: var(--k); } }
+
+@media (max-width: 1199px) {
+  .ez-nav { display: none; }
+  .ez-burger { display: grid; }
+  .ez-header .ez-header-bar, .ez-header.inner .ez-header-bar, .ez-header.sticky .ez-header-bar { padding: 14px 0; }
+  .ez-header:not(.inner):not(.sticky) .ez-header-bar { margin-top: 16px; padding: 12px 16px 12px 26px; }
+}
+@media (max-width: 767px) {
+  .ez-header-wrap, .ez-header.inner .ez-header-wrap, .ez-container { width: calc(100% - 32px); }
+  .ez-header-btn { display: none; }
+  .ez-logo img { height: 38px; }
+  .ez-round { width: 46px; height: 46px; }
+  .ez-search { padding-top: 40px; }
+}
