@@ -5,14 +5,14 @@ export const N = "https://nathealthindia.org";
 export const COMMUNITY = "https://community.nathealthindia.org";
 export const INTEREST = "/v7/contact"; // the Show Interest form
 
-// The 2027 summit. The date is the one the user gave (25 December 2027) and NATHEALTH has not announced it, so every label says
+// The 2027 summit. The date is the one the user gave (25 March 2027) and NATHEALTH has not announced it, so every label says
 // "tentative". When it is confirmed: change `start`, the labels below, and set `confirmed` to true; the countdown and all pages follow.
 export const SUMMIT = {
   edition: 13,
   name: "13th NATHEALTH Annual Arogya Bharat Summit",
-  start: "2027-12-25T10:00:00+05:30",
+  start: "2027-03-25T10:00:00+05:30",
   confirmed: false,
-  dateLabel: "25 December 2027",
+  dateLabel: "25 March 2027",
   dateNote: "Tentative, to be confirmed",
   timeLabel: "Timings to be announced",
   city: "New Delhi",

@@ -30,7 +30,7 @@
 - Motion follows the template's main.js and main.css timings, including eased wheel scrolling (`useSmoothWheel.ts`). Exception: buttons fill logo red on hover.
 
 ## To confirm with NATHEALTH before launch
-- **Summit date**: 25 December 2027 is the user's working date, labelled "Tentative"; it is Christmas Day, while past summits were in March. It drives the countdown. Venue is "to be announced". Set `SUMMIT` in data.ts.
+- **Summit date**: 25 March 2027 is the user's working date, labelled "Tentative". The user confirmed on 2026-12-16 that the summit is always in March (never December), as in past years; the exact day is still to be confirmed (Good Friday is 26 March 2027). It drives the countdown. Venue is "to be announced". Set `SUMMIT` in data.ts.
 - **Sponsor logos**: copied from one.nathealthindia.org/sponsored/, a members' page marked confidential. Confirm they may be shown publicly, and whether sponsors approve use on a 2027 page.
 - **FAQ**: nathealthindia.org publishes none. The answers restate facts from their site and the community portal.
 - **Leadership**: the five confirmed leaders on `/v7/about` are `leaders` in data.ts, President first; photos load directly from nathealthindia.org, as the user asked, so they break if moved there. Hover is a gentle zoom, not the template's blur-wipe, which the user rejected on these photos.

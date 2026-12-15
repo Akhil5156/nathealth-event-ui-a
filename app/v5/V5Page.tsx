@@ -10,9 +10,9 @@ export const IMG = "/images/summit-2025";
 export const UP = "https://nathealthindia.org/wp-content/uploads";
 export const REGISTER = "/v7/contact"; // our own Show Interest page, not nathealthindia.org/contact-us/
 // Summit year 2027 (user, 2026-12-15); 25 December kept from the date the user gave, year moved to 2027 — confirm. the 10:00 IST start is carried over from the 2025 edition. The countdown and every date label read these.
-export const EVENT_START = new Date("2027-12-25T10:00:00+05:30");
-export const DATE_SHORT = "25 Dec 2027";
-const DATE_LONG = "25 December 2027";
+export const EVENT_START = new Date("2027-03-25T10:00:00+05:30");
+export const DATE_SHORT = "25 Mar 2027";
+const DATE_LONG = "25 March 2027";
 const EASE = [0.645, 0.045, 0.355, 1] as const; // the template's img-custom-anim curve
 
 const nav = [["Home", "#top"], ["About", "#about"], ["Sessions", "#sessions"], ["Gallery", "#gallery"], ["Media", "#media"], ["Contact", "#contact"]];
@@ -190,7 +190,7 @@ export function TreeOnView() {
 
 // shortcut: the hero renders twice (photo, then tree) so the client can compare; delete the losing one.
 export function Hero({ tree, second = false }: { tree: boolean; second?: boolean }) {
-  const [day, mon, yr] = DATE_SHORT.split(" "); // "25 Dec 2027" -> 25 / DEC, 27, as the template prints "10-18 OCT, 25"
+  const [day, mon, yr] = DATE_SHORT.split(" "); // "25 Mar 2027" -> 25 / DEC, 27, as the template prints "10-18 OCT, 25"
   return (
     <section className={`v5-hero${second ? " v5-hero-alt" : ""}`} style={{ backgroundImage: `url(${IMG}/audience.webp)` }}>
       <div className="v5-hero-shape" aria-hidden />
