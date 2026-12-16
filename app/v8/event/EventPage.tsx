@@ -8,7 +8,7 @@ import { SUMMIT, art, events, galleryPhotos, galleryTitle, kindArt } from "../da
 import { Breadcrumb, SecTitle, ThemeBtn, V7Frame } from "../shared";
 import "../sections/c.css";
 
-// /v7/event: the Evenza event list (event.html) by year, then its gallery (gallery.html), then the 2027 banner.
+// /v8/event: the Evenza event list (event.html) by year, then its gallery (gallery.html), then the 2027 banner.
 // Event rows show an illustration of the kind of event; the gallery is the only place with real photos, all from the 11th summit.
 const photos = galleryPhotos;
 const years = Object.keys(events).sort().reverse();

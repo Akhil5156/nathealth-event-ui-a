@@ -1,4 +1,4 @@
-/* Header, off-canvas menu, search, and the large-screen rules shared by every /v7 page. */
+/* Header, off-canvas menu, search, and the large-screen rules shared by every /v8 page. */
 .v5.v7 :is(h1, h2, h3, h4, h5, h6) { letter-spacing: 0; } /* globals.css tightens h1/h2; the template does not */
 
 /* ---- header ---- */

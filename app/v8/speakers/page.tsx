@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Speakers", description, openGraph: {
 
 const groups = [...new Set(lineup.map((p) => p.group))];
 
-// /v7/speakers: the Evenza team page (team.html). Nobody is confirmed yet, so each group shows labelled placeholders.
+// /v8/speakers: the Evenza team page (team.html). Nobody is confirmed yet, so each group shows labelled placeholders.
 export default function SpeakersPage() {
   return (
     <V7Frame inner>

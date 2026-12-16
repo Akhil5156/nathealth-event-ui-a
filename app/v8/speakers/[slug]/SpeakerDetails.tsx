@@ -7,7 +7,7 @@ import { SUMMIT, TBA, art, lineup } from "../../data";
 import { Breadcrumb, SecTitle, ThemeBtn, V7Frame } from "../../shared";
 import { SpeakerCard } from "../../sections/SpeakerCard";
 
-// /v7/speakers/<slug>: the Evenza team-details page. Fields fall back to "To be announced" until data.ts has the person.
+// /v8/speakers/<slug>: the Evenza team-details page. Fields fall back to "To be announced" until data.ts has the person.
 export function SpeakerDetails({ slug }: { slug: string }) {
   const i = lineup.findIndex((x) => x.slug === slug);
   const p = lineup[i];
@@ -55,8 +55,8 @@ export function SpeakerDetails({ slug }: { slug: string }) {
           </div>
 
           <nav className="ez-spd-nav" aria-label="Speakers">
-            <Link href={`/v7/speakers/${at(-1).slug}`} rel="prev"><span className="ez-spd-arrow"><ArrowLeft size={18} /></span><span><small>Previous</small>{label(-1)}</span></Link>
-            <Link href={`/v7/speakers/${at(1).slug}`} rel="next"><span><small>Next</small>{label(1)}</span><span className="ez-spd-arrow"><ArrowRight size={18} /></span></Link>
+            <Link href={`/v8/speakers/${at(-1).slug}`} rel="prev"><span className="ez-spd-arrow"><ArrowLeft size={18} /></span><span><small>Previous</small>{label(-1)}</span></Link>
+            <Link href={`/v8/speakers/${at(1).slug}`} rel="next"><span><small>Next</small>{label(1)}</span><span className="ez-spd-arrow"><ArrowRight size={18} /></span></Link>
           </nav>
         </div>
       </section>

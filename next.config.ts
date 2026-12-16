@@ -5,9 +5,9 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }]
   },
-  // /v7 is the live site; temporary redirects, so the paths can still change.
+  // /v8 is the latest site; temporary redirects, so the paths can still change.
   redirects: async () => [
-    { source: "/", destination: "/v7", permanent: false }
+    { source: "/", destination: "/v8", permanent: false }
   ],
   headers: async () => [
     {

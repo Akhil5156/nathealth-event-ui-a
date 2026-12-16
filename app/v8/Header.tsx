@@ -10,15 +10,15 @@ import { social } from "./social";
 
 // Evenza headers. Home: contact bar plus white pill menu (index.html). Inner pages: transparent over the banner with a full-width
 // hairline (header-2 header-inner). Both use the template's wide header containers (1536 and 1621px), not the 1320px body width.
-export const nav = [["Home", "/v7"], ["About Us", "/v7/about"], ["Speakers", "/v7/speakers"], ["Events", "/v7/event"]];
+export const nav = [["Home", "/v8"], ["About Us", "/v8/about"], ["Speakers", "/v8/speakers"], ["Events", "/v8/event"]];
 const ADDRESS = "Surya Kiran Building, Flat No. 112, 1st Floor, K.G. Marg, New Delhi - 110002";
 const EMAIL = "secretariat@nathealth.co.in";
 
 const index: [string, string, string][] = [
   ...nav.map(([l, h]) => [l, "Page", h] as [string, string, string]),
-  ["Show Interest", "Page", INTEREST], ["News", "Page", "/v7/news"], ["Sponsors", "Section", "/v7#sponsors"], ["One NATHEALTH Community", "Section", "/v7#community"],
-  ...faqs.map((f) => [f.q, "FAQ", "/v7#faq"] as [string, string, string]),
-  ...Object.entries(events).flatMap(([y, list]) => list.map((e) => [`${e.title} (${y})`, "Event", "/v7/event"] as [string, string, string]))
+  ["Show Interest", "Page", INTEREST], ["News", "Page", "/v8/news"], ["Sponsors", "Section", "/v8#sponsors"], ["One NATHEALTH Community", "Section", "/v8#community"],
+  ...faqs.map((f) => [f.q, "FAQ", "/v8#faq"] as [string, string, string]),
+  ...Object.entries(events).flatMap(([y, list]) => list.map((e) => [`${e.title} (${y})`, "Event", "/v8/event"] as [string, string, string]))
 ];
 
 function SearchPanel({ onClose }: { onClose: () => void }) {
@@ -54,7 +54,7 @@ export function SiteHeader({ inner, sticky }: { inner: boolean; sticky: boolean 
     window.addEventListener("keydown", esc);
     return () => { document.documentElement.style.overflow = ""; window.removeEventListener("keydown", esc); };
   }, [open]);
-  const active = (h: string) => (h === "/v7" ? path === h : path.startsWith(h));
+  const active = (h: string) => (h === "/v8" ? path === h : path.startsWith(h));
 
   return (
     <>
@@ -70,7 +70,7 @@ export function SiteHeader({ inner, sticky }: { inner: boolean; sticky: boolean 
           </div>
         )}
         <div className="ez-header-wrap ez-header-bar">
-          <Link href="/v7" className="ez-logo"><img src="/images/nathealth-logo.webp" alt="NATHEALTH, Healthcare Federation of India" /></Link>
+          <Link href="/v8" className="ez-logo"><img src="/images/nathealth-logo.webp" alt="NATHEALTH, Healthcare Federation of India" /></Link>
           <nav className="ez-nav" aria-label="Main">{nav.map(([l, h]) => <a key={h} href={h} className={active(h) ? "active" : ""} aria-current={active(h) ? "page" : undefined}>{l}</a>)}</nav>
           <div className="ez-header-right">
             <button type="button" className="ez-round" aria-label="Search" onClick={() => setOpen("search")}><Search size={18} /></button>
