@@ -149,7 +149,7 @@ export default function AboutPage() {
           <div className="ez-home-speakers">
             {[0, 1, 4, 5, 8].map((n, i) => <SpeakerCard key={lineup[n].slug} profile={lineup[n]} delay={0.15 * i} />)}
           </div>
-          <Wow delay={0.3} className="ez-center ez-mt-btn"><ThemeBtn href="/v8/speakers">View The Line-Up</ThemeBtn></Wow>
+          <Wow delay={0.3} className="ez-center ez-mt-btn"><ThemeBtn href="/speakers">View The Line-Up</ThemeBtn></Wow>
         </div>
       </section>
 

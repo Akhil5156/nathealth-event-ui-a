@@ -67,7 +67,7 @@ export default function V7Page() {
             </motion.div>
             <motion.div className="ez-hero-bottom" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.5 }}>
               <ThemeBtn className="ez-btn-white-fill">Show Interest</ThemeBtn>
-              <Link href="/v8/speakers" className="ez-client-image">
+              <Link href="/speakers" className="ez-client-image">
                 <span>{[0, 1, 2, 3].map((n) => <img key={n} src={art("person")} alt="" />)}</span>
                 <p>Speakers To Be Announced</p>
               </Link>
@@ -106,7 +106,7 @@ export default function V7Page() {
             </Wow>
             <Wow delay={0.7}><p className="ez-about-text-2">Our vision: be the credible and unified voice of the healthcare ecosystem in improving access and quality of healthcare.</p></Wow>
             <Wow delay={0.9} className="ez-about-bottom">
-              <ThemeBtn href="/v8/about">About Us</ThemeBtn>
+              <ThemeBtn href="/about">About Us</ThemeBtn>
               <div className="ez-client-phn">
                 <span className="ez-client-avatar"><span className="ez-phone-icon"><Phone size={22} fill="currentColor" /></span></span>
                 <span><p>Call Us:</p><strong>000000000</strong></span>
@@ -158,7 +158,7 @@ export default function V7Page() {
         <div className="ez-container">
           <div className="ez-title-area">
             <SecTitle sub="Summit Speakers" title="Speakers To Be Announced Soon" />
-            <Wow delay={0.3}><ThemeBtn href="/v8/speakers">View The Line-Up</ThemeBtn></Wow>
+            <Wow delay={0.3}><ThemeBtn href="/speakers">View The Line-Up</ThemeBtn></Wow>
           </div>
           <div className="ez-home-speakers">
             {homeLineup.map((x, i) => <SpeakerCard key={x.slug} profile={x} delay={0.15 * i} />)}
@@ -233,7 +233,7 @@ export default function V7Page() {
                 <div className="ez-pricing-header"><h3>{p.name}</h3><p>What NATHEALTH delivers</p></div>
                 <h4>WHAT WE STAND FOR</h4>
                 <ul>{p.points.map((pt) => <li key={pt}><Check size={16} />{pt}</li>)}</ul>
-                <ThemeBtn href="/v8/about">Read More</ThemeBtn>
+                <ThemeBtn href="/about">Read More</ThemeBtn>
               </Wow>
             ))}
           </div>

@@ -108,14 +108,14 @@ export function Footer() {
     <footer className="ez-footer" id="contact" style={{ backgroundImage: `url(${art("audience")})` }}>
       <div className="ez-container ez-footer-grid">
         <Wow delay={0.2}>
-          <Link href="/v8" className="ez-footer-logo"><img src="/images/nathealth-logo.webp" alt="NATHEALTH, Healthcare Federation of India" /></Link>
+          <Link href="/" className="ez-footer-logo"><img src="/images/nathealth-logo.webp" alt="NATHEALTH, Healthcare Federation of India" /></Link>
           <p className="ez-footer-text">A credible and unified voice of the healthcare ecosystem, working to improve access and quality of healthcare in India.</p>
           <div className="ez-footer-social">{social.map(({ Icon, href, label }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}><Icon size={15} /></a>)}</div>
         </Wow>
         <Wow delay={0.4}>
           <h3 className="ez-widget-head">Quick Links<span /></h3>
           <ul className="ez-list">
-            {[["About us", "/v8/about"], ["Speakers", "/v8/speakers"], ["Events", "/v8/event"], ["Become a Member", `${N}/become-a-member/`], ["NATHEALTH Speaks", `${N}/nathealth-speaks/`], ["Careers", `${N}/careers/`]].map(([l, h]) => (
+            {[["About us", "/about"], ["Speakers", "/speakers"], ["Events", "/event"], ["Become a Member", `${N}/become-a-member/`], ["NATHEALTH Speaks", `${N}/nathealth-speaks/`], ["Careers", `${N}/careers/`]].map(([l, h]) => (
               <li key={l}>{h.startsWith("/") ? <Link href={h}><ChevronRight size={14} />{l}</Link> : <a href={h} {...ext(h)}><ChevronRight size={14} />{l}</a>}</li>
             ))}
           </ul>
@@ -144,7 +144,7 @@ export function Footer() {
         <div className="ez-container">
           <p>©2026 Healthcare Federation of India. All rights reserved.</p>
           <ul>
-            <li><Link href="/v8/contact">Show Interest</Link></li>
+            <li><Link href="/contact">Show Interest</Link></li>
             <li><a href={`${N}/ucpmp/`} target="_blank" rel="noreferrer">UCPMP</a></li>
           </ul>
         </div>
@@ -182,7 +182,7 @@ export function Breadcrumb({ title, img = "stage" }: { title: string; img?: Para
       <div className="ez-container">
         <motion.div className="ez-page-heading" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.9 }}>
           <h1>{title}</h1>
-          <ul><li><Link href="/v8">Home</Link></li><li aria-hidden><ArrowRight size={16} /></li><li>{title}</li></ul>
+          <ul><li><Link href="/">Home</Link></li><li aria-hidden><ArrowRight size={16} /></li><li>{title}</li></ul>
         </motion.div>
       </div>
     </section>

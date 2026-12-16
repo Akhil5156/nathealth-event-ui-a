@@ -3,7 +3,7 @@
 
 export const N = "https://nathealthindia.org";
 export const COMMUNITY = "https://community.nathealthindia.org";
-export const INTEREST = "/v8/contact"; // the Show Interest form
+export const INTEREST = "/contact"; // the Show Interest form
 
 // The 2027 summit. The date is the one the user gave (25 March 2027) and NATHEALTH has not announced it, so every label says
 // "tentative". When it is confirmed: change `start`, the labels below, and set `confirmed` to true; the countdown and all pages follow.
