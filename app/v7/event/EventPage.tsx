@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, CalendarDays, MapPin, Plus, Tag, X } from "lucide-react";
-import { IMG, Wow, ext } from "../../v5/V5Page";
+import { Wow, ext } from "../../v5/V5Page";
 import { SUMMIT, art, events, galleryPhotos, galleryTitle, kindArt } from "../data";
 import { Breadcrumb, SecTitle, ThemeBtn, V7Frame } from "../shared";
 import "../sections/c.css";
@@ -76,10 +76,10 @@ function Gallery() {
       <div className="ez-container">
         <SecTitle center sub="Gallery" title={galleryTitle} />
         <div className="ez-gallery2">
-          {photos.map(([img, alt], n) => (
-            <Wow key={img} delay={0.2 * ((n % 3) + 1)}>
+          {photos.map(({ src, alt }, n) => (
+            <Wow key={src} delay={0.2 * ((n % 3) + 1)}>
               <button type="button" className="ez-gallery2-thumb" onClick={() => { setI(n); setOpen(true); }} aria-label={`Open photo: ${alt}`}>
-                <img src={`${IMG}/${img}.webp`} alt="" loading="lazy" />
+                <img src={src} alt="" loading="lazy" />
                 <span className="ez-gallery2-icon"><Plus size={38} strokeWidth={1.5} /></span>
               </button>
             </Wow>
@@ -88,8 +88,8 @@ function Gallery() {
       </div>
       <dialog ref={box} className="ez-lb" aria-label="Photo gallery" data-lenis-prevent onClose={() => setOpen(false)} onClick={(e) => e.target === e.currentTarget && box.current?.close()}
         onKeyDown={(e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); }}>
-        {open && <motion.img key={i} src={`${IMG}/${photos[i][0]}.webp`} alt={photos[i][1]} initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.3 }} />}
-        <p aria-live="polite">{photos[i][1]} <span>{i + 1} / {photos.length}</span></p>
+        {open && <motion.img key={i} src={photos[i].src} alt={photos[i].alt} initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.3 }} />}
+        <p aria-live="polite">{photos[i].alt} <span>{i + 1} / {photos.length}</span></p>
         <button type="button" className="ez-lb-btn prev" aria-label="Previous photo" onClick={() => step(-1)}><ArrowLeft size={22} /></button>
         <button type="button" className="ez-lb-btn next" aria-label="Next photo" onClick={() => step(1)}><ArrowRight size={22} /></button>
         <button type="button" className="ez-lb-btn close" aria-label="Close" onClick={() => box.current?.close()}><X size={24} /></button>

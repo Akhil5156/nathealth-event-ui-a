@@ -53,7 +53,7 @@
 
 /* event gallery (evenzax/gallery.html, gallery-section-2) */
 .ez-gallery2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.ez-gallery2-thumb { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 30px; overflow: hidden; background: none; cursor: pointer; aspect-ratio: 4 / 3; }
+.ez-gallery2-thumb { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 30px; overflow: hidden; background: none; cursor: pointer; aspect-ratio: 3 / 2; }
 .ez-gallery2-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 30px; display: block; }
 .ez-gallery2-thumb::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 30px; background: linear-gradient(99.96deg, rgba(37,99,235,.87) 0.93%, rgba(226,30,38,.87) 100%); transform: scale(.7); opacity: 0; visibility: hidden; transition: .5s; }
 .ez-gallery2-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; color: #fff; opacity: 0; transition: all .4s ease-in-out; }
@@ -265,7 +265,7 @@
 
 /* ---- gallery ---- */
 .ez-gallery { display: grid; grid-template-columns: repeat(4, 1fr); }
-.ez-gallery-item { position: relative; overflow: hidden; aspect-ratio: 1.2; }
+.ez-gallery-item { position: relative; overflow: hidden; aspect-ratio: 3 / 2; } /* the photos' own shape, so nobody at the end of a group is cut off */
 .ez-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
 .ez-gallery-item::before { content: ""; position: absolute; inset: 0; z-index: 1; transform: scale(.7); opacity: 0; visibility: hidden; transition: .5s;
   background: linear-gradient(99.96deg, color-mix(in srgb, var(--theme-deep) 87%, transparent) .93%, color-mix(in srgb, var(--theme) 87%, transparent) 100%); }

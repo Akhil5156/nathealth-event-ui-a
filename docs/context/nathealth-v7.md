@@ -36,6 +36,7 @@
 - **Leadership**: the five confirmed leaders on `/v7/about` are `leaders` in data.ts, President first; photos load directly from nathealthindia.org, as the user asked, so they break if moved there. Hover is a gentle zoom, not the template's blur-wipe, which the user rejected on these photos.
 - **Line-up**: fill in `lineup` in data.ts as people confirm (name, role, org, photo, about).
 - **Sponsor videos**: stills, names and roles come from the 12th summit videos (roles as of March 2026).
+- **Gallery**: photos of the 11th and 12th summits (user request, 2026-12-16), mostly posed groups. 12th summit photos came from NATHEALTH's Kwikpic gallery. Set `galleryPhotos` in data.ts: first 8 show on the landing page, all 15 on the events page.
 - **2024 session titles** are gallery headings on the 2024 page; the 2023 page repeats the same list, so check them.
 - **Phone**: shows 000000000 until a real number is given.
 - **12th summit topics** come from the pre-event press release, not a final agenda.
