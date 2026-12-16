@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Building2, CalendarDays, Check, Clock, Globe, HeartPulse, MapPin, Mic, MonitorSmartphone, Phone, Plus, Rocket, Target, Users } from "lucide-react";
-import { Counter, InlineVideo, SUMMIT_VIDEO, IMG, ImgReveal, Wow } from "../v5/V5Page";
+import { Counter, InlineVideo, SUMMIT_VIDEO, ImgReveal, Wow } from "../v5/V5Page";
 import { N, SUMMIT, art, galleryPhotos, galleryTitle, lineup, sessionArt, summits } from "./data";
 import { About2 } from "./sections/About2";
 import { Community } from "./sections/Community";
@@ -243,9 +243,9 @@ export default function V7Page() {
       {/* Gallery */}
       <div className="ez-container ez-gallery-title"><SecTitle sub="Gallery" title={galleryTitle} center /></div>
       <div className="ez-gallery" id="gallery">
-        {gallery.map(([g, alt], i) => (
-          <Wow key={g} delay={0.2 * ((i % 4) + 1)} className="ez-gallery-item cursor-pointer">
-            <img src={`${IMG}/${g}.webp`} alt={`${alt}, 11th Annual Summit 2025`} loading="lazy" />
+        {gallery.map(({ src, alt }, i) => (
+          <Wow key={src} delay={0.2 * ((i % 4) + 1)} className="ez-gallery-item cursor-pointer">
+            <img src={src} alt={alt} loading="lazy" />
             <span className="ez-gallery-icon"><Plus size={38} /></span>
           </Wow>
         ))}

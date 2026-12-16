@@ -148,11 +148,15 @@ export const sessionArt: Record<string, ReturnType<typeof art>[]> = {
 };
 export const kindArt: Record<string, string> = { "Annual Summit": art("stage"), Roundtable: art("roundtable"), Networking: art("network"), Forum: art("panel"), Roadshow: art("podium") };
 
-// The only real event photos on the site. All nine were taken at the 11th Annual Summit (its backdrop and date are in the pictures).
+// The only real event photos on the site, from the 11th (2025) and 12th (2026) summits; the backdrops in the pictures show which.
 // The people are not identified by NATHEALTH, so captions describe the scene only.
-export const galleryTitle = "Moments From the 11th Annual Summit, March 2025";
-export const galleryPhotos: [string, string][] = [
-  ["hero-hall", "The summit hall"], ["opening-address", "An address from the podium"], ["audience", "Delegates applauding"],
-  ["panel", "A panel session on stage"], ["ministry-session", "A session joined by video"], ["award", "An award presentation"],
-  ["panel-wide", "A felicitation on stage"], ["group", "A group photograph"], ["speaker", "A speaker on stage"]
+export const galleryTitle = "Moments From the 11th and 12th Annual Summits";
+const G11 = (file: string, alt: string) => ({ src: `/images/summit-2025/${file}.webp`, alt: `${alt}, 11th Annual Summit 2025` });
+const G12 = (file: string, alt: string) => ({ src: `/images/summit-2026/${file}.webp`, alt: `${alt}, 12th Annual Summit 2026` }); // from NATHEALTH's Kwikpic gallery of the 12th summit
+// The landing page shows the first 8; the events page shows all.
+export const galleryPhotos = [
+  G12("stage-group", "Group photograph on stage"), G11("opening-address", "An address from the podium"), G12("nathealth-team", "Group photograph with the NATHEALTH team"), G11("hero-hall", "The summit hall"),
+  G11("group", "Group photograph"), G12("award-group", "An award presentation"), G11("award", "An award presentation"), G12("publication-release", "Release of a thought leadership publication"),
+  G12("panel-group", "A panel group photograph"), G11("audience", "Delegates applauding"), G12("exhibition-group", "At the exhibition area"), G11("panel", "A panel session on stage"),
+  G11("ministry-session", "A session joined by video"), G11("panel-wide", "A felicitation on stage"), G11("speaker", "A speaker on stage")
 ];
