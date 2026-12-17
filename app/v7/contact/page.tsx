@@ -35,7 +35,7 @@ export default function ContactPage() {
         <div className="ez-container ez-location">
           <div className="ez-location-left">
             <SecTitle sub="Show Your Interest" title="Be Part of the 2027 Annual Summit" />
-            <Wow delay={0.3}><p className="ez-mt">Attend, speak at or sponsor the 13th Arogya Bharat Summit. Fill in the form below, or write to the NATHEALTH secretariat.</p></Wow>
+            <Wow delay={0.3}><p className="ez-mt">Attend, speak at or sponsor the 13th Annual Arogya Bharat Summit. Fill in the form below, or write to the NATHEALTH secretariat.</p></Wow>
             <div className="ez-contact-list">
               <ul>
                 <li><Wow><span>Call Us:</span><p>000000000</p></Wow></li>

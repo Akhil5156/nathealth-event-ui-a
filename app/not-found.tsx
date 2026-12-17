@@ -9,7 +9,7 @@ export default function NotFound() {
       <section className="ez-section ez-center">
         <div className="ez-container">
           <p>This page does not exist or has moved.</p>
-          <div className="ez-mt-btn"><ThemeBtn href="/v7">Back to Home</ThemeBtn></div>
+          <div className="ez-mt-btn"><ThemeBtn href="/">Back to Home</ThemeBtn></div>
         </div>
       </section>
     </V7Frame>

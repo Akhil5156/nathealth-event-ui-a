@@ -13,7 +13,10 @@
 .ez-header.inner:not(.sticky) .ez-round:not(:hover) { color: #fff; border-color: rgba(255,255,255,.7); }
 .ez-header.sticky { position: fixed; background: #fff; box-shadow: rgba(149,157,165,.2) 0 8px 24px; animation: v5-drop .5s ease; }
 .ez-header.sticky .ez-header-bar { padding: 14px 0; border-radius: 0; }
-.ez-logo img { display: block; height: 48px; width: auto; }
+/* header logo: the approved 13th summit logo (user, 2026-12-17). Its own white background shows as a small rounded badge on the dark inner header. */
+.ez-logo { display: block; flex: none; border-radius: 10px; }
+.ez-logo img { display: block; height: 62px; width: auto; border-radius: inherit; }
+.ez-header.inner:not(.sticky) .ez-logo { padding: 5px 8px; background: #fff; }
 .ez-nav { display: flex; gap: 40px; }
 .ez-nav a { position: relative; font: 500 16px/1.6 "Bricolage Grotesque", sans-serif; text-transform: uppercase; color: var(--header); transition: color .4s ease-in-out; }
 .ez-nav a::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: var(--accent); transition: width .4s ease-in-out; }
@@ -26,10 +29,10 @@
 .ez-burger { display: none; }
 
 /* ---- off-canvas menu ---- */
-.ez-offcanvas-wrap, .ez-search { position: fixed; inset: 0; z-index: 100000; background: rgba(0,13,68,.6); overscroll-behavior: contain; }
+.ez-offcanvas-wrap, .ez-search { position: fixed; inset: 0; z-index: 100000; background: rgba(var(--navy), .6); overscroll-behavior: contain; }
 .ez-offcanvas { position: absolute; inset: 0 0 0 auto; width: min(420px, 100%); box-sizing: border-box; padding: 28px; overflow-y: auto; background: #fff; display: flex; flex-direction: column; gap: 28px; }
 .ez-offcanvas-top { display: flex; align-items: center; justify-content: space-between; }
-.ez-offcanvas-top img { height: 44px; }
+.ez-offcanvas-top img { height: 56px; width: auto; }
 .ez-offcanvas nav { display: grid; }
 .ez-offcanvas nav a { padding: 14px 0; border-bottom: 1px solid #D8DDE1; font: 600 20px "Bricolage Grotesque", sans-serif; color: var(--header); }
 .ez-offcanvas nav a:hover, .ez-offcanvas nav a.active { color: var(--theme); }
@@ -74,7 +77,7 @@
 @media (max-width: 767px) {
   .ez-header-wrap, .ez-header.inner .ez-header-wrap, .ez-container { width: calc(100% - 32px); }
   .ez-header-btn { display: none; }
-  .ez-logo img { height: 38px; }
+  .ez-logo img { height: 46px; }
   .ez-round { width: 46px; height: 46px; }
   .ez-search { padding-top: 40px; }
 }

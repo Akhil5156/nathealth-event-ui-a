@@ -15,7 +15,7 @@ export function About2() {
         <div className="ez-about2-main">
           <Wow delay={0.3} className="ez-about2-first">
             <Scrub as="h6" text="Upcoming Annual Summit" o0={0} x0={7} start="90%" className="ez-sub" />
-            <img className="ez-about2-logo" src={SUMMIT_LOGO} alt={`${SUMMIT.name} ${SUMMIT.start.slice(0, 4)} logo`} />
+            <img className="ez-about2-logo" src={SUMMIT_LOGO} alt={`${SUMMIT.name} logo`} />
           </Wow>
           <Wow delay={0.5} className="ez-about2-middle">
             <p className="ez-about2-number">{SUMMIT.edition}<span>TH EDITION · {SUMMIT.start.slice(0, 4)}</span></p>

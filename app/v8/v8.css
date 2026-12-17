@@ -1,0 +1,143 @@
+/* /v8 landing page: hero with countdown and the agenda (Evenza, demo.awaikenthemes.com/evenza). */
+
+/* Colours are /v7's blue (user, 2026-12-17: an Evenza purple palette was tried and reverted). The agenda keeps a white background. */
+
+/* no contact strip: the white pill header keeps a gap from the top */
+.ez-header.no-topbar:not(.inner):not(.sticky) .ez-header-bar { margin-top: 24px; }
+
+/* ---- hero ---- */
+.v8-hero { position: relative; z-index: 9; isolation: isolate; overflow: hidden; padding: 220px 0 110px; text-align: center; background: var(--bg); }
+/* the 12th summit hall, slowly settling in (Ken Burns); stage kept in view */
+.v8-hero-bg { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; animation: v8-settle 14s cubic-bezier(.2,.6,.3,1) both; }
+@keyframes v8-settle { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .v8-hero-bg { animation: none; transform: scale(1.02); } }
+/* navy wash: deep under the header and the countdown, lighter in the middle so the hall shows; a vignette frames the text */
+.v8-hero-shade { position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(var(--navy), .25), rgba(var(--navy), .7) 100%),
+    linear-gradient(180deg, rgba(var(--navy), .92) 0%, rgba(var(--navy), .55) 28%, rgba(var(--navy), .5) 55%, rgba(var(--navy), .9) 82%, var(--bg) 100%),
+    linear-gradient(120deg, color-mix(in srgb, var(--theme) 28%, transparent), transparent 45%, color-mix(in srgb, var(--theme) 22%, transparent)); }
+.v8-hero-credit { position: absolute; right: 24px; bottom: 14px; margin: 0; color: rgba(255,255,255,.55); font-size: 12px; letter-spacing: .3px; }
+.v8-hero-inner { display: flex; flex-direction: column; align-items: center; }
+.v8-hero-tag { display: inline-block; padding: 8px 20px; border: 1px solid rgba(255,255,255,.35); border-radius: 50px; background: rgba(255,255,255,.08); backdrop-filter: blur(6px);
+  color: #fff; font: 600 14px/1.4 "DM Sans", sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
+.v8-hero h1 { margin-top: 26px !important; max-width: 1200px; font: 800 92px/1.06 "Bricolage Grotesque", sans-serif !important; color: #fff !important; letter-spacing: -1px; text-wrap: balance; text-shadow: 0 6px 40px rgba(0,0,0,.35); }
+/* "13th" picks up the logo red */
+.v8-hero h1 .v8-ed { background: linear-gradient(90deg, #FF5A5F, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.v8-hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 34px; padding-top: 28px; }
+.v8-hero-meta li { display: flex; align-items: center; gap: 10px; color: #fff; font: 600 22px "Bricolage Grotesque", sans-serif; }
+.v8-hero-meta svg { color: var(--theme-light); }
+.v8-hero-text { max-width: 760px; padding-top: 20px; color: rgba(255,255,255,.92); text-shadow: 0 2px 12px rgba(0,0,0,.4); font-size: 18px; line-height: 1.7; text-wrap: balance; }
+.v8-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 34px; margin-top: 40px; }
+.v8-hero-btns .ez-btn { background: var(--accent); }
+.v8-hero-btns .ez-btn::before { background: #fff; }
+.v8-hero-btns .ez-btn:hover { color: var(--header) !important; }
+.v8-watch { display: inline-flex; align-items: center; gap: 16px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; font: 700 18px "Bricolage Grotesque", sans-serif; }
+.v8-watch span { position: relative; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--theme); box-shadow: 0 0 0 12px rgba(255,255,255,.1); transition: background .3s, box-shadow .3s; }
+.v8-watch span svg { margin-left: 3px; }
+.v8-watch:hover span { background: var(--accent); box-shadow: 0 0 0 16px rgba(255,255,255,.12); }
+
+.v8-hero-count { width: 100%; margin-top: 64px; }
+.v8-count-title { display: flex; align-items: center; gap: 30px; font: 600 22px "Bricolage Grotesque", sans-serif !important; color: #fff !important; }
+.v8-count-title::before, .v8-count-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35)); }
+.v8-count-title::after { background: linear-gradient(90deg, rgba(255,255,255,.35), transparent); }
+.v8-count { display: flex; justify-content: center; gap: 18px; margin-top: 28px; }
+.v8-count > div { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 118px; height: 108px; border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.14); background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); backdrop-filter: blur(10px); }
+.v8-count strong { font: 700 40px/1 "Bricolage Grotesque", sans-serif; color: #fff; }
+.v8-count span { margin-top: 8px; color: rgba(255,255,255,.85); font-size: 14px; letter-spacing: .3px; }
+
+.v8-modal { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 24px; background: rgba(0,8,40,.88); }
+.v8-modal-box { position: relative; width: min(1100px, 100%); }
+.v8-modal-box video { display: block; width: 100%; max-height: 80vh; border-radius: 16px; background: #000; }
+.v8-modal-close { position: absolute; top: -52px; right: 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: none; color: #fff; cursor: pointer; }
+.v8-modal-close:hover { background: var(--accent); border-color: var(--accent); }
+
+/* ---- vision and mission ---- */
+.v8-mission { margin-top: 14px; }
+.ez-reasons-text b { color: var(--theme-light); font-weight: 700; }
+
+/* ---- agenda ---- */
+.v8-agenda { background: #fff; }
+.v8-agenda-note { margin: -10px auto 0; text-align: center; color: var(--text); font-size: 16px; }
+.v8-days { display: flex; width: max-content; max-width: 100%; margin: 40px auto 50px; padding: 10px; gap: 6px; border-radius: 100px; background: var(--soft); }
+.v8-days button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 220px; padding: 16px 36px; border: 0; border-radius: 100px; background: none; color: var(--header); cursor: pointer; transition: background .3s, color .3s, box-shadow .3s; }
+.v8-days b { font: 700 24px/1.1 "Bricolage Grotesque", sans-serif; }
+.v8-days span { font-size: 14px; opacity: .8; }
+.v8-days button:hover:not(.active) { color: var(--theme); }
+.v8-days button.active { background: var(--theme); color: #fff; box-shadow: 0 8px 20px color-mix(in srgb, var(--theme) 30%, transparent); }
+.v8-sessions { border-top: 1px solid #E7E7EA; }
+.v8-session { display: grid; grid-template-columns: 150px 250px 1fr 290px; align-items: center; gap: 40px; padding: 36px 0; border-bottom: 1px solid #E7E7EA; }
+.v8-session-img { display: block; width: 150px; height: 150px; border-radius: 50%; overflow: hidden; background: var(--soft); }
+.v8-session-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.v8-session:hover .v8-session-img img { transform: scale(1.08); }
+.v8-session-time h3 { font: 700 26px/1.25 "Bricolage Grotesque", sans-serif !important; color: var(--header) !important; }
+.v8-session-time p { margin-top: 8px; color: var(--text); font-size: 17px; }
+.v8-session-body h4 { font: 700 26px/1.25 "Bricolage Grotesque", sans-serif !important; color: var(--header) !important; transition: color .3s; }
+.v8-session:hover .v8-session-body h4 { color: var(--theme) !important; }
+.v8-session-body p { margin-top: 10px; color: var(--text); font-size: 17px; line-height: 1.6; }
+.v8-session-place { display: flex; align-items: center; gap: 16px; }
+.v8-session-place > span { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 1px solid #DCDCE2; color: var(--theme); transition: background .3s, color .3s; }
+.v8-session:hover .v8-session-place > span { background: var(--theme); border-color: var(--theme); color: #fff; }
+.v8-session-place p { color: var(--header); font-size: 17px; line-height: 1.5; }
+.v8-session-place p span { display: block; white-space: nowrap; }
+
+/* ---- media ---- */
+.v8-media { padding-bottom: 100px; }
+.v8-press { margin-top: 90px; }
+.v8-press-title { display: flex; align-items: center; gap: 24px; margin-bottom: 40px !important; font: 600 24px "Bricolage Grotesque", sans-serif !important; color: var(--header) !important; }
+.v8-press-title::before, .v8-press-title::after { content: ""; flex: 1; height: 1px; background: #E7E7EA; }
+
+/* ---- responsive ---- */
+@media (max-width: 1399px) {
+  .v8-hero h1 { font-size: 88px !important; }
+  .v8-session { grid-template-columns: 130px 210px 1fr 220px; gap: 28px; }
+  .v8-session-img { width: 130px; height: 130px; }
+}
+@media (max-width: 1199px) {
+  .v8-hero { padding-top: 180px; }
+  .v8-hero h1 { font-size: 72px !important; }
+  .v8-session { grid-template-columns: 120px 1fr; grid-template-areas: "img time" "img body" "img place"; gap: 10px 30px; }
+  .v8-session-img { grid-area: img; align-self: start; width: 120px; height: 120px; }
+  .v8-session-time { grid-area: time; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+  .v8-session-time p { margin: 0; }
+  .v8-session-body { grid-area: body; }
+  .v8-session-place { grid-area: place; margin-top: 6px; }
+  .v8-session-place > span { width: 44px; height: 44px; }
+  .v8-session-place p span { display: inline; }
+  .v8-session-place p span:first-child::after { content: ","; }
+  .v8-session-place p { font-size: 15px; }
+}
+@media (max-width: 991px) {
+  .v8-hero h1 { font-size: 60px !important; }
+}
+@media (max-width: 767px) {
+  .ez-header.no-topbar:not(.inner):not(.sticky) .ez-header-bar { margin-top: 16px; }
+  .v8-hero { padding: 150px 0 70px; }
+  .v8-hero-tag { font-size: 11px; letter-spacing: 1px; padding: 7px 14px; }
+  .v8-hero h1 { font-size: 46px !important; letter-spacing: -.5px; }
+  .v8-hero-meta li { font-size: 18px; }
+  .v8-hero-text { font-size: 16px; }
+  .v8-hero-bg { object-position: 50% 36%; }
+  .v8-hero-credit { right: 0; left: 0; text-align: center; font-size: 11px; bottom: 10px; }
+  .v8-hero-meta { padding-top: 20px; gap: 8px 22px; }
+  .v8-hero-count { margin-top: 56px; }
+  .v8-count-title { gap: 16px; font-size: 18px !important; }
+  .v8-count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 22px; }
+  .v8-count > div { width: auto; height: 86px; border-radius: 14px; }
+  .v8-count strong { font-size: 30px; }
+  .v8-count span { margin-top: 6px; font-size: 12px; }
+  .v8-days { width: 100%; }
+  .v8-days button { flex: 1; min-width: 0; padding: 12px 10px; }
+  .v8-days b { font-size: 19px; }
+  .v8-days span { font-size: 12px; }
+  .v8-session { grid-template-columns: 76px 1fr; gap: 8px 18px; padding: 26px 0; }
+  .v8-session-img { width: 76px; height: 76px; }
+  .v8-session-time h3 { font-size: 19px !important; }
+  .v8-session-time p { font-size: 14px; }
+  .v8-session-body h4 { font-size: 20px !important; }
+  .v8-session-body p { font-size: 15px; }
+  .v8-press { margin-top: 60px; }
+  .v8-press-title { font-size: 19px !important; gap: 14px; }
+}
+@media (max-width: 400px) { .v8-hero h1 { font-size: 40px !important; } }

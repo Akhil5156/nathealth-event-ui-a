@@ -1,6 +1,6 @@
 # /v7: the 2027 Annual Summit site
 
-`/v7` is the live site; `/` redirects to it (next.config.ts). It combines both Evenza home pages (evenzax/index.html and index-2.html) in our own code, in blue, around the 13th Arogya Bharat Summit 2027 and the One NATHEALTH Community. No template images are shipped.
+`/v7` holds the live inner pages (about, speakers, event, news, contact). The live landing page is `/` (app/v8, see nathealth-v8.md); the /v7 landing page is an earlier version. It combines both Evenza home pages (evenzax/index.html and index-2.html) in our own code, in blue, around the 13th Arogya Bharat Summit 2027 and the One NATHEALTH Community. No template images are shipped.
 
 ## Pages
 | Route | Template page | Content |
@@ -29,6 +29,8 @@
 - **No wrong photo beside any text** (user, 2026-12-15; the clients are senior and non-technical). Nobody is confirmed for 2027, so people are labelled placeholders ("Speaker 01", "To be announced"). Pictures are neutral illustrations (`public/images/generic`, `art()` in data.ts). Real photos appear only in the two galleries, titled "11th Annual Summit, March 2025", with scene-only captions, and in the sponsor videos of the 12th summit.
 - Motion follows the template's main.js and main.css timings, including eased wheel scrolling (`useSmoothWheel.ts`). Exception: buttons fill logo red on hover.
 
+- **Summit name**: always exactly "13th Annual Arogya Bharat Summit" (user, 2026-12-17): `SUMMIT.name` in data.ts. No "NATHEALTH" or "2027" inside it.
+
 ## To confirm with NATHEALTH before launch
 - **Summit date**: 12–13 April 2027 (user, 2026-12-17), shown without a "tentative" label; it replaces the earlier working date of 25 March 2027. It drives the countdown. Venue and timings are "to be announced". Set `SUMMIT` in data.ts (and `EVENT_START`/`DATE_*` in app/v5/V5Page.tsx for the older designs).
 - **Sponsor logos**: copied from one.nathealthindia.org/sponsored/, a members' page marked confidential. Confirm they may be shown publicly, and whether sponsors approve use on a 2027 page.
@@ -45,4 +47,4 @@
 Facebook https://www.facebook.com/nathealthindia, X https://x.com/nathealthindia, LinkedIn https://www.linkedin.com/company/nathealthindia/, YouTube https://www.youtube.com/@nathealthindia. In `app/v7/social.ts`.
 
 ## 13th summit logo (2026-12-17)
-`public/images/summit-2027/logo-13th-summit.svg` (`SUMMIT_LOGO` in data.ts) follows the layout of NATHEALTH's 12th summit logo, which the user sent: "13th" + the official NATHEALTH logo (embedded untouched), then ANNUAL / AROGYA BHARAT / SUMMIT 2027 in plum, orange, green and purple, with a tree beside them. Fonts are stand-ins (Montserrat, Saira) and the tree (a hand rising from water into a crown of coloured leaves, with "Collaboration. Integration. Reimagination.") is our redrawing, not NATHEALTH's emblem: replace both with NATHEALTH's own 12th logo artwork when they send it. Dark text, so it is used only on white: the landing page's "Upcoming Annual Summit" block (in place of the star-cut illustration) and the /v7 preloader (inside the template's normal 180px ring; the user found a 380px ring too big). The header keeps the plain official logo. Generator: `docs/context/logo-13th-gen.py`.
+`public/images/summit-2027/logo-13th-summit.webp` (`SUMMIT_LOGO` in data.ts) is NATHEALTH's approved 13th summit logo, sent by the user on 2026-12-17 and cropped to its white band (1587x788). Use it as it is. It replaced our earlier redrawing (SVG and generator deleted). It has a white background, so it is used only on white: the header on every /v7 and /v8 page (user, 2026-12-17: it replaced the NATHEALTH logo there; 62px tall, 46px on phones; on the dark inner-page header its white background shows as a small rounded badge), the landing page's "Upcoming Annual Summit" block and the preloader (inside the template's normal 180px ring; the user found a 380px ring too big). The footer keeps the plain NATHEALTH logo.

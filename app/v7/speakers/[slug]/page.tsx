@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = lineup.find((x) => x.slug === slug);
   if (!p) return {};
   // placeholder profiles stay out of search engines until a name is filled in
-  return { title: `${p.name ?? p.label}, Annual Summit 2027`, description: p.about ?? "This profile will be published once confirmed.", robots: p.name ? undefined : { index: false } };
+  return { title: `${p.name ?? p.label}`, description: p.about ?? "This profile will be published once confirmed.", robots: p.name ? undefined : { index: false } };
 }
 
 export default async function Page({ params }: Props) {

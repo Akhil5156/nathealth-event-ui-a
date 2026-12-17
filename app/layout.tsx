@@ -4,12 +4,12 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import { SITE } from "./site";
 
-const title = "NATHEALTH Annual Arogya Bharat Summit 2027";
-const description = "The 13th NATHEALTH Annual Arogya Bharat Summit, New Delhi. Policymakers, healthcare leaders, innovators and investors on one stage. Show your interest.";
+const title = "13th Annual Arogya Bharat Summit | NATHEALTH";
+const description = "The 13th Annual Arogya Bharat Summit, 12–13 April 2027, New Delhi. Policymakers, healthcare leaders, innovators and investors on one stage. Show your interest.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: title, template: "%s | NATHEALTH Summit 2027" },
+  title: { default: title, template: "%s | 13th Annual Arogya Bharat Summit" },
   description,
   openGraph: { type: "website", siteName: "NATHEALTH", title, description, images: ["/images/generic/share.jpg"] },
   twitter: { card: "summary_large_image", title, description, images: ["/images/generic/share.jpg"] }

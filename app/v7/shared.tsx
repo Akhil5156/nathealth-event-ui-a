@@ -108,7 +108,7 @@ export function Footer() {
     <footer className="ez-footer" id="contact" style={{ backgroundImage: `url(${art("audience")})` }}>
       <div className="ez-container ez-footer-grid">
         <Wow delay={0.2}>
-          <Link href="/v7" className="ez-footer-logo"><img src="/images/nathealth-logo.webp" alt="NATHEALTH, Healthcare Federation of India" /></Link>
+          <Link href="/" className="ez-footer-logo"><img src="/images/nathealth-logo.webp" alt="NATHEALTH, Healthcare Federation of India" /></Link>
           <p className="ez-footer-text">A credible and unified voice of the healthcare ecosystem, working to improve access and quality of healthcare in India.</p>
           <div className="ez-footer-social">{social.map(({ Icon, href, label }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}><Icon size={15} /></a>)}</div>
         </Wow>
@@ -182,7 +182,7 @@ export function Breadcrumb({ title, img = "stage" }: { title: string; img?: Para
       <div className="ez-container">
         <motion.div className="ez-page-heading" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.9 }}>
           <h1>{title}</h1>
-          <ul><li><Link href="/v7">Home</Link></li><li aria-hidden><ArrowRight size={16} /></li><li>{title}</li></ul>
+          <ul><li><Link href="/">Home</Link></li><li aria-hidden><ArrowRight size={16} /></li><li>{title}</li></ul>
         </motion.div>
       </div>
     </section>
@@ -191,10 +191,10 @@ export function Breadcrumb({ title, img = "stage" }: { title: string; img?: Para
 
 // Page frame for every /v7 page: preloader, cursor, header, newsletter CTA and footer.
 // inner: the template's inner-page header (see-through over the banner, thin line below) instead of the home page's white pill header
-export function V7Frame({ children, cta = true, inner = false }: { children: React.ReactNode; cta?: boolean; inner?: boolean }) {
+export function V7Frame({ children, cta = true, inner = false, home, topbar, className = "" }: { children: React.ReactNode; cta?: boolean; inner?: boolean; home?: string; topbar?: boolean; className?: string }) {
   useSmoothWheel();
   return (
-    <Shell className={`v5-violet v7${inner ? " v7-inner" : ""}`} preloaderLogo={SUMMIT_LOGO} header={(sticky) => <SiteHeader inner={inner} sticky={sticky} />} footer={<Footer />}>
+    <Shell className={`v5-violet v7${inner ? " v7-inner" : ""}${className ? ` ${className}` : ""}`} preloaderLogo={SUMMIT_LOGO} header={(sticky) => <SiteHeader inner={inner} sticky={sticky} home={home} topbar={topbar} />} footer={<Footer />}>
       {children}
       {cta && <Cta />}
     </Shell>

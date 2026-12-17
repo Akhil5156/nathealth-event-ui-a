@@ -29,8 +29,8 @@
 .ez-cdown-wrap { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
 .ez-cdown .ez-title { max-width: 680px; margin-bottom: 0; }
 .ez-cdown h2, .ez-venue-top h2 { text-wrap: balance; }
-.ez-cdown .ez-sub, .ez-venue-banner .ez-sub { color: #8FB4FF !important; } /* theme blue is too dark to read on navy */
-.ez-cdown :is(.ez-line-1, .ez-line-2)::before, .ez-venue-banner .ez-line-2::before { background: #8FB4FF; }
+.ez-cdown .ez-sub, .ez-venue-banner .ez-sub { color: var(--theme-light) !important; } /* theme blue is too dark to read on navy */
+.ez-cdown :is(.ez-line-1, .ez-line-2)::before, .ez-venue-banner .ez-line-2::before { background: var(--theme-light); }
 .ez-cdown-side { flex: none; }
 .ez-cdown-time { display: flex; gap: 10px; }
 .ez-cdown-time div { display: flex; flex-direction: column; justify-content: center; width: 80px; height: 80px; border-radius: 10px; background: var(--theme); color: #fff; text-align: center; }
@@ -40,7 +40,7 @@
 /* ---- venue banner ---- */
 .ez-venue { --text: #5F677A; --bar: 152px; } /* --text: a little darker than the template grey, for AA on white */
 .ez-venue-banner { position: relative; z-index: 9; padding-top: 120px; background: var(--bg) center / cover; }
-.ez-venue-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0,13,68,.8); }
+.ez-venue-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(var(--navy), .8); }
 .ez-venue-top { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
 .ez-venue-top .ez-title { max-width: 620px; }
 .ez-venue-top > :last-child { width: 440px; max-width: 100%; }

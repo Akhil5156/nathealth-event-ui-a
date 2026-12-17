@@ -16,7 +16,7 @@ const N = cards.length;
 
 // index-2 "Testimonial Section2" with the sponsors' videos in place of quotes. The track is a native scroll-snap strip (swipe works as is);
 // autoplay and the arrows animate scrollLeft. The cards are rendered twice, so the loop never runs out: past the first set it jumps back one set.
-export function Stories() {
+export function Stories({ sub = "Sponsor Stories", title = "What Our 12th Summit Sponsors Said" }: { sub?: string; title?: string }) {
   const track = useRef<HTMLDivElement>(null);
   const run = useRef<ReturnType<typeof animate> | null>(null);
   const [playing, setPlaying] = useState<number | null>(null);
@@ -71,7 +71,7 @@ export function Stories() {
     <section className="ez-stories" id="stories">
       <div className="ez-stories-thumb"><ImgReveal from="left" src={art("podium")} alt="" /></div>
       <div className="ez-stories-content">
-        <SecTitle light sub="Sponsor Stories" title="What Our 12th Summit Sponsors Said" />
+        <SecTitle light sub={sub} title={title} />
         <div className="ez-stories-slider" role="group" aria-roledescription="carousel" aria-label="Sponsor videos"
           onPointerEnter={() => setHold((h) => ({ ...h, pointer: true }))} onPointerLeave={() => setHold((h) => ({ ...h, pointer: false }))}
           onFocus={(e) => setHold((h) => ({ ...h, focus: e.target.matches(":focus-visible") }))} onBlur={() => setHold((h) => ({ ...h, focus: false }))}>

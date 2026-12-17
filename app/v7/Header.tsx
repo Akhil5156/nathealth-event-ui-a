@@ -5,19 +5,19 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Mail, MapPin, Menu, Phone, Search, X } from "lucide-react";
-import { INTEREST, events, faqs } from "./data";
+import { INTEREST, SUMMIT, SUMMIT_LOGO, events, faqs } from "./data";
 import { social } from "./social";
 
 // Evenza headers. Home: contact bar plus white pill menu (index.html). Inner pages: transparent over the banner with a full-width
 // hairline (header-2 header-inner). Both use the template's wide header containers (1536 and 1621px), not the 1320px body width.
-export const nav = [["Home", "/v7"], ["About Us", "/v7/about"], ["Speakers", "/v7/speakers"], ["Events", "/v7/event"]];
+export const nav = [["Home", "/"], ["About Us", "/v7/about"], ["Speakers", "/v7/speakers"], ["Events", "/v7/event"]];
 const ADDRESS = "Surya Kiran Building, Flat No. 112, 1st Floor, K.G. Marg, New Delhi - 110002";
 const EMAIL = "secretariat@nathealth.co.in";
 
 const index: [string, string, string][] = [
   ...nav.map(([l, h]) => [l, "Page", h] as [string, string, string]),
-  ["Show Interest", "Page", INTEREST], ["News", "Page", "/v7/news"], ["Sponsors", "Section", "/v7#sponsors"], ["One NATHEALTH Community", "Section", "/v7#community"],
-  ...faqs.map((f) => [f.q, "FAQ", "/v7#faq"] as [string, string, string]),
+  ["Show Interest", "Page", INTEREST], ["News", "Page", "/v7/news"], ["Sponsors", "Section", "/#sponsors"], ["One NATHEALTH Community", "Section", "/v7#community"],
+  ...faqs.map((f) => [f.q, "FAQ", "/#faq"] as [string, string, string]),
   ...Object.entries(events).flatMap(([y, list]) => list.map((e) => [`${e.title} (${y})`, "Event", "/v7/event"] as [string, string, string]))
 ];
 
@@ -44,7 +44,8 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
   );
 }
 
-export function SiteHeader({ inner, sticky }: { inner: boolean; sticky: boolean }) {
+// home: the landing page the logo and "Home" point to (/ by default). topbar: the contact strip above the home header (off on /v8).
+export function SiteHeader({ inner, sticky, home = "/", topbar = true }: { inner: boolean; sticky: boolean; home?: string; topbar?: boolean }) {
   const [open, setOpen] = useState<"menu" | "search" | null>(null);
   const path = usePathname();
   useEffect(() => {
@@ -54,12 +55,13 @@ export function SiteHeader({ inner, sticky }: { inner: boolean; sticky: boolean 
     window.addEventListener("keydown", esc);
     return () => { document.documentElement.style.overflow = ""; window.removeEventListener("keydown", esc); };
   }, [open]);
-  const active = (h: string) => (h === "/v7" ? path === h : path.startsWith(h));
+  const links = nav.map(([l, h]) => [l, h === "/" ? home : h]);
+  const active = (h: string) => (h === home ? path === h : path.startsWith(h));
 
   return (
     <>
-      <header className={`ez-header${inner ? " inner" : ""}${sticky ? " sticky" : ""}`}>
-        {!inner && !sticky && (
+      <header className={`ez-header${inner ? " inner" : ""}${sticky ? " sticky" : ""}${topbar ? "" : " no-topbar"}`}>
+        {!inner && !sticky && topbar && (
           <div className="ez-header-wrap ez-topbar">
             <ul>
               <li><MapPin size={15} />{ADDRESS}</li><li className="ez-sep" />
@@ -70,8 +72,8 @@ export function SiteHeader({ inner, sticky }: { inner: boolean; sticky: boolean 
           </div>
         )}
         <div className="ez-header-wrap ez-header-bar">
-          <Link href="/v7" className="ez-logo"><img src="/images/nathealth-logo.webp" alt="NATHEALTH, Healthcare Federation of India" /></Link>
-          <nav className="ez-nav" aria-label="Main">{nav.map(([l, h]) => <a key={h} href={h} className={active(h) ? "active" : ""} aria-current={active(h) ? "page" : undefined}>{l}</a>)}</nav>
+          <Link href={home} className="ez-logo"><img src={SUMMIT_LOGO} alt={`${SUMMIT.name}, NATHEALTH`} width={1587} height={788} /></Link>
+          <nav className="ez-nav" aria-label="Main">{links.map(([l, h]) => <a key={h} href={h} className={active(h) ? "active" : ""} aria-current={active(h) ? "page" : undefined}>{l}</a>)}</nav>
           <div className="ez-header-right">
             <button type="button" className="ez-round" aria-label="Search" onClick={() => setOpen("search")}><Search size={18} /></button>
             <Link href={INTEREST} className="ez-btn ez-header-btn">Show Interest<ArrowUpRight size={16} /></Link>
@@ -86,10 +88,10 @@ export function SiteHeader({ inner, sticky }: { inner: boolean; sticky: boolean 
           <motion.div key="m" className="ez-offcanvas-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} onClick={() => setOpen(null)} data-lenis-prevent>
             <motion.aside className="ez-offcanvas" role="dialog" aria-modal aria-label="Menu" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.45, ease: [0.645, 0.045, 0.355, 1] }} onClick={(e) => e.stopPropagation()}>
               <div className="ez-offcanvas-top">
-                <img src="/images/nathealth-logo.webp" alt="NATHEALTH" />
+                <img src={SUMMIT_LOGO} alt={`${SUMMIT.name}, NATHEALTH`} width={1587} height={788} />
                 <button type="button" className="ez-round" aria-label="Close menu" onClick={() => setOpen(null)}><X size={20} /></button>
               </div>
-              <nav aria-label="Mobile">{nav.map(([l, h]) => <a key={h} href={h} className={active(h) ? "active" : ""}>{l}</a>)}</nav>
+              <nav aria-label="Mobile">{links.map(([l, h]) => <a key={h} href={h} className={active(h) ? "active" : ""}>{l}</a>)}</nav>
               <Link href={INTEREST} className="ez-btn">Show Interest<ArrowUpRight size={16} /></Link>
               <ul>
                 <li><MapPin size={18} /><span>{ADDRESS}</span></li>

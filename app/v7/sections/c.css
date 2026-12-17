@@ -10,7 +10,7 @@
 .ez-spk-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transition: all 500ms ease; }
 .ez-spk-thumb img:first-child { z-index: 1; transform: translate(50%) scaleX(2); opacity: 0; filter: blur(10px); }
 .ez-spk-thumb::before { content: ""; position: absolute; inset: 0; z-index: 11; opacity: 0; visibility: hidden; transition: all .4s ease-in-out;
-  background: linear-gradient(180deg, rgba(0,13,68,0) 0%, rgba(30,58,138,.66) 65.8%, rgba(37,99,235,.82) 82.41%, var(--theme) 100%); }
+  background: linear-gradient(180deg, rgba(var(--navy), 0) 0%, color-mix(in srgb, var(--theme-deep) 66%, transparent) 65.8%, color-mix(in srgb, var(--theme) 82%, transparent) 82.41%, var(--theme) 100%); }
 .ez-spk-view { position: absolute; left: 0; right: 0; bottom: 40px; z-index: 12; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; font: 600 16px "Bricolage Grotesque", sans-serif; opacity: 0; visibility: hidden; transform: scale(.8); transition: all .5s ease; }
 .ez-spk > a:is(:hover, :focus-visible) .ez-spk-thumb::before { opacity: 1; visibility: visible; }
 .ez-spk > a:is(:hover, :focus-visible) .ez-spk-view { opacity: 1; visibility: visible; transform: none; }
@@ -54,8 +54,8 @@
 .ez-spd-video.vertical { aspect-ratio: 9 / 16; border-radius: 20px; width: min(100%, 340px); }
 .ez-spd-stage { display: grid; justify-items: center; padding: 30px; border-radius: 30px; background: #F5F8FD; }
 .ez-spd-video > * { display: block; position: relative; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-.ez-spd-video button::after { content: ""; position: absolute; inset: 0; background: rgba(0,13,68,.35); transition: background .4s; }
-.ez-spd-video button:hover::after { background: rgba(0,13,68,.15); }
+.ez-spd-video button::after { content: ""; position: absolute; inset: 0; background: rgba(var(--navy), .35); transition: background .4s; }
+.ez-spd-video button:hover::after { background: rgba(var(--navy), .15); }
 .ez-spd-video button:focus-visible { outline-offset: -6px; border-radius: 30px; }
 .ez-spd-video img { width: 100%; height: 100%; object-fit: cover; }
 .ez-spd-video .ez-video-btn { background: var(--theme); }
@@ -83,21 +83,21 @@
 @media (min-width: 1200px) { .ez-c .ez-event-left { gap: 40px; flex-wrap: nowrap; } }
 
 /* ---- lightbox ---- */
-.ez-lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; box-sizing: border-box; margin: 0; padding: 90px 100px 30px; border: 0; background: rgba(0,13,68,.92); color: #fff; opacity: 0; transition: opacity .3s, display .3s allow-discrete, overlay .3s allow-discrete; }
+.ez-lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; box-sizing: border-box; margin: 0; padding: 90px 100px 30px; border: 0; background: rgba(var(--navy), .92); color: #fff; opacity: 0; transition: opacity .3s, display .3s allow-discrete, overlay .3s allow-discrete; }
 .ez-lb[open] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 20px; place-items: center; opacity: 1; }
 @starting-style { .ez-lb[open] { opacity: 0; } }
 .ez-lb::backdrop { background: none; }
 .ez-lb img { max-width: min(1100px, 100%); max-height: 100%; min-height: 0; object-fit: contain; border-radius: 20px; }
 .ez-lb p { text-align: center; }
 .ez-lb p span { margin-left: 10px; opacity: .75; white-space: nowrap; }
-.ez-lb-btn { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(0,13,68,.6); color: #fff; cursor: pointer; transition: .3s; }
+.ez-lb-btn { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(var(--navy), .6); color: #fff; cursor: pointer; transition: .3s; }
 .ez-lb-btn:hover { background: var(--theme); border-color: var(--theme); }
 .ez-lb-btn.prev { left: 24px; } .ez-lb-btn.next { right: 24px; }
 .ez-lb-btn.close { top: 20px; right: 24px; translate: none; }
 .v7 .ez-lb :focus-visible { outline-color: #fff; }
 
 /* ---- 2027 banner ---- */
-.v7 .ez-ev-banner .ez-sub { color: #8FB4FF !important; } /* theme blue is too dark on navy */
+.v7 .ez-ev-banner .ez-sub { color: var(--theme-light) !important; } /* theme blue is too dark on navy */
 .ez-ev-banner ul { display: flex; flex-wrap: wrap; gap: 20px 50px; margin-top: 25px !important; }
 .ez-ev-banner li { display: flex; gap: 12px; color: #fff; font: 600 18px/1.4 "Bricolage Grotesque", sans-serif; }
 .ez-ev-banner li svg { flex: none; margin-top: 2px; }
@@ -123,7 +123,7 @@
   .v7 .ez-spd-cols h3 { font-size: 28px; }
   .ez-c .ez-event-row { align-items: flex-start; flex-direction: column; gap: 24px; }
   .ez-c .ez-event-left { width: 100%; align-items: center; }
-  .ez-ev-banner::before { background: rgba(0,13,68,.82); }
+  .ez-ev-banner::before { background: rgba(var(--navy), .82); }
 }
 @media (min-width: 768px) and (max-width: 991px) {
   .ez-spd .ez-spd-info { grid-template-columns: 1fr 1fr; }

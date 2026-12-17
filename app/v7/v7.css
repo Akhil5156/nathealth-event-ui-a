@@ -1,6 +1,6 @@
 /* /v7: the Evenza home page, rebuilt. Values mirror the template's main.css (sizes, radii, paddings, colours, hovers). */
 /* --accent is the NATHEALTH logo red (#E21E26), used on small details beside the blue theme */
-.v7 { --accent: #E21E26; --bg: #000D44; --text: #5F6780; } /* --text is darker than the template grey, which fails AA on white */
+.v7 { --accent: #E21E26; --bg: #000D44; --navy: 0,13,68; --theme-light: #8FB4FF; --text: #5F6780; } /* --text is darker than the template grey, which fails AA on white */
 /* --ez-w: body container, widened for large screens in responsive.css */
 .ez-container { width: min(var(--ez-w, 1320px), calc(100% - 48px)); margin: 0 auto; }
 .ez-section { padding: 120px 0; position: relative; }
@@ -25,7 +25,7 @@
 .ez-line-2::before { bottom: 5px; right: 0; width: 30px; background: var(--theme); }
 .ez-line-2::after { bottom: 10px; left: 10px; width: 20px; background: var(--accent); }
 .ez-title.light h2 { color: #fff !important; }
-.ez-title.light .ez-sub { color: #8FB4FF !important; }
+.ez-title.light .ez-sub { color: var(--theme-light) !important; }
 .v7 :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; }
 /* text fields show focus on their own rounded border, never as a second box */
 .v7 :is(input, textarea):focus-visible { outline: none; }
@@ -65,7 +65,7 @@
 
 /* ---- hero ---- */
 .ez-hero { position: relative; z-index: 9; isolation: isolate; padding: 250px 0 0; background: center 30% / cover; overflow: hidden; }
-.ez-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,13,68,.94) 0%, rgba(0,13,68,.82) 50%, rgba(0,13,68,.42) 100%); }
+.ez-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(var(--navy), .94) 0%, rgba(var(--navy), .82) 50%, rgba(var(--navy), .42) 100%); }
 .ez-hero-light, .ez-hero-light2 { position: absolute; z-index: -1; width: 46vw; aspect-ratio: 1; border-radius: 50%; filter: blur(40px); pointer-events: none; }
 .ez-hero-light { top: -18vw; left: -14vw; background: radial-gradient(circle, color-mix(in srgb, var(--theme) 55%, transparent), transparent 65%); }
 .ez-hero-light2 { bottom: -22vw; right: -12vw; background: radial-gradient(circle, color-mix(in srgb, #7546FF 50%, transparent), transparent 65%); }
@@ -96,7 +96,7 @@
 .ez-about-counters { display: flex; align-items: center; gap: 16px; margin-top: 50px; }
 .ez-about-counters svg { flex: none; color: var(--theme); }
 .ez-about-counters h2 { font-size: 56px !important; font-weight: 600 !important; color: var(--theme) !important; line-height: 1 !important; }
-.ez-about-counters p { color: #000D44; font-size: 20px; font-weight: 600; line-height: 1.3; margin-left: 10px; }
+.ez-about-counters p { color: var(--bg); font-size: 20px; font-weight: 600; line-height: 1.3; margin-left: 10px; }
 .ez-about-image2 img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 100px 100px 100px 0; }
 .ez-about-image3 { margin-top: 30px; }
 .ez-about-image3 img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 100px 0 100px 100px; }
@@ -121,7 +121,7 @@
 .ez-title-center-wrap .ez-title { margin-bottom: 0; }
 .ez-service-lead { margin-top: 16px !important; max-width: 560px; margin-inline: auto !important; }
 .ez-tabs { display: flex; justify-content: center; gap: 10px; margin: 40px 0 30px !important; }
-.ez-tabs button { padding: 20px 30px; border: 0; border-radius: 10px; background: #fff; color: #000D44; font: 600 20px/1 "Bricolage Grotesque", sans-serif; cursor: pointer; transition: .3s; }
+.ez-tabs button { padding: 20px 30px; border: 0; border-radius: 10px; background: #fff; color: var(--bg); font: 600 20px/1 "Bricolage Grotesque", sans-serif; cursor: pointer; transition: .3s; }
 .ez-tabs button.active { background: var(--theme); color: #fff; }
 .ez-service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: var(--ez-w, 1320px); margin: 0 auto; }
 .ez-service-grid > :only-child { grid-column: 2; }
@@ -195,15 +195,15 @@
 .ez-team-left:hover .ez-team-image img, .ez-team-thumb:hover > img { transform: scale(1.05); }
 @media (prefers-reduced-motion: reduce) { .ez-team-image img, .ez-team-thumb > img { transition: none; } }
 /* Hairline edge, so a photo with a white background still reads as a card */
-.ez-team-thumb::after { content: ""; position: absolute; inset: 0; z-index: 8; border: 1px solid rgba(0, 13, 68, .12); border-radius: 30px; pointer-events: none; }
+.ez-team-thumb::after { content: ""; position: absolute; inset: 0; z-index: 8; border: 1px solid rgba(var(--navy), .12); border-radius: 30px; pointer-events: none; }
 /* Desktop: the President's card is as tall as the two rows of leaders beside it */
 @media (min-width: 1200px) { .ez-team-left { flex-direction: column; align-items: stretch; } .ez-team-image { flex: 1; width: 100%; height: auto; min-height: 300px; } }
 @media (max-width: 575px) { .ez-team-left { flex-direction: column; align-items: flex-start; border-radius: 30px; } .ez-team-image { width: 100%; height: 320px; } }
 
 /* ---- experience ---- */
 .ez-experience { z-index: 9; isolation: isolate; background: center / cover; }
-/* template overlay is rgba(0,13,68,.3) over a dark photo; our stage photo is bright, so the wash is deeper on the text side */
-.ez-experience::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,13,68,.92) 30%, rgba(0,13,68,.3)); }
+/* template overlay is rgba(var(--navy), .3) over a dark photo; our stage photo is bright, so the wash is deeper on the text side */
+.ez-experience::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(var(--navy), .92) 30%, rgba(var(--navy), .3)); }
 .ez-experience-content { max-width: 620px; }
 .ez-experience-text { margin-top: -5px; color: #fff; }
 .ez-experience-content .ez-btn { margin-top: 35px; }
@@ -226,9 +226,10 @@
 /* ---- reasons ---- */
 .ez-reasons { position: relative; background: var(--bg); overflow: hidden; }
 .ez-reasons-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
-.ez-reasons-thumb { position: relative; height: 755px; overflow: hidden; }
+.ez-reasons-thumb { position: relative; align-self: stretch; min-height: 755px; overflow: hidden; } /* as tall as the text beside it, so no band shows below */
 .ez-parallax { position: absolute; inset: 0; overflow: hidden; }
-.ez-parallax img { width: 100%; height: 120%; margin-top: -10%; object-fit: cover; }
+/* 130% tall from -15%: covers the frame through the full ±10% drift at any frame shape (a %-margin follows the width and left a gap) */
+.ez-parallax img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; }
 .ez-video-btn { position: absolute; top: 50%; left: 50%; translate: -50% -50%; z-index: 2; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; border: 2px solid #fff; color: #fff !important; }
 .ez-video-btn::before, .ez-video-btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid #fff; animation: ez-ripple 2.4s linear infinite; }
 .ez-video-btn::after { animation-delay: 1.2s; }
@@ -254,7 +255,7 @@
 .ez-pricing-header p { margin-top: 5px !important; }
 .ez-pricing-box h4 { font-size: 16px !important; font-weight: 800; margin-top: 25px !important; }
 .ez-pricing-box ul { margin-top: 20px !important; flex: 1; }
-.ez-pricing-box li { display: flex; align-items: center; gap: 10px; color: rgb(0,13,68); }
+.ez-pricing-box li { display: flex; align-items: center; gap: 10px; color: rgb(var(--navy)); }
 .ez-pricing-box li:not(:last-child) { margin-bottom: 15px; }
 .ez-pricing-box li svg { flex: none; color: var(--theme); }
 .ez-pricing-box .ez-btn { justify-content: center; width: 100%; margin-top: 30px; background: transparent; border: 1px solid rgb(216,221,225); color: var(--header) !important; }
@@ -301,7 +302,7 @@
 
 /* ---- CTA newsletter ---- */
 .ez-cta { position: relative; z-index: 9; isolation: isolate; padding: 80px 0; background: center / cover; }
-.ez-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,13,68,.95), color-mix(in srgb, var(--theme) 80%, transparent)); }
+.ez-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(var(--navy), .95), color-mix(in srgb, var(--theme) 80%, transparent)); }
 .ez-cta-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
 .ez-cta-title { font-size: 36px !important; font-weight: 600; color: #fff !important; max-width: 560px; }
 .ez-cta form { position: relative; max-width: 550px; width: 100%; }
@@ -312,7 +313,7 @@
 
 /* ---- footer ---- */
 .ez-footer { position: relative; z-index: 9; isolation: isolate; background: center / cover; color: #fff; }
-.ez-footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0,13,68,.9); }
+.ez-footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(var(--navy), .9); }
 .ez-footer-grid { display: grid; grid-template-columns: 1.2fr .8fr 1.1fr 1.2fr; gap: 30px; padding: 70px 0 100px; }
 .ez-footer-grid > * { margin-top: 30px; }
 .ez-footer-logo img { display: block; height: 52px; width: auto; }
@@ -359,7 +360,7 @@
   .ez-hero-content { padding-bottom: 40px; }
   .ez-about-content, .ez-reasons-content { margin-left: 0; }
   .ez-reasons-content { padding: 60px 24px; }
-  .ez-reasons-thumb { height: 500px; }
+  .ez-reasons-thumb { min-height: 500px; }
   .ez-service { padding-left: 24px; padding-right: 24px; }
   .ez-service-grid, .ez-pricing-grid { grid-template-columns: repeat(2, 1fr); }
   .ez-footer-grid { grid-template-columns: 1fr 1fr; }
@@ -427,7 +428,7 @@
 .ez-mt { margin-top: 20px !important; }
 .ez-mt-btn { margin-top: 30px; }
 .ez-breadcrumb { position: relative; z-index: 1; isolation: isolate; background: center / cover; }
-.ez-breadcrumb::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,13,68,.88) 0%, rgba(30,58,138,.62) 56%, rgba(0,13,68,.15) 100%); }
+.ez-breadcrumb::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(var(--navy), .88) 0%, rgba(30,58,138,.62) 56%, rgba(var(--navy), .15) 100%); }
 .ez-page-heading { padding: 280px 0 160px; text-align: center; }
 .ez-page-heading h1 { font-size: 64px !important; font-weight: 700 !important; color: #fff !important; }
 .ez-page-heading ul { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px !important; }
@@ -445,7 +446,7 @@
 .ez-dot-list li:not(:last-child) { margin-bottom: 5px; }
 .ez-creativity-thumb { position: relative; }
 .ez-creativity-thumb img { width: 100%; aspect-ratio: 5/6; object-fit: cover; border-radius: 30px; }
-.ez-est-badge { position: absolute; right: -20px; bottom: 30px; padding: 22px 28px; border-radius: 20px; background: #fff; box-shadow: 0 20px 50px rgba(0,13,68,.12); text-align: center; }
+.ez-est-badge { position: absolute; right: -20px; bottom: 30px; padding: 22px 28px; border-radius: 20px; background: #fff; box-shadow: 0 20px 50px rgba(var(--navy), .12); text-align: center; }
 .ez-est-badge h2 { font-size: 44px !important; color: var(--theme) !important; line-height: 1 !important; }
 .ez-est-badge p { margin-top: 6px !important; font: 600 15px "Bricolage Grotesque", sans-serif; color: var(--header); }
 
@@ -462,7 +463,7 @@
 
 /* about: join */
 .ez-join { z-index: 1; isolation: isolate; background: center / cover; }
-.ez-join::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0,13,68,.86); }
+.ez-join::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(var(--navy), .86); }
 .ez-join-lead { max-width: 760px; margin: 0 auto !important; text-align: center; color: #fff; }
 .ez-join-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .ez-join-box { margin-top: 30px; }
@@ -512,7 +513,7 @@
 .ez-event-content h3 a { background: linear-gradient(var(--theme), var(--theme)) 0 95% / 0% 2px no-repeat; transition: .4s; }
 .ez-event-content h3 a:hover { color: var(--theme); background-size: 100% 2px; }
 .ez-event-content ul { display: flex; flex-wrap: wrap; gap: 20px; margin: 10px 0 22px !important; }
-.ez-event-content li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #000D44; }
+.ez-event-content li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--bg); }
 .ez-event-content li svg { color: var(--theme); }
 .ez-btn.ez-btn-dark { flex: none; background: var(--header); }
 .ez-btn.ez-btn-dark::before { background: var(--accent); }

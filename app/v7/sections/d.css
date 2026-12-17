@@ -7,8 +7,8 @@
 .ez-impact-lead { font-size: 18px; line-height: 1.7; }
 
 .ez-impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; }
-.ez-impact-card { display: flex; flex-direction: column; height: 100%; padding: 36px 32px 30px; border-radius: 30px; background: #fff; box-shadow: 0 9px 30px rgba(0,13,68,.08); transition: transform .4s, box-shadow .4s; }
-.ez-impact-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,13,68,.14); }
+.ez-impact-card { display: flex; flex-direction: column; height: 100%; padding: 36px 32px 30px; border-radius: 30px; background: #fff; box-shadow: 0 9px 30px rgba(var(--navy), .08); transition: transform .4s, box-shadow .4s; }
+.ez-impact-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(var(--navy), .14); }
 .ez-impact-card::before { content: ""; display: block; width: 44px; height: 4px; margin-bottom: 22px; border-radius: 4px; background: var(--accent); }
 .ez-impact-value { font: 700 54px/1 "Bricolage Grotesque", sans-serif; color: var(--theme); letter-spacing: -1px; }
 .ez-impact-card h3 { margin-top: 18px !important; font-size: 24px !important; }

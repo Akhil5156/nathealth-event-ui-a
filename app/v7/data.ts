@@ -4,15 +4,14 @@
 export const N = "https://nathealthindia.org";
 export const COMMUNITY = "https://community.nathealthindia.org";
 export const INTEREST = "/v7/contact"; // the Show Interest form
-// 13th summit lockup in the style of the 12th summit logo; the official NATHEALTH logo inside is untouched. The tree is our redrawing:
-// swap in NATHEALTH's own artwork when they send it. Dark text, so only on white. Made by docs/context/logo-13th-gen.py.
-export const SUMMIT_LOGO = "/images/summit-2027/logo-13th-summit.svg";
+// The approved 13th summit logo (user, 2026-12-17), cropped to its white band. White background, so only on white.
+export const SUMMIT_LOGO = "/images/summit-2027/logo-13th-summit.webp";
 
 // The 2027 summit: 12–13 April 2027, as the user gave it on 2026-12-17, so `confirmed` is true and no page says "tentative".
 // To change it: edit `start` and the labels below; the countdown and all pages follow. Set `confirmed` to false to show `dateNote` again.
 export const SUMMIT = {
   edition: 13,
-  name: "13th NATHEALTH Annual Arogya Bharat Summit",
+  name: "13th Annual Arogya Bharat Summit", // the user: always exactly this (2026-12-17)
   start: "2027-04-12T10:00:00+05:30",
   confirmed: true,
   dateLabel: "12–13 April 2027",
@@ -20,7 +19,7 @@ export const SUMMIT = {
   timeLabel: "Timings to be announced",
   city: "New Delhi",
   venueLabel: "Venue to be announced",
-  lead: "The 13th Arogya Bharat Summit brings policymakers, healthcare leaders, clinicians, innovators and investors to one stage in New Delhi.",
+  lead: "The 13th Annual Arogya Bharat Summit brings policymakers, healthcare leaders, clinicians, innovators and investors to one stage in New Delhi.",
   description: "Following the 12th edition's call for a true partnership towards Viksit Bharat 2047, the 2027 summit continues the work of catalysing value, stimulating innovation and strengthening healthcare service delivery and supply chains. Register your interest to hear first about dates, the agenda and delegate registration."
 };
 
@@ -173,7 +172,7 @@ export const communityBenefits = [
 // nathealthindia.org and the community portal. Replace with NATHEALTH's approved FAQ when there is one.
 export const faqs = [
   { q: "What is the Arogya Bharat Summit?", a: "It is NATHEALTH's annual flagship: a cross-sectoral thought leadership conclave for the Healthcare 2047 roadmap and beyond, bringing policymakers and every segment of the healthcare industry to one stage." },
-  { q: "When and where is the 2027 summit?", a: "The 13th edition is on 12–13 April 2027 in New Delhi. The venue will be announced by NATHEALTH. Show your interest and we will write to you when it is confirmed." },
+  { q: "When and where is the 2027 summit?", a: "The 13th Annual Arogya Bharat Summit is on 12–13 April 2027 in New Delhi. The venue will be announced by NATHEALTH. Show your interest and we will write to you when it is confirmed." },
   { q: "How do I take part or become a sponsor?", a: "Fill in the Show Interest form with your name, organisation and designation, or write to secretariat@nathealth.co.in. The NATHEALTH secretariat will get back to you." },
   { q: "What is the One NATHEALTH Community?", a: "It is NATHEALTH's digital membership: an online community where healthcare organisations and startups learn from best practices, access thought leadership papers and take part in improving policies and systems. You can register on the community portal." },
   { q: "Who are NATHEALTH's members?", a: "Hospitals, labs and diagnostics, home care, senior care, suppliers, investors, technology companies, academia and not-for-profit organisations. NATHEALTH was established in 2012." }

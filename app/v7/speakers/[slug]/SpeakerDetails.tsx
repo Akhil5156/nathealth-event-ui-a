@@ -63,7 +63,7 @@ export function SpeakerDetails({ slug }: { slug: string }) {
 
       <section className="ez-section ez-c ez-spd-more">
         <div className="ez-container">
-          <SecTitle center sub="Annual Summit 2027" title="More From the Line-Up" />
+          <SecTitle center sub={SUMMIT.name} title="More From the Line-Up" />
           <div className="ez-spk-grid">{[1, 2, 3, 4].map((n) => <SpeakerCard key={at(n).slug} profile={at(n)} delay={[0, 0.2, 0.3, 0.5][n - 1]} />)}</div>
         </div>
       </section>

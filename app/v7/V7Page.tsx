@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarDays, Check, Clock, Globe, MapPin, Mic, MonitorSmartphone, Phone, Plus, Scale, ShieldCheck, Target, Users, Wallet } from "lucide-react";
-import { Counter, InlineVideo, SUMMIT_VIDEO, ImgReveal, Wow } from "../v5/V5Page";
+import { ArrowRight, CalendarDays, Check, Clock, Globe, MapPin, MonitorSmartphone, Plus, Scale, ShieldCheck, Wallet } from "lucide-react";
+import { Counter, InlineVideo, SUMMIT_VIDEO, Wow } from "../v5/V5Page";
 import { SUMMIT, art, galleryPhotos, galleryTitle, lineup, pillars as strategicPillars, reports, sessionArt, summits } from "./data";
 import { About2 } from "./sections/About2";
+import { AboutNat } from "./sections/AboutNat";
 import { Community } from "./sections/Community";
 import { Countdown } from "./sections/Countdown";
 import { Faq } from "./sections/Faq";
@@ -77,41 +78,7 @@ export default function V7Page() {
       <Venue />
       <Sponsors />
 
-      {/* About */}
-      <section className="ez-section" id="about">
-        <div className="ez-container ez-about">
-          <div className="ez-about-images">
-            <Wow delay={0.3}>
-              <div className="ez-about-image1"><ImgReveal src={art("podium")} alt="" from="left" /></div>
-              <div className="ez-about-counters">
-                <Mic size={52} strokeWidth={1.25} aria-hidden />
-                <h2><Counter to={SUMMIT.edition - 1} /></h2>
-                <p>Annual Summits<br />Held</p>
-              </div>
-            </Wow>
-            <Wow delay={0.5}>
-              <div className="ez-about-image2"><img src={art("award")} alt="" /></div>
-              <div className="ez-about-image3"><img src={art("panel")} alt="" /></div>
-            </Wow>
-          </div>
-          <div className="ez-about-content">
-            <SecTitle sub="About NATHEALTH" title="A Credible And Unified Voice of the Healthcare Ecosystem" />
-            <Wow delay={0.3}><p className="ez-about-text">Established in 2012, the Healthcare Federation of India (NATHEALTH) brings healthcare stakeholders together and works with policy makers toward better healthcare for all.</p></Wow>
-            <Wow delay={0.5} className="ez-icon-items-area">
-              <div className="ez-icon-items"><span className="ez-chip"><Target size={44} strokeWidth={1.5} /></span><h4>Improving access and quality of care</h4></div>
-              <div className="ez-icon-items"><span className="ez-chip"><Users size={44} strokeWidth={1.5} /></span><h4>Working with policy makers</h4></div>
-            </Wow>
-            <Wow delay={0.7}><p className="ez-about-text-2">Our vision: be the credible and unified voice of the healthcare ecosystem in improving access and quality of healthcare.</p></Wow>
-            <Wow delay={0.9} className="ez-about-bottom">
-              <ThemeBtn href="/v7/about">About Us</ThemeBtn>
-              <div className="ez-client-phn">
-                <span className="ez-client-avatar"><span className="ez-phone-icon"><Phone size={22} fill="currentColor" /></span></span>
-                <span><p>Call Us:</p><strong>000000000</strong></span>
-              </div>
-            </Wow>
-          </div>
-        </div>
-      </section>
+      <AboutNat />
 
       {/* Schedule: previous summits */}
       <section className="ez-section ez-service" id="summits">
@@ -169,7 +136,7 @@ export default function V7Page() {
       <section className="ez-section ez-experience" style={{ backgroundImage: `url(${art("delhi")})` }}>
         <div className="ez-container">
           <div className="ez-experience-content">
-            <SecTitle sub="Upcoming Annual Summit 2027" title="Be Part of the 13th Arogya Bharat Summit" light />
+            <SecTitle sub="Upcoming Summit" title="Be Part of the 13th Annual Arogya Bharat Summit" light />
             <Wow delay={0.3}><p className="ez-experience-text">{SUMMIT.lead} Tell us you are interested and the secretariat will write to you as dates, agenda and delegate registration are confirmed.</p></Wow>
             <Wow delay={0.5}><ThemeBtn>Show Interest</ThemeBtn></Wow>
           </div>

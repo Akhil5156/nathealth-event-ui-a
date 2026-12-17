@@ -5,9 +5,10 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }]
   },
-  // /v7 is the live site; temporary redirects, so the paths can still change.
+  // The landing page (app/v8) is served at / (app/page.tsx); /v8 forwards there so there is one address. Inner pages are still /v7/*.
+  // Temporary redirect, so the paths can still change.
   redirects: async () => [
-    { source: "/", destination: "/v7", permanent: false }
+    { source: "/v8", destination: "/", permanent: false }
   ],
   headers: async () => [
     {

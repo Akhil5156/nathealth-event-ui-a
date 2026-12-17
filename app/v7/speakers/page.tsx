@@ -5,7 +5,7 @@ import { SUMMIT, lineup } from "../data";
 import { Breadcrumb, SecTitle, ThemeBtn, V7Frame } from "../shared";
 import { SpeakerCard } from "../sections/SpeakerCard";
 
-const description = "Speakers, experts and special invitees of the 13th NATHEALTH Annual Arogya Bharat Summit 2027. Names will be announced.";
+const description = "Speakers, experts and special invitees of the 13th Annual Arogya Bharat Summit. Names will be announced.";
 export const metadata: Metadata = { title: "Speakers", description, openGraph: { title: "Speakers | NATHEALTH", description } };
 
 const groups = [...new Set(lineup.map((p) => p.group))];
@@ -24,7 +24,7 @@ export default function SpeakersPage() {
           </Wow>
           {groups.map((g) => (
             <div key={g} className="ez-spk-group">
-              <SecTitle center sub="Annual Summit 2027" title={g} />
+              <SecTitle center sub={SUMMIT.name} title={g} />
               <div className="ez-spk-grid">{lineup.filter((p) => p.group === g).map((p, i) => <SpeakerCard key={p.slug} profile={p} delay={[0, 0.2, 0.3, 0.5][i % 4]} />)}</div>
             </div>
           ))}
