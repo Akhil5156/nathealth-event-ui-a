@@ -582,6 +582,8 @@
 .ez-speakers-label::before, .ez-post-date { background: var(--accent); }
 .v7 .v5-top { border-color: var(--accent); background: #fff; color: var(--accent); }
 .v7 .v5-spinner { border-top-color: var(--accent); }
+/* preloader ring stays at the template size (180px, v5.css) with the 13th summit logo inside */
+.v7 .v5-preloader-logo { width: 78%; }
 
 /* ---- template slider steps and cursor timings ---- */
 @media (max-width: 990px) { .ez-brand-viewport { --per: 4; } }

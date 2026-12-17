@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight, CalendarDays, ChevronRight, Mail, MapPin, Phone } from "lucide-react";
 import { Shell, Wow, ext, media } from "../v5/V5Page";
-import { INTEREST, N, art } from "./data";
+import { INTEREST, N, SUMMIT_LOGO, art } from "./data";
 import { SiteHeader } from "./Header";
 import { submit, type FormState } from "./submit";
 import { social } from "./social";
@@ -194,7 +194,7 @@ export function Breadcrumb({ title, img = "stage" }: { title: string; img?: Para
 export function V7Frame({ children, cta = true, inner = false }: { children: React.ReactNode; cta?: boolean; inner?: boolean }) {
   useSmoothWheel();
   return (
-    <Shell className={`v5-violet v7${inner ? " v7-inner" : ""}`} header={(sticky) => <SiteHeader inner={inner} sticky={sticky} />} footer={<Footer />}>
+    <Shell className={`v5-violet v7${inner ? " v7-inner" : ""}`} preloaderLogo={SUMMIT_LOGO} header={(sticky) => <SiteHeader inner={inner} sticky={sticky} />} footer={<Footer />}>
       {children}
       {cta && <Cta />}
     </Shell>

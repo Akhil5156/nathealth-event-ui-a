@@ -2,7 +2,7 @@
 
 import { CalendarDays, MapPin } from "lucide-react";
 import { ImgReveal, Wow } from "../../v5/V5Page";
-import { art, SUMMIT } from "../data";
+import { art, SUMMIT, SUMMIT_LOGO } from "../data";
 import { Scrub, ThemeBtn } from "../shared";
 import "./b.css";
 
@@ -15,10 +15,7 @@ export function About2() {
         <div className="ez-about2-main">
           <Wow delay={0.3} className="ez-about2-first">
             <Scrub as="h6" text="Upcoming Annual Summit" o0={0} x0={7} start="90%" className="ez-sub" />
-            <svg className="ez-about2-star" viewBox="0 0 210 210" aria-hidden>
-              <clipPath id="ez-star">{[0, 45, 90, 135].map((a) => <rect key={a} y="84" width="210" height="42" rx="5" transform={`rotate(${a} 105 105)`} />)}</clipPath>
-              <image href={art("podium")} x="-63" y="0" width="336" height="210" preserveAspectRatio="xMidYMid slice" clipPath="url(#ez-star)" />
-            </svg>
+            <img className="ez-about2-logo" src={SUMMIT_LOGO} alt={`${SUMMIT.name} ${SUMMIT.start.slice(0, 4)} logo`} />
           </Wow>
           <Wow delay={0.5} className="ez-about2-middle">
             <p className="ez-about2-number">{SUMMIT.edition}<span>TH EDITION · {SUMMIT.start.slice(0, 4)}</span></p>

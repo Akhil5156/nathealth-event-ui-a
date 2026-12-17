@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Building2, CalendarDays, Check, Clock, Globe, HeartPulse, MapPin, Mic, MonitorSmartphone, Phone, Plus, Rocket, Target, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Clock, Globe, MapPin, Mic, MonitorSmartphone, Phone, Plus, Scale, ShieldCheck, Target, Users, Wallet } from "lucide-react";
 import { Counter, InlineVideo, SUMMIT_VIDEO, ImgReveal, Wow } from "../v5/V5Page";
-import { N, SUMMIT, art, galleryPhotos, galleryTitle, lineup, sessionArt, summits } from "./data";
+import { SUMMIT, art, galleryPhotos, galleryTitle, lineup, pillars as strategicPillars, reports, sessionArt, summits } from "./data";
 import { About2 } from "./sections/About2";
 import { Community } from "./sections/Community";
 import { Countdown } from "./sections/Countdown";
 import { Faq } from "./sections/Faq";
+import { Impact } from "./sections/Impact";
 import { SpeakerCard } from "./sections/SpeakerCard";
 import { Sponsors } from "./sections/Sponsors";
 import { Stories } from "./sections/Stories";
@@ -18,13 +19,9 @@ import { BrandSlider, NEWS_HREF, Parallax, SecTitle, ThemeBtn, V7Frame, news } f
 
 // /v7: the two Evenza home pages (evenzax/index.html and index-2.html) combined, rebuilt in our own code around the 2027 summit.
 // Content and every outbound link come from nathealthindia.org (home, about-us, etn/annual-summit-2023/2024/2025). See docs/context/nathealth-v7.md.
-const themes = [
-  { Icon: Building2, title: "Capacity & Infrastructure", desc: "Health sector capacity expansion and infrastructure build up, with affordable care in Tier II–IV cities." },
-  { Icon: MonitorSmartphone, title: "Digital Health", desc: "Tech infrastructure, EMR/HIS, Health ID, skilling and virtual care." },
-  { Icon: Rocket, title: "Innovation at Scale", desc: "Scaling healthcare delivery with innovation across the value chain." },
-  { Icon: Globe, title: "Globalizing Healthcare", desc: "Medical value travel, global supply chain and a data and analytics hub." },
-  { Icon: HeartPulse, title: "Aarogya Bharat", desc: "New financing models, preventive and population health, value-based care." }
-];
+// NATHEALTH's five strategic pillars for 2026–27 (data.ts `pillars`), in place of the older NATHEALTH 3.0 key themes.
+const pillarIcons = [ShieldCheck, Scale, MonitorSmartphone, Wallet, Globe];
+const themes = strategicPillars.map((p, i) => ({ ...p, Icon: pillarIcons[i] }));
 
 const objectives = [
   ["Be the voice of the healthcare ecosystem", "Help shape policy and regulations", "Encourage innovation"],
@@ -153,6 +150,8 @@ export default function V7Page() {
         </motion.div>
       </section>
 
+      <Impact />
+
       {/* Speakers */}
       <section className="ez-section" id="speakers">
         <div className="ez-container">
@@ -183,7 +182,7 @@ export default function V7Page() {
       {/* Features: key themes */}
       <section className="ez-section" id="themes">
         <div className="ez-container">
-          <SecTitle sub="NATHEALTH 3.0" title="Creating the Winning Agenda" center />
+          <SecTitle sub="Strategic Pillars 2026–27" title="Where NATHEALTH Is Focused This Year" center />
           <div className="ez-feature-grid">
             {themes.map(({ Icon, title, desc }, i) => (
               <Wow key={title} delay={0.2 * (i + 1)} className="ez-feature-box">
@@ -191,7 +190,7 @@ export default function V7Page() {
                 <div className="ez-feature-content">
                   <h4>{title}</h4>
                   <p>{desc}</p>
-                  <a href={`${N}/key-themes/`} target="_blank" rel="noreferrer" className="ez-link-btn">Read More <Plus size={14} /></a>
+                  <a href={reports.halfYearly.href} target="_blank" rel="noreferrer" className="ez-link-btn">Read More <Plus size={14} /></a>
                 </div>
               </Wow>
             ))}
@@ -214,7 +213,7 @@ export default function V7Page() {
               {objectives.map((col, i) => <ul key={i}>{col.map((o) => <li key={o}><span><Check size={20} strokeWidth={2.5} /></span>{o}</li>)}</ul>)}
             </Wow>
             <Wow delay={0.7} className="ez-counters">
-              {[[SUMMIT.edition - 1, "Annual Summits"], [4, "Regional Chapters"], [5, "Key Themes"]].map(([n, l]) => (
+              {[[SUMMIT.edition - 1, "Annual Summits"], [4, "Regional Chapters"], [5, "Strategic Pillars"]].map(([n, l]) => (
                 <div key={l} className="ez-counter"><div className="ez-counter-ring"><h2><Counter to={n as number} /></h2></div><h5>{l}</h5></div>
               ))}
             </Wow>

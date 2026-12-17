@@ -12,7 +12,7 @@ const unique = [["A Unified Apex Healthcare Body", "Represents Entire Healthcare
 
 const milestones = [
   { year: "2012", Icon: Landmark, title: "NATHEALTH Established" },
-  { year: "2023", Icon: MapPinned, title: "Regional Roadshows" },
+  { year: "2025", Icon: Users, title: "One NATHEALTH Community" },
   { year: "2026", Icon: Award, title: "12th Annual Summit" }
 ];
 

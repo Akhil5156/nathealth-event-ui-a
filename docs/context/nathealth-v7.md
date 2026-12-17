@@ -30,7 +30,7 @@
 - Motion follows the template's main.js and main.css timings, including eased wheel scrolling (`useSmoothWheel.ts`). Exception: buttons fill logo red on hover.
 
 ## To confirm with NATHEALTH before launch
-- **Summit date**: 25 March 2027 is the user's working date, labelled "Tentative". The user confirmed on 2026-12-16 that the summit is always in March (never December), as in past years; the exact day is still to be confirmed (Good Friday is 26 March 2027). It drives the countdown. Venue is "to be announced". Set `SUMMIT` in data.ts.
+- **Summit date**: 12–13 April 2027 (user, 2026-12-17), shown without a "tentative" label; it replaces the earlier working date of 25 March 2027. It drives the countdown. Venue and timings are "to be announced". Set `SUMMIT` in data.ts (and `EVENT_START`/`DATE_*` in app/v5/V5Page.tsx for the older designs).
 - **Sponsor logos**: copied from one.nathealthindia.org/sponsored/, a members' page marked confidential. Confirm they may be shown publicly, and whether sponsors approve use on a 2027 page.
 - **FAQ**: nathealthindia.org publishes none. The answers restate facts from their site and the community portal.
 - **Leadership**: the five confirmed leaders on `/v7/about` are `leaders` in data.ts, President first; photos load directly from nathealthindia.org, as the user asked, so they break if moved there. Hover is a gentle zoom, not the template's blur-wipe, which the user rejected on these photos.
@@ -43,3 +43,6 @@
 
 ## Social links (confirmed by the user)
 Facebook https://www.facebook.com/nathealthindia, X https://x.com/nathealthindia, LinkedIn https://www.linkedin.com/company/nathealthindia/, YouTube https://www.youtube.com/@nathealthindia. In `app/v7/social.ts`.
+
+## 13th summit logo (2026-12-17)
+`public/images/summit-2027/logo-13th-summit.svg` (`SUMMIT_LOGO` in data.ts) follows the layout of NATHEALTH's 12th summit logo, which the user sent: "13th" + the official NATHEALTH logo (embedded untouched), then ANNUAL / AROGYA BHARAT / SUMMIT 2027 in plum, orange, green and purple, with a tree beside them. Fonts are stand-ins (Montserrat, Saira) and the tree (a hand rising from water into a crown of coloured leaves, with "Collaboration. Integration. Reimagination.") is our redrawing, not NATHEALTH's emblem: replace both with NATHEALTH's own 12th logo artwork when they send it. Dark text, so it is used only on white: the landing page's "Upcoming Annual Summit" block (in place of the star-cut illustration) and the /v7 preloader (inside the template's normal 180px ring; the user found a 380px ring too big). The header keeps the plain official logo. Generator: `docs/context/logo-13th-gen.py`.

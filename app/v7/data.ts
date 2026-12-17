@@ -4,15 +4,18 @@
 export const N = "https://nathealthindia.org";
 export const COMMUNITY = "https://community.nathealthindia.org";
 export const INTEREST = "/v7/contact"; // the Show Interest form
+// 13th summit lockup in the style of the 12th summit logo; the official NATHEALTH logo inside is untouched. The tree is our redrawing:
+// swap in NATHEALTH's own artwork when they send it. Dark text, so only on white. Made by docs/context/logo-13th-gen.py.
+export const SUMMIT_LOGO = "/images/summit-2027/logo-13th-summit.svg";
 
-// The 2027 summit. The date is the one the user gave (25 March 2027) and NATHEALTH has not announced it, so every label says
-// "tentative". When it is confirmed: change `start`, the labels below, and set `confirmed` to true; the countdown and all pages follow.
+// The 2027 summit: 12–13 April 2027, as the user gave it on 2026-12-17, so `confirmed` is true and no page says "tentative".
+// To change it: edit `start` and the labels below; the countdown and all pages follow. Set `confirmed` to false to show `dateNote` again.
 export const SUMMIT = {
   edition: 13,
   name: "13th NATHEALTH Annual Arogya Bharat Summit",
-  start: "2027-03-25T10:00:00+05:30",
-  confirmed: false,
-  dateLabel: "25 March 2027",
+  start: "2027-04-12T10:00:00+05:30",
+  confirmed: true,
+  dateLabel: "12–13 April 2027",
   dateNote: "Tentative, to be confirmed",
   timeLabel: "Timings to be announced",
   city: "New Delhi",
@@ -47,6 +50,42 @@ export const sponsorTiers: { tier: string; sponsors: Sponsor[] }[] = [
 
 // Neutral illustrations (no real people, no event branding). Used wherever we hold no photo that truly belongs to the text beside it.
 export const art = (name: "stage" | "audience" | "panel" | "podium" | "network" | "roundtable" | "award" | "delhi" | "person") => `/images/generic/${name}.svg`;
+
+// NATHEALTH's own publications on one.nathealthindia.org, read 2026-12-17. `impact`, `quote` and `pillars` below quote them; the cards
+// show which one each fact comes from. See docs/context/nathealth-reports.md.
+const R = "https://one.nathealthindia.org/wp-content/uploads";
+export const reports = {
+  annual: { title: "Annual Report 2025", desc: "Together Towards Tomorrow: NATHEALTH's 2025 year in review", date: "June 2026", size: "4 MB", href: `${R}/2026/06/NATHEALTH-Annual-Report-2025-2.pdf` },
+  policy: { title: "Healthcare 2047", desc: "A policy framework for universal health coverage, from the NATHEALTH–Praxis initiative", date: "March 2026", size: "3 MB", href: `${R}/2026/03/NATHealth_V4_Printable.pdf` },
+  quarterly: { title: "NATHEALTH Insider", desc: "Quarterly newsletter: key wins and the 2026–27 leadership team", date: "July 2026", size: "24 MB", href: `${R}/2026/07/Nathealth-Insider_Quarterly_July26-2.pdf` },
+  halfYearly: { title: "Half-Yearly Report", desc: "NATHEALTH Insider: wins, strategic pillars and the road ahead", date: "September 2026", size: "99 MB", href: `${R}/2026/09/Half-Yearly-Report_sept26-final.pdf` }
+};
+export type ReportKey = keyof typeof reports;
+
+// The year since the 12th summit. The 12th summit's themes (deregulation, healthcare innovations, Viksit Bharat) are from the
+// President's note in the Annual Report 2025; every figure below is as printed in the report named in `src`.
+// A card with `srcLabel`/`srcHref` names that source instead of a report.
+export const impact: { value: string; title: string; desc: string; src?: ReportKey; srcLabel?: string; srcHref?: string }[] = [
+  { value: "15 yrs", title: "First CGHS Rate Revision", desc: "The first revision of CGHS package rates in fifteen years, with the government agreeing in principle to link future revisions to inflation.", src: "halfYearly" },
+  { value: "4–5M", title: "Hospital Beds Unlocked", desc: "In May 2026 the Bureau of Indian Standards removed the 45-metre height cap on hospital buildings, a change NATHEALTH had long pressed for.", src: "halfYearly" },
+  { value: "12→5%", title: "Lower GST on Care", desc: "The 56th GST Council cut GST on medicaments, and on select instruments and X-ray devices, from 12% to 5%.", src: "halfYearly" },
+  { value: "13", title: "Compliances Reformed", desc: "Phase 1 of NATHEALTH's deregulation agenda. Under the Jan Vishwas Act, procedural lapses are now civil matters, not criminal ones.", src: "halfYearly" },
+  // 80,017+ is the community's own counter, sent by the user on 2026-12-17 (the September 2026 report said 32,000+).
+  { value: "80,017+", title: "Community Members", desc: "The One NATHEALTH Community, launched in 2025, now links healthcare leaders across India and added an e-Marketplace in September 2026.", srcLabel: "One NATHEALTH Community", srcHref: COMMUNITY },
+  { value: "500+", title: "Providers Trained", desc: "The Digital Health Masterclass trained providers in 12 cities on Ayushman Bharat Digital Mission integration.", src: "annual" }
+];
+
+// From the President's note in the Half-Yearly Report (September 2026).
+export const quote = { text: "The road to Viksit Bharat runs through a Swasth, safer Bharat.", name: "Dr. Sangita Reddy", role: "President, NATHEALTH" };
+
+// "NATHEALTH Strategic Themes & Initiatives 2026-27" in the Half-Yearly Report (its five numbered pillars, in its order). Texts are ours, shortened.
+export const pillars = [
+  { title: "Quality & Patient Safety", desc: "A national roadmap for clinical governance and patient safety with NITI Aayog, and a campaign that puts patients at the centre." },
+  { title: "Compliance & Ease of Doing Business", desc: "Phase II of deregulation across eight domains, from nursing and allied health to the Clinical Establishments Act." },
+  { title: "Digital Integration", desc: "The national SAHI roadmap for AI in healthcare, NHCX claims adoption and the One NATHEALTH Community." },
+  { title: "Health Financing & Sustainable Delivery", desc: "Clearing CGHS and PMJAY payment bottlenecks and shaping the PMJAY 2.0 roadmap." },
+  { title: "Exports, Medical Value Travel & Supply Chain", desc: "Heal in India, the partnership with Medical Excellence JAPAN and India as a global healthcare destination." }
+];
 
 // NATHEALTH leadership team, as listed on nathealthindia.org (names, roles and photo links unchanged). The President comes first.
 const UPLOADS = `${N}/wp-content/uploads`;
@@ -134,7 +173,7 @@ export const communityBenefits = [
 // nathealthindia.org and the community portal. Replace with NATHEALTH's approved FAQ when there is one.
 export const faqs = [
   { q: "What is the Arogya Bharat Summit?", a: "It is NATHEALTH's annual flagship: a cross-sectoral thought leadership conclave for the Healthcare 2047 roadmap and beyond, bringing policymakers and every segment of the healthcare industry to one stage." },
-  { q: "When and where is the 2027 summit?", a: "The 13th edition is planned for 2027 in New Delhi. The final date and venue will be announced by NATHEALTH. Show your interest and we will write to you when they are confirmed." },
+  { q: "When and where is the 2027 summit?", a: "The 13th edition is on 12–13 April 2027 in New Delhi. The venue will be announced by NATHEALTH. Show your interest and we will write to you when it is confirmed." },
   { q: "How do I take part or become a sponsor?", a: "Fill in the Show Interest form with your name, organisation and designation, or write to secretariat@nathealth.co.in. The NATHEALTH secretariat will get back to you." },
   { q: "What is the One NATHEALTH Community?", a: "It is NATHEALTH's digital membership: an online community where healthcare organisations and startups learn from best practices, access thought leadership papers and take part in improving policies and systems. You can register on the community portal." },
   { q: "Who are NATHEALTH's members?", a: "Hospitals, labs and diagnostics, home care, senior care, suppliers, investors, technology companies, academia and not-for-profit organisations. NATHEALTH was established in 2012." }
