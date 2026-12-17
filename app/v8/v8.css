@@ -2,11 +2,11 @@
 
 /* Colours are /v7's blue (user, 2026-12-17: an Evenza purple palette was tried and reverted). The agenda keeps a white background. */
 
-/* no contact strip: the white pill header keeps a gap from the top */
-.ez-header.no-topbar:not(.inner):not(.sticky) .ez-header-bar { margin-top: 24px; }
+/* the strip above the header keeps only the social icons (user, 2026-12-17), on the right */
+.ez-topbar .ez-topbar-right { margin-left: auto; }
 
 /* ---- hero ---- */
-.v8-hero { position: relative; z-index: 9; isolation: isolate; overflow: hidden; padding: 220px 0 110px; text-align: center; background: var(--bg); }
+.v8-hero { position: relative; z-index: 9; isolation: isolate; overflow: hidden; padding: 260px 0 110px; text-align: center; background: var(--bg); }
 /* the 12th summit hall, slowly settling in (Ken Burns); stage kept in view */
 .v8-hero-bg { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; animation: v8-settle 14s cubic-bezier(.2,.6,.3,1) both; }
 @keyframes v8-settle { from { transform: scale(1.12); } to { transform: scale(1.02); } }
@@ -112,7 +112,6 @@
   .v8-hero h1 { font-size: 60px !important; }
 }
 @media (max-width: 767px) {
-  .ez-header.no-topbar:not(.inner):not(.sticky) .ez-header-bar { margin-top: 16px; }
   .v8-hero { padding: 150px 0 70px; }
   .v8-hero-tag { font-size: 11px; letter-spacing: 1px; padding: 7px 14px; }
   .v8-hero h1 { font-size: 46px !important; letter-spacing: -.5px; }
