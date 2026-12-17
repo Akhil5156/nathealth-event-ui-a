@@ -9,7 +9,7 @@ export function SpeakerCard({ profile: p, delay = 0 }: { profile: Profile; delay
   const img = p.photo ?? art("person");
   return (
     <Wow delay={delay} className="ez-spk">
-      <Link href={`/speakers/${p.slug}`}>
+      <Link href={`/v7/speakers/${p.slug}`}>
         <div className="ez-spk-thumb">
           <img src={img} alt="" loading="lazy" /><img src={img} alt="" loading="lazy" />
           <span className="ez-spk-view"><UserRound size={18} />View profile</span>

@@ -5,10 +5,9 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }]
   },
-  // The latest site (app/v8) is served at the root; /v8/... keeps working too.
+  // /v7 is the live site, served at the root URL; /v7/... keeps working too.
   rewrites: async () => [
-    { source: "/", destination: "/v8" },
-    { source: "/:page(about|speakers|event|news|contact|experts)/:rest*", destination: "/v8/:page/:rest*" }
+    { source: "/", destination: "/v7" }
   ],
   headers: async () => [
     {

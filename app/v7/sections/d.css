@@ -1,0 +1,58 @@
+/* "Since the 12th Summit" (Impact.tsx). Cards follow the feature boxes (radius 30, soft shadow); the band follows the navy sections. */
+#impact { --text: #5F6780; color: var(--text); background: #F3F6FD; }
+#impact :is(a):focus-visible { outline: 3px solid var(--theme); outline-offset: 3px; }
+
+.ez-impact-head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; }
+.ez-impact-head .ez-title { margin-bottom: 0; }
+.ez-impact-lead { font-size: 18px; line-height: 1.7; }
+
+.ez-impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; }
+.ez-impact-card { display: flex; flex-direction: column; height: 100%; padding: 36px 32px 30px; border-radius: 30px; background: #fff; box-shadow: 0 9px 30px rgba(0,13,68,.08); transition: transform .4s, box-shadow .4s; }
+.ez-impact-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,13,68,.14); }
+.ez-impact-card::before { content: ""; display: block; width: 44px; height: 4px; margin-bottom: 22px; border-radius: 4px; background: var(--accent); }
+.ez-impact-value { font: 700 54px/1 "Bricolage Grotesque", sans-serif; color: var(--theme); letter-spacing: -1px; }
+.ez-impact-card h3 { margin-top: 18px !important; font-size: 24px !important; }
+.ez-impact-desc { margin: 12px 0 22px !important; font-size: 16px; line-height: 1.65; }
+.ez-impact-src { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 16px; border-top: 1px solid #E3E8F2; font: 600 13px "DM Sans", sans-serif; color: var(--text) !important; transition: color .3s; }
+.ez-impact-src:hover { color: var(--theme) !important; }
+
+.ez-impact-band { display: grid; grid-template-columns: 1.15fr 1fr; gap: 50px; margin-top: 40px; padding: 50px; border-radius: 30px; background: var(--bg); color: #fff; }
+.ez-impact-quote { display: flex; align-items: center; gap: 36px; margin: 0; }
+.ez-impact-quote img { flex: none; width: 170px; height: 170px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 4px solid color-mix(in srgb, var(--theme) 70%, #fff); }
+.ez-impact-quote blockquote { margin: 0; }
+.ez-impact-quote svg { color: var(--accent); }
+.ez-impact-quote p { margin-top: 12px !important; font: 600 30px/1.3 "Bricolage Grotesque", sans-serif; color: #fff; }
+.ez-impact-quote figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 20px; }
+.ez-impact-quote figcaption strong { font-size: 18px; color: #fff; }
+.ez-impact-quote figcaption span { font-size: 15px; color: rgba(255,255,255,.75); }
+
+.ez-impact-reports { padding-left: 50px; border-left: 1px solid rgba(255,255,255,.18); }
+.ez-impact-reports h4 { color: #fff !important; font-size: 22px !important; }
+.ez-impact-reports ul { margin-top: 16px; }
+.ez-impact-reports li + li { border-top: 1px solid rgba(255,255,255,.12); }
+.ez-impact-reports a { display: flex; align-items: center; gap: 16px; padding: 13px 0; color: #fff !important; }
+.ez-impact-file { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; transition: background .3s; }
+.ez-impact-rep { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.ez-impact-rep strong { font-size: 16px; }
+.ez-impact-rep small { font-size: 13px; color: rgba(255,255,255,.7); }
+.ez-impact-go { flex: none; opacity: .6; transition: transform .3s, opacity .3s; }
+.ez-impact-reports a:hover .ez-impact-file { background: var(--theme); }
+.ez-impact-reports a:hover .ez-impact-go { opacity: 1; transform: translate(2px, -2px); }
+
+@media (max-width: 1199px) {
+  .ez-impact-head { grid-template-columns: 1fr; gap: 20px; }
+  .ez-impact-grid { grid-template-columns: repeat(2, 1fr); }
+  .ez-impact-band { grid-template-columns: 1fr; gap: 36px; }
+  .ez-impact-reports { padding: 30px 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.18); }
+}
+@media (max-width: 767px) {
+  .ez-impact-lead { font-size: 16px; }
+  .ez-impact-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+  .ez-impact-card { padding: 28px 24px 24px; border-radius: 22px; }
+  .ez-impact-value { font-size: 44px; }
+  .ez-impact-card h3 { font-size: 21px !important; }
+  .ez-impact-band { padding: 30px 22px; border-radius: 22px; }
+  .ez-impact-quote { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .ez-impact-quote img { width: 110px; height: 110px; }
+  .ez-impact-quote p { font-size: 23px; }
+}

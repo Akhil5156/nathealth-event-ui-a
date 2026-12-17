@@ -10,7 +10,7 @@
 .ez-about2-main::before { content: ""; position: absolute; top: 0; bottom: 0; left: 56%; width: 1px; background: #D8DDE1; }
 /* portrait star and faces sit on the bottom line of the taller right column */
 .ez-about2-first, .ez-about2-middle { display: flex; flex-direction: column; align-items: flex-start; }
-.ez-about2-star { display: block; width: 210px; margin-top: auto; }
+.ez-about2-logo { display: block; width: 100%; max-width: 330px; height: auto; margin-top: auto; }
 .ez-about2-number { position: relative; width: max-content; margin-left: 60px !important; font: 700 245px/173px "Bricolage Grotesque", sans-serif; letter-spacing: -4px; color: var(--header); }
 .ez-about2-number span { position: absolute; top: 50%; left: 50%; padding: 15px 24px; border-radius: 40px; background: var(--theme); color: #fff; font: 600 20px/28px "Bricolage Grotesque", sans-serif; letter-spacing: 0; white-space: nowrap; transform: translate(-50%, -50%) rotate(-24deg); }
 .ez-about2-faces { display: flex; align-items: center; gap: 16px; margin-top: auto; padding-top: 50px; }
@@ -42,7 +42,7 @@
 @media (max-width: 767px) {
   .ez-about2-top h2 { font-size: 28px !important; }
   .ez-about2-main { grid-template-columns: 1fr; gap: 40px; padding: 40px 0; }
-  .ez-about2-star { margin-top: 30px; }
+  .ez-about2-logo { margin-top: 24px; max-width: 300px; }
   .ez-about2-last { grid-template-columns: 1fr; order: 1; }
   .ez-about2-middle { order: 2; }
   .ez-about2-number { margin-left: 10px !important; }

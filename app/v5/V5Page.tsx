@@ -10,9 +10,9 @@ export const IMG = "/images/summit-2025";
 export const UP = "https://nathealthindia.org/wp-content/uploads";
 export const REGISTER = "/v7/contact"; // our own Show Interest page, not nathealthindia.org/contact-us/
 // Summit year 2027 (user, 2026-12-15); 25 December kept from the date the user gave, year moved to 2027 — confirm. the 10:00 IST start is carried over from the 2025 edition. The countdown and every date label read these.
-export const EVENT_START = new Date("2027-03-25T10:00:00+05:30");
-export const DATE_SHORT = "25 Mar 2027";
-const DATE_LONG = "25 March 2027";
+export const EVENT_START = new Date("2027-04-12T10:00:00+05:30");
+export const DATE_SHORT = "12–13 Apr 2027";
+const DATE_LONG = "12–13 April 2027";
 const EASE = [0.645, 0.045, 0.355, 1] as const; // the template's img-custom-anim curve
 
 const nav = [["Home", "#top"], ["About", "#about"], ["Sessions", "#sessions"], ["Gallery", "#gallery"], ["Media", "#media"], ["Contact", "#contact"]];
@@ -190,7 +190,7 @@ export function TreeOnView() {
 
 // shortcut: the hero renders twice (photo, then tree) so the client can compare; delete the losing one.
 export function Hero({ tree, second = false }: { tree: boolean; second?: boolean }) {
-  const [day, mon, yr] = DATE_SHORT.split(" "); // "25 Mar 2027" -> 25 / DEC, 27, as the template prints "10-18 OCT, 25"
+  const [day, mon, yr] = DATE_SHORT.split(" "); // "12–13 Apr 2027" -> 12–13 / APR, 27, as the template prints "10-18 OCT, 25"
   return (
     <section className={`v5-hero${second ? " v5-hero-alt" : ""}`} style={{ backgroundImage: `url(${IMG}/audience.webp)` }}>
       <div className="v5-hero-shape" aria-hidden />
@@ -233,7 +233,8 @@ export function Hero({ tree, second = false }: { tree: boolean; second?: boolean
 
 // Page frame shared by /v5, /v6 and /v7: preloader, cursor, sticky header, footer, back-to-top.
 // header: replaces the default header; it gets whether the page has scrolled past the hero top.
-export function Shell({ className = "", nav = [], children, topBar, header, footer }: { className?: string; nav?: string[][]; children: React.ReactNode; topBar?: React.ReactNode; header?: (sticky: boolean) => React.ReactNode; footer?: React.ReactNode }) {
+// preloaderLogo: the image inside the loading ring (default: the NATHEALTH logo).
+export function Shell({ className = "", nav = [], children, topBar, header, footer, preloaderLogo = "/images/nathealth-logo.webp" }: { className?: string; nav?: string[][]; children: React.ReactNode; topBar?: React.ReactNode; header?: (sticky: boolean) => React.ReactNode; footer?: React.ReactNode; preloaderLogo?: string }) {
   const [loading, setLoading] = useState(true);
   const [sticky, setSticky] = useState(false);
   const [atBottom, setAtBottom] = useState(false);
@@ -255,7 +256,7 @@ export function Shell({ className = "", nav = [], children, topBar, header, foot
         style={{ pointerEvents: loading ? "auto" : "none" }} aria-hidden>
         <div className="v5-spinner-wrap">
           <div className="v5-spinner" />
-          <img className="v5-preloader-logo" src="/images/nathealth-logo.webp" alt="" />
+          <img className="v5-preloader-logo" src={preloaderLogo} alt="" />
         </div>
       </motion.div>
       <Cursor />

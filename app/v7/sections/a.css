@@ -6,14 +6,14 @@
 .ez-spon-tier h3 { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 0 auto 20px !important; font-size: 20px !important; white-space: nowrap; }
 .ez-spon-tier.ez-spon-gold h3 { font-size: 24px !important; }
 .ez-spon-tier h3::before, .ez-spon-tier h3::after { content: ""; width: 60px; height: 1px; background: var(--border); }
-/* --n boxes per row and --s box width share; short rows are centred */
-.ez-spon-tier { --n: 5; --h: 130px; }
+/* --n boxes per row, --g the gap between boxes; short rows are centred */
+.ez-spon-tier { --n: 5; --h: 130px; --g: 16px; }
 .ez-spon-gold { --h: 150px; }
 .ez-spon-bronze { --n: 6; --h: 115px; }
 .ez-spon-session { --n: 6; --h: 115px; }
-.ez-spon-tier ul { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 auto !important; }
-.ez-spon-bronze ul { max-width: 66.667%; --n: 4; } /* 8 logos as 4 + 4, same box width as the session row */
-.ez-spon-tier li { position: relative; flex: none; width: calc(100% / var(--n)); height: var(--h); box-sizing: border-box; border: 1px solid rgb(216,221,225); border-radius: 10px; overflow: hidden; background: #fff; }
+.ez-spon-tier ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); margin: 0 auto !important; }
+.ez-spon-bronze ul { max-width: calc(66.667% - var(--g) / 3); --n: 4; } /* 8 logos as 4 + 4, same box width as the session row */
+.ez-spon-tier li { position: relative; flex: none; width: calc((100% - (var(--n) - 1) * var(--g)) / var(--n)); height: var(--h); box-sizing: border-box; border: 1px solid rgb(216,221,225); border-radius: 10px; overflow: hidden; background: #fff; }
 .ez-spon-tier li img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 6px; box-sizing: border-box; object-fit: contain; transition: all .6s ease; }
 .ez-spon-tier li img:first-child { opacity: .85; }
 .ez-spon-tier li img:last-child { transform: translateY(-350%); opacity: 0; }
@@ -116,7 +116,7 @@
   .ez-spon-bronze ul, .ez-spon-session ul { max-width: 100%; }
 }
 @media (max-width: 575px) {
-  .ez-spon-tier { --n: 2 !important; --h: 84px; } .ez-spon-bronze ul { --n: 2; }
+  .ez-spon-tier { --n: 2 !important; --h: 84px; --g: 10px; } .ez-spon-bronze ul { --n: 2; }
   .ez-spon-tier + .ez-spon-tier { margin-top: 30px; }
   .ez-spon .ez-sub { font-size: 13px !important; white-space: nowrap; }
   .ez-spon :is(.ez-line-1, .ez-line-2) { width: 30px; margin-inline: 0; }

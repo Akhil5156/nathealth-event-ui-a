@@ -10,3 +10,4 @@ Each piece of project context lives in its own file under `docs/context/`. Read 
 - [docs/context/evenzax-reference.md](docs/context/evenzax-reference.md): the Evenzax event template, which `/v4` follows section by section, and the placeholders on that page.
 - [docs/context/annual-summit-2025.md](docs/context/annual-summit-2025.md): the `/v5` page, Annual Summit 2027 (content from the 2025 edition) in the full Evenza design (colours, motion, cursor), and its content gaps; `/v6` is the same page in blue, the look the user chose.
 - [docs/context/nathealth-v7.md](docs/context/nathealth-v7.md): the live site, `/v7` (2027 Annual Summit and One NATHEALTH Community): pages, code map, decisions, large-screen rules and what to confirm before launch.
+- [docs/context/nathealth-reports.md](docs/context/nathealth-reports.md): the four NATHEALTH reports (2025–26) quoted on `/v7`, what each gives and where it appears.
