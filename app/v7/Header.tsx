@@ -44,7 +44,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
   );
 }
 
-// home: the landing page the logo and "Home" point to (/ by default). topbar: the contact strip above the home header (off on /v8).
+// home: the landing page the logo and "Home" point to (/ by default). topbar: the address, phone and email in the strip above the home header (off on the main page, which keeps only the social icons).
 export function SiteHeader({ inner, sticky, home = "/", topbar = true }: { inner: boolean; sticky: boolean; home?: string; topbar?: boolean }) {
   const [open, setOpen] = useState<"menu" | "search" | null>(null);
   const path = usePathname();
@@ -61,14 +61,16 @@ export function SiteHeader({ inner, sticky, home = "/", topbar = true }: { inner
   return (
     <>
       <header className={`ez-header${inner ? " inner" : ""}${sticky ? " sticky" : ""}${topbar ? "" : " no-topbar"}`}>
-        {!inner && !sticky && topbar && (
+        {!inner && !sticky && (
           <div className="ez-header-wrap ez-topbar">
-            <ul>
-              <li><MapPin size={15} />{ADDRESS}</li><li className="ez-sep" />
-              <li><Phone size={15} />000000000</li><li className="ez-sep" />
-              <li><Mail size={15} /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-            </ul>
-            <ul><li className="ez-topbar-social">{social.map(({ Icon, href, label }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}><Icon size={14} /></a>)}</li></ul>
+            {topbar && (
+              <ul>
+                <li><MapPin size={15} />{ADDRESS}</li><li className="ez-sep" />
+                <li><Phone size={15} />000000000</li><li className="ez-sep" />
+                <li><Mail size={15} /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+              </ul>
+            )}
+            <ul className="ez-topbar-right"><li className="ez-topbar-social">{social.map(({ Icon, href, label }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}><Icon size={14} /></a>)}</li></ul>
           </div>
         )}
         <div className="ez-header-wrap ez-header-bar">
