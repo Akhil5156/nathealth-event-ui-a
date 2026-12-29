@@ -1,6 +1,7 @@
-import V8Page from "./v8/V8Page";
+import VNextPage from "./vnext/VNextPage";
 
-// The main landing page, served at / (user, 2026-12-17). Built in app/v8; /v8 redirects here (next.config.ts). Inner pages are /v7/*.
+// The main landing page, served at / (user, 2026-12-29: "do for nathealth-event.vercel.app, first version"). Built in app/vnext.
+// The previous landing page (app/v8) stays reachable at /v8; /vnext forwards here (next.config.ts). Inner pages are /v7/*.
 export default function Page() {
-  return <V8Page />;
+  return <VNextPage />;
 }

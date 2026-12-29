@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, MapPin, Menu, Play, Plus, X } from "lucide-react";
-import { COMMUNITY, INTEREST, N, SUMMIT, SUMMIT_LOGO, faqs, galleryTitle, photo, recordings, sponsorTiers, sponsorVideos } from "../v7/data";
+import { COMMUNITY, INTEREST, N, SUMMIT, SUMMIT_LOGO, faqs, galleryTitle, sponsorTiers } from "../v7/data";
 import { social } from "../v7/social";
-import { agenda, AGENDA_NOTE } from "../v8/agenda";
+import { agenda } from "../v8/agenda";
 import { Cursor, Drift, EASE, Magnetic, Parallax, ProgressLine, Reveal, Scrub, Words } from "./motion";
+import { SPEAKER_GROUPS, speakers12, type Speaker } from "./speakers";
+import { voices } from "./voices";
 import "./vnext.css";
 
 // /vnext: the next landing page. Same content as / (everything comes from app/v7/data.ts and app/v8/agenda.ts), a quieter design:
@@ -20,7 +22,7 @@ const HERO_M = "/images/summit-2026/hero-hall-m.webp";
 const FILM = `${N}/wp-content/uploads/2024/03/Annual-Summit-2024.mp4`;
 const MAIL = "secretariat@nathealth.co.in";
 
-const NAV = [["About", "#about"], ["Agenda", "#agenda"], ["Speakers", "#speakers"], ["Sponsors", "#sponsors"], ["Videos", "#videos"], ["Gallery", "#gallery"], ["FAQ", "#faq"]] as const;
+const NAV = [["About", "#about"], ["Agenda", "#agenda"], ["Speakers", "#speakers"], ["Sponsors", "#sponsors"], ["Voices", "#videos"], ["Gallery", "#gallery"], ["FAQ", "#faq"]] as const;
 
 // Real photos of the 11th (2025) and 12th (2026) summits, scene-only captions. First nine fill the gallery, the first six also drift in the photo band.
 const G11 = (f: string, alt: string) => ({ src: `/images/summit-2025/${f}.webp`, alt: `${alt}, 11th Annual Summit 2025` });
@@ -32,11 +34,6 @@ const photos = [
 ];
 const bandA = [photos[1], photos[4], photos[2], photos[0], photos[5]];
 const bandB = [photos[7], photos[3], photos[8], photos[6], photos[1]];
-
-const videos = [
-  ...sponsorVideos.map((s) => ({ id: s.video, img: photo(s.slug), name: s.name, text: `${s.role}, ${s.org}`, tag: s.sponsor })),
-  ...recordings.map((r) => ({ id: r.video, img: r.img, name: r.title, text: "12th Annual Arogya Bharat Summit", tag: "Session recording" }))
-];
 
 function useCountdown(target: Date) {
   const [left, setLeft] = useState<number | null>(null);
@@ -140,6 +137,7 @@ function Hero({ onFilm }: { onFilm: () => void }) {
       <motion.div className="nx-hero-copy nx-wrap" style={still ? undefined : { y: copyY, opacity: copyOpacity }}>
         <motion.p className="nx-eyebrow nx-eyebrow-light" {...rise(0.5)}>NATHEALTH · Healthcare Federation of India</motion.p>
         <Words as="h1" now delay={0.6} className="nx-h1" text={`*${ED}* ${REST.join(" ")}`} />
+        <motion.p className="nx-theme" {...rise(1.1)}>One World. Better Health. Shared Future.</motion.p>
         <motion.ul className="nx-meta" {...rise(1.2)}>
           <li><CalendarDays size={17} />{SUMMIT.dateLabel}</li>
           <li><MapPin size={17} />{SUMMIT.city}</li>
@@ -163,20 +161,44 @@ function Hero({ onFilm }: { onFilm: () => void }) {
 
 function Intro() {
   return (
-    <section className="nx-sec nx-intro" id="about">
-      <div className="nx-wrap">
-        <Reveal><p className="nx-eyebrow">About NATHEALTH</p></Reveal>
-        <Scrub className="nx-statement" text="NATHEALTH brings hospitals, diagnostics, MedTech, insurers and startups together with one aim: to be the credible and unified voice of Indian healthcare, improving access and quality of care for all." />
-        <div className="nx-facts">
-          {[[2012, "Established in", false], [SUMMIT.edition - 1, "Annual summits held", true], [5, "Strategic pillars, 2026–27", true]].map(([n, l, c]) => (
-            <Reveal key={String(l)} className="nx-fact">
-              <b>{c ? <Count to={n as number} /> : n}</b><span>{l}</span>
-            </Reveal>
-          ))}
-          <Reveal className="nx-fact nx-fact-link"><a href="/v7/about">About NATHEALTH <ArrowUpRight size={18} /></a></Reveal>
+    <>
+      <section className="nx-sec nx-intro" id="about">
+        <div className="nx-wrap">
+          <Reveal><p className="nx-eyebrow">About NATHEALTH</p></Reveal>
+          <Scrub className="nx-statement" text="Established in 2012, with an objective to bring together healthcare stakeholders in India and work along with policy makers to create an environment that will power the next wave of healthcare for all. NATHEALTH is the genesis of this movement. It is the forum that will facilitate the shift in mindset, delivery and decision making. Our goal is to build a better and a healthier future." />
+          <Reveal className="nx-two">
+            <p>NATHEALTH unifies industry actors, own key issues, forge partnerships and engage with Government to shape industry policies.</p>
+            <p>Our focus is on building thought leadership for our members, enable meaningful engagement, create visibility for regional priorities and foster collaboration. We provide quality platforms to smaller and medium healthcare providers to become part of the federation&rsquo;s vision and mission.</p>
+          </Reveal>
+          <div className="nx-facts">
+            {[[2012, "Established in", false], [SUMMIT.edition - 1, "Annual summits held", true]].map(([n, l, c]) => (
+              <Reveal key={String(l)} className="nx-fact">
+                <b>{c ? <Count to={n as number} /> : n}</b><span>{l}</span>
+              </Reveal>
+            ))}
+            <Reveal className="nx-fact nx-fact-link"><a href="/v7/about">About NATHEALTH <ArrowUpRight size={18} /></a></Reveal>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+      <section className="nx-sec nx-about-summit" id="summit">
+        <div className="nx-wrap nx-sum-grid">
+          <div className="nx-sum-head">
+            <Reveal><p className="nx-eyebrow">About the Annual Arogya Bharat Summit</p></Reveal>
+            <Words className="nx-h2" text="One World. Better Health. *Shared Future.*" />
+            <Reveal delay={0.15}><p className="nx-sum-sub">Connecting Innovation, Investment and Partnerships for Global Health.</p></Reveal>
+          </div>
+          <div className="nx-sum-body">
+            <Reveal><p>The 13th NATHEALTH Annual Arogya Bharat Summit 2027 will convene policymakers, government representatives, regulators, healthcare leaders, investors and industry stakeholders to deliberate on the priorities shaping the future of healthcare in India and its growing role in global health.</p></Reveal>
+            <Reveal><p>At a pivotal time for India&rsquo;s healthcare sector, the Summit will provide a platform to translate policy priorities into meaningful action, bringing together perspectives from across the healthcare ecosystem to explore opportunities for innovation, investment and stronger partnerships.</p></Reveal>
+            <Reveal><p>Through focused deliberations and cross-sector collaboration, the Summit aims to generate actionable recommendations, strengthen institutional partnerships and create momentum towards addressing critical implementation challenges.</p></Reveal>
+            <Reveal><p>As NATHEALTH&rsquo;s flagship annual platform, the Arogya Bharat Summit brings together the country&rsquo;s leading public and private healthcare decision-makers to shape conversations, build consensus and catalyse coordinated action towards a stronger healthcare ecosystem and India&rsquo;s vision of Viksit Bharat 2047.</p></Reveal>
+          </div>
+        </div>
+        <div className="nx-wrap">
+          <Reveal><blockquote className="nx-pull">A platform where India&rsquo;s healthcare leaders come together to shape priorities, forge partnerships and translate shared ambition into action.</blockquote></Reveal>
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -200,7 +222,7 @@ function Agenda() {
       <div className="nx-wrap">
         <div className="nx-head">
           <div><Reveal><p className="nx-eyebrow">Schedule &amp; Agenda</p></Reveal><Words className="nx-h2" text="Two days of ideas for healthcare in *India*" /></div>
-          <Reveal delay={0.15} className="nx-head-side"><p>{AGENDA_NOTE}</p></Reveal>
+          <Reveal delay={0.15} className="nx-head-side"><p>Session names are provisional. Timings and speakers will be confirmed by NATHEALTH.</p></Reveal>
         </div>
         <Reveal><div className="nx-tabs" role="tablist" aria-label="Summit days">
           {agenda.map((x, i) => (
@@ -216,8 +238,7 @@ function Agenda() {
             {d.sessions.map((s, i) => (
               <motion.li key={s.title} className="nx-row" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.06 * i, ease: EASE }}>
                 <span className="nx-row-n">{String(i + 1).padStart(2, "0")}</span>
-                <time>{s.time}</time>
-                <div><h3>{s.title}</h3><p>{s.desc}</p></div>
+                <h3>{s.title}</h3>
                 <span className="nx-row-go" aria-hidden><ArrowUpRight size={20} /></span>
               </motion.li>
             ))}
@@ -243,26 +264,47 @@ function Vision() {
   );
 }
 
+const initials = (n: string) => n.replace(/^(Dr|Prof|Mr|Ms|Smt|Shri)\.?\s+/i, "").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("");
+const FIRST = 8;
+
+function SpeakerCard({ p, i }: { p: Speaker; i: number }) {
+  return (
+    <Reveal as="li" delay={0.05 * (i % 4)} className="nx-sp">
+      <div className="nx-sp-img">
+        {p.photo ? <Parallax src={p.photo} alt={`${p.name}, ${p.role}`} strength={4} /> : <span className="nx-sp-mono" aria-hidden>{initials(p.name)}</span>}
+      </div>
+      <h3>{p.name}</h3>
+      <p>{p.role}</p>
+    </Reveal>
+  );
+}
+
 function Speakers() {
-  const groups = [["Speakers", "Policymakers and healthcare leaders on the main stage."], ["Experts", "Clinicians, researchers and operators leading the sessions."], ["Special Invitees", "Guests of honour and invited dignitaries."]];
+  const [group, setGroup] = useState<(typeof SPEAKER_GROUPS)[number]>(SPEAKER_GROUPS[0]);
+  const [all, setAll] = useState(false);
+  const list = speakers12.filter((x) => x.group === group);
+  const shown = all ? list : list.slice(0, FIRST);
   return (
     <section className="nx-sec" id="speakers">
       <div className="nx-wrap">
         <div className="nx-head">
-          <div><Reveal><p className="nx-eyebrow">Summit Speakers</p></Reveal><Words className="nx-h2" text="The line-up will be announced *soon*" /></div>
-          <Reveal delay={0.15} className="nx-head-side"><Link href="/v7/speakers" className="nx-link">View the line-up <ArrowRight size={17} /></Link></Reveal>
+          <div><Reveal><p className="nx-eyebrow">Summit Speakers</p></Reveal><Words className="nx-h2" text="Voices from the *12th* summit" /></div>
+          <Reveal delay={0.15} className="nx-head-side"><p>Speakers of the 12th Annual Arogya Bharat Summit, March 2026. The 2027 line-up will be announced soon.</p></Reveal>
         </div>
-        <ul className="nx-groups">
-          {groups.map(([t, d], i) => (
-            <Reveal as="li" key={t} delay={0.1 * i} className="nx-group">
-              <Link href="/v7/speakers" data-cursor="Open">
-                <span className="nx-group-n">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{t}</h3><p>{d}</p>
-                <em>To be announced <ArrowUpRight size={16} /></em>
-              </Link>
-            </Reveal>
+        <Reveal><div className="nx-tabs" role="tablist" aria-label="Speaker groups">
+          {SPEAKER_GROUPS.map((g) => (
+            <button key={g} type="button" role="tab" aria-selected={g === group} onClick={() => { setGroup(g); setAll(false); }}>
+              {g === group && <motion.i layoutId="nx-sp-tab" className="nx-tab-pill" transition={{ duration: 0.5, ease: EASE }} />}
+              <span>{g} <small>{speakers12.filter((x) => x.group === g).length}</small></span>
+            </button>
           ))}
+        </div></Reveal>
+        <ul className="nx-sp-grid" key={group}>
+          {shown.map((p, i) => <SpeakerCard key={p.name} p={p} i={i} />)}
         </ul>
+        {list.length > FIRST && (
+          <div className="nx-more"><button type="button" className="nx-btn nx-btn-line" onClick={() => setAll(!all)} aria-expanded={all}>{all ? "Show fewer" : `Show all ${list.length} speakers`}</button></div>
+        )}
       </div>
     </section>
   );
@@ -287,17 +329,19 @@ function Sponsors() {
   );
 }
 
-function Videos({ onPlay }: { onPlay: (v: (typeof videos)[number]) => void }) {
+const tone = ["#0b1f6b", "#12307f", "#0a2a5e", "#1b2f86", "#0d2455"];
+
+function Videos({ onPlay }: { onPlay: (v: (typeof voices)[number]) => void }) {
   const track = useRef<HTMLDivElement>(null);
   const by = (dir: 1 | -1) => {
     const el = track.current!;
-    animate(el.scrollLeft, el.scrollLeft + dir * Math.min(520, el.clientWidth * 0.8), { duration: 0.8, ease: EASE, onUpdate: (v) => { el.scrollLeft = v; } });
+    animate(el.scrollLeft, el.scrollLeft + dir * Math.min(560, el.clientWidth * 0.8), { duration: 0.8, ease: EASE, onUpdate: (v) => { el.scrollLeft = v; } });
   };
   return (
     <section className="nx-sec nx-videos" id="videos">
       <div className="nx-wrap">
         <div className="nx-head">
-          <div><Reveal><p className="nx-eyebrow">Leaders&rsquo; Videos</p></Reveal><Words className="nx-h2" text="Healthcare leaders at the 12th *summit*" /></div>
+          <div><Reveal><p className="nx-eyebrow">Leader&rsquo;s Voice</p></Reveal><Words className="nx-h2" text="In their own *words*" /></div>
           <Reveal delay={0.15} className="nx-head-side nx-arrows">
             <button type="button" aria-label="Previous videos" onClick={() => by(-1)}><ChevronLeft size={20} /></button>
             <button type="button" aria-label="Next videos" onClick={() => by(1)}><ChevronRight size={20} /></button>
@@ -305,13 +349,13 @@ function Videos({ onPlay }: { onPlay: (v: (typeof videos)[number]) => void }) {
         </div>
       </div>
       <div className="nx-track" ref={track}>
-        {videos.map((v, i) => (
-          <Reveal key={v.id} delay={0.06 * i} className="nx-vcard-wrap">
-            <button type="button" className="nx-vcard" onClick={() => onPlay(v)} data-cursor="Play" aria-label={`Play video: ${v.name}`}>
-              <span className="nx-vimg"><img src={v.img} alt="" loading="lazy" draggable={false} /><span className="nx-vplay"><Play size={18} fill="currentColor" /></span></span>
-              <span className="nx-vtag">{v.tag}</span>
+        {voices.map((v, i) => (
+          <Reveal key={v.id} delay={0.04 * Math.min(i, 6)} className="nx-vcard-wrap">
+            <button type="button" className="nx-voice" style={{ "--tone": tone[i % tone.length] } as React.CSSProperties} onClick={() => onPlay(v)} data-cursor="Play" aria-label={`Play video: ${v.name}`}>
+              <span className="nx-voice-mono" aria-hidden>{initials(v.name)}</span>
+              <span className="nx-vplay"><Play size={18} fill="currentColor" /></span>
               <strong>{v.name}</strong>
-              <small>{v.text}</small>
+              <small>Leader&rsquo;s Voice · {String(i + 1).padStart(2, "0")} / {voices.length}</small>
             </button>
           </Reveal>
         ))}
@@ -368,16 +412,18 @@ function Lightbox({ i, set }: { i: number | null; set: (i: number | null) => voi
   );
 }
 
-function VideoModal({ v, onClose }: { v: { kind: "film" } | { kind: "yt"; id: string; name: string } | null; onClose: () => void }) {
+type Vid = { kind: "film" } | { kind: "drive"; id: string; name: string };
+
+function VideoModal({ v, onClose }: { v: Vid | null; onClose: () => void }) {
   useLock(v !== null, onClose);
   return (
     <AnimatePresence>
       {v && (
         <motion.div className="nx-modal" role="dialog" aria-modal aria-label="Video" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} onClick={onClose} data-lenis-prevent>
-          <motion.div className="nx-video" initial={{ scale: 0.96 }} animate={{ scale: 1 }} exit={{ scale: 0.96 }} transition={{ duration: 0.45, ease: EASE }} onClick={(e) => e.stopPropagation()}>
+          <motion.div className={`nx-video${v.kind === "drive" ? " nx-video-tall" : ""}`} initial={{ scale: 0.96 }} animate={{ scale: 1 }} exit={{ scale: 0.96 }} transition={{ duration: 0.45, ease: EASE }} onClick={(e) => e.stopPropagation()}>
             {v.kind === "film"
               ? <video src={FILM} controls autoPlay playsInline />
-              : <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`} title={v.name} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />}
+              : <iframe src={`https://drive.google.com/file/d/${v.id}/preview`} title={v.name} allow="autoplay; fullscreen" allowFullScreen />}
           </motion.div>
           <button type="button" className="nx-modal-x" aria-label="Close video" onClick={onClose}><X size={24} /></button>
         </motion.div>
@@ -458,7 +504,7 @@ function Footer() {
 
 export default function VNextPage() {
   const [light, setLight] = useState<number | null>(null);
-  const [vid, setVid] = useState<{ kind: "film" } | { kind: "yt"; id: string; name: string } | null>(null);
+  const [vid, setVid] = useState<Vid | null>(null);
   return (
     <div className="nx">
       <ProgressLine />
@@ -472,7 +518,7 @@ export default function VNextPage() {
         <Vision />
         <Speakers />
         <Sponsors />
-        <Videos onPlay={(v) => setVid({ kind: "yt", id: v.id, name: v.name })} />
+        <Videos onPlay={(v) => setVid({ kind: "drive", id: v.id, name: v.name })} />
         <Gallery onOpen={setLight} />
         <Faq />
         <Cta />
