@@ -1,6 +1,6 @@
 # /v8: the landing page in the user's section order
 
-The previous landing page (replaced at `/` by app/vnext on 2026-12-29, now at `/v8`). It was served at `/` (user, 2026-12-17: "move it to main domain, no /v8 in the address"). Code is in app/v8/, rendered by app/page.tsx; `/v8` redirects to `/` (next.config.ts). Inner pages (about, speakers, events, news, contact) are still /v7's and keep their /v7/... addresses; every logo, Home and Back to Home link points to `/`. The old /v7 landing page stays reachable as an earlier version.
+The live landing page, served at `/` (user, 2026-12-17: "move it to main domain, no /v8 in the address"). Code is in app/v8/, rendered by app/page.tsx; `/v8` redirects to `/` (next.config.ts). Inner pages (about, speakers, events, news, contact) are still /v7's and keep their /v7/... addresses; every logo, Home and Back to Home link points to `/`. The old /v7 landing page stays reachable as an earlier version.
 
 ## Order (user)
 Hero with countdown, About NATHEALTH (the /v7 about section, `sections/AboutNat.tsx`, user 2026-12-17), Schedule & Agenda, Our Vision & Mission (moved below the agenda, user 2026-12-17), Speakers, Sponsors, Leaders' Videos, Gallery, FAQ; then the newsletter CTA and footer.
