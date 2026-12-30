@@ -389,3 +389,44 @@
   .v7 .v5-top { right: 14px; bottom: 14px; width: 44px; height: 44px; }
   .v8-media { padding-bottom: 24px; }
 }
+
+/* ---- phone and tablet: social strip, About Us rows, subscribe band, section rhythm (user, 2026-12-30) ---- */
+@media (max-width: 1199px) {
+  /* the social icons above the header, as on desktop, but small */
+  .v8 .ez-header:not(.inner):not(.sticky) .ez-topbar { display: flex; justify-content: flex-end; padding: 8px 16px 0; }
+  .v8 .ez-topbar-social { gap: 12px !important; }
+  .v8 .ez-topbar-social svg { width: 13px; height: 13px; }
+}
+@media (max-width: 767px) {
+  .v8 .ez-header:not(.inner):not(.sticky) .ez-topbar { padding: 8px 18px 2px; }
+  .v8 .ez-topbar-social svg { width: 12px; height: 12px; }
+  /* About Us: the two points side by side, the button and the phone block on one row */
+  .v8 .ez-icon-items-area { flex-direction: row; align-items: flex-start; gap: 14px; margin-top: 22px; }
+  .v8 .ez-icon-items { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .v8 .ez-icon-items .ez-chip { width: 40px; height: 40px; }
+  .v8 .ez-icon-items .ez-chip svg { width: 34px; height: 34px; }
+  .v8 .ez-icon-items h4 { max-width: none; font-size: 16px !important; line-height: 1.3 !important; }
+  .v8 .ez-about-bottom { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 12px; margin-top: 22px; }
+  .v8 .ez-about-bottom .ez-btn { flex: none; padding: 12px 18px; font-size: 13px; }
+  .v8 .ez-client-phn { gap: 10px; min-width: 0; }
+  .v8 .ez-client-avatar { flex: none; width: 40px; height: 40px; }
+  .v8 .ez-phone-icon svg { width: 17px; height: 17px; }
+  .v8 .ez-client-phn p { font-size: 12px; }
+  .v8 .ez-client-phn strong { font-size: 13px; }
+  /* subscribe band */
+  .v8 .ez-cta { padding: 40px 0; }
+  .v8 .ez-cta-wrapper { gap: 20px; }
+  .v8 .ez-cta-title { font-size: 23px !important; line-height: 1.25 !important; }
+  .v8 .ez-cta-title::before { margin-bottom: 8px; font-size: 11px; }
+  .v8 .ez-cta input { height: 48px; padding: 0 20px; font-size: 14px; }
+  .v8 .ez-cta .ez-btn { margin-top: 10px; padding: 11px 22px; font-size: 12.5px; }
+  /* one rhythm between sections */
+  .v8 :is(#about, #summit, #agenda, #speakers, #sponsors, #events, #gallery, #faq) { padding-top: 56px; padding-bottom: 56px; }
+  .v8 #stories { padding-top: 56px; padding-bottom: 56px; }
+}
+@media (max-width: 1199px) { .v8-hero { padding-top: 156px; } }
+@media (max-width: 767px) {
+  .v8-hero { padding-top: 142px; }
+  .v8 .ez-footer-grid { gap: 8px; padding: 36px 0 40px; }
+  .v8 .ez-footer-grid > * { margin-top: 24px; }
+}
