@@ -316,7 +316,9 @@
 .ez-footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(var(--navy), .9); }
 .ez-footer-grid { display: grid; grid-template-columns: 1.2fr .8fr 1.1fr 1.2fr; gap: 30px; padding: 70px 0 100px; }
 .ez-footer-grid > * { margin-top: 30px; }
-.ez-footer-logo img { display: block; height: 52px; width: auto; }
+/* the official logo, unchanged, on a white badge so its dark blue letters stay readable on the dark footer (user, 2026-12-29) */
+.ez-footer-logo { display: inline-block; padding: 12px 20px; border-radius: 14px; background: #fff; }
+.ez-footer-logo img { display: block; height: 46px; width: auto; }
 .ez-footer-text { margin-top: 30px !important; max-width: 350px; color: #fff; }
 .ez-footer-social { display: flex; gap: 14px; margin-top: 30px; }
 .ez-footer-social a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #fff; color: #fff !important; transition: .3s; }
@@ -606,3 +608,23 @@
   .ez-reasons-content { padding-left: 16px; padding-right: 16px; } .v7 .ez-counter h5 { font-size: 15px; line-height: 1.35; margin-top: 16px !important; }
 }
 @media (max-width: 767px) { .ez-dot-list { gap: 0 !important; } }
+
+/* ---- Show Interest pop-up ---- */
+.ez-interest-wrap { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 24px; overflow-y: auto; background: rgba(var(--navy), .72); backdrop-filter: blur(6px); overscroll-behavior: contain; }
+.ez-interest { position: relative; box-sizing: border-box; width: min(680px, 100%); margin: auto; padding: 44px 44px 36px; border-radius: 30px; background: #fff; box-shadow: 0 40px 100px rgba(0,8,40,.5); }
+.ez-interest-x { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgb(216,221,225); border-radius: 50%; background: none; color: var(--header); cursor: pointer; transition: .3s; }
+.ez-interest-x:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ez-interest-eyebrow { margin-bottom: 10px !important; color: var(--theme); font: 600 13px "DM Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.ez-interest h3 { margin-bottom: 10px !important; font-size: 34px !important; }
+.ez-interest-lead { margin-bottom: 26px !important; color: var(--text); font-size: 16px; line-height: 1.6; }
+.ez-interest .ez-form-grid { gap: 16px; margin-bottom: 24px; }
+.ez-interest .ez-field input { padding-block: 17px; }
+.ez-interest .ez-field svg { top: 18px; }
+.ez-interest-submit { width: 100%; justify-content: center; }
+.ez-interest-done { padding: 30px 10px 14px; text-align: center; }
+.ez-interest-done p { margin: 0 auto 26px !important; max-width: 420px; color: var(--text); }
+@media (max-width: 767px) {
+  .ez-interest-wrap { padding: 14px; }
+  .ez-interest { padding: 54px 22px 24px; border-radius: 24px; }
+  .ez-interest h3 { font-size: 28px !important; }
+}

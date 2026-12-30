@@ -66,7 +66,7 @@
 @media (min-width: 2500px) { .v7 { --k: 1.36; } }
 @media (min-width: 3000px) { .v7 { --k: 1.6; } }
 @media (min-width: 3600px) { .v7 { --k: 2; } }
-@media (min-width: 2200px) { .v7 > header, .v7 > main, .v7 > footer, .v7 > .ez-search, .v7 > .ez-offcanvas-wrap { zoom: var(--k); } }
+@media (min-width: 2200px) { .v7 > header, .v7 > main, .v7 > footer, .v7 > .ez-search, .v7 > .ez-offcanvas-wrap, .v7 > .ez-interest-wrap { zoom: var(--k); } }
 
 @media (max-width: 1199px) {
   .ez-nav { display: none; }

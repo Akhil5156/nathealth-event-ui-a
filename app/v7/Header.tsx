@@ -4,13 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLenis } from "lenis/react";
 import { ArrowUpRight, Mail, MapPin, Menu, Phone, Search, X } from "lucide-react";
 import { INTEREST, SUMMIT, SUMMIT_LOGO, events, faqs } from "./data";
+import { InterestModal } from "./InterestModal";
 import { social } from "./social";
 
 // Evenza headers. Home: contact bar plus white pill menu (index.html). Inner pages: transparent over the banner with a full-width
 // hairline (header-2 header-inner). Both use the template's wide header containers (1536 and 1621px), not the 1320px body width.
 export const nav = [["Home", "/"], ["About Us", "/v7/about"], ["Speakers", "/v7/speakers"], ["Events", "/v7/event"]];
+// On the one-page landing (`onePage`) the same four items scroll to their section instead of opening another page (user, 2026-12-29).
+// "Events" goes to the previous-summits highlights.
+const onePageNav = [["Home", "#top"], ["About Us", "#about"], ["Speakers", "#speakers"], ["Events", "#events"]];
 const ADDRESS = "Surya Kiran Building, Flat No. 112, 1st Floor, K.G. Marg, New Delhi - 110002";
 const EMAIL = "secretariat@nathealth.co.in";
 
@@ -45,8 +50,8 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
 }
 
 // home: the landing page the logo and "Home" point to (/ by default). topbar: the address, phone and email in the strip above the home header (off on the main page, which keeps only the social icons).
-export function SiteHeader({ inner, sticky, home = "/", topbar = true }: { inner: boolean; sticky: boolean; home?: string; topbar?: boolean }) {
-  const [open, setOpen] = useState<"menu" | "search" | null>(null);
+export function SiteHeader({ inner, sticky, home = "/", topbar = true, onePage = false }: { inner: boolean; sticky: boolean; home?: string; topbar?: boolean; onePage?: boolean }) {
+  const [open, setOpen] = useState<"menu" | "search" | "interest" | null>(null);
   const path = usePathname();
   useEffect(() => {
     if (!open) return;
@@ -55,8 +60,47 @@ export function SiteHeader({ inner, sticky, home = "/", topbar = true }: { inner
     window.addEventListener("keydown", esc);
     return () => { document.documentElement.style.overflow = ""; window.removeEventListener("keydown", esc); };
   }, [open]);
-  const links = nav.map(([l, h]) => [l, h === "/" ? home : h]);
-  const active = (h: string) => (h === home ? path === h : path.startsWith(h));
+  // On the one-page landing every "Show Interest" link (header, menu, search results, footer) opens the form as a pop-up instead of the /v7/contact page.
+  useEffect(() => {
+    if (!onePage) return;
+    const intercept = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const a = (e.target as Element | null)?.closest?.(`a[href="${INTEREST}"]`);
+      if (!a) return;
+      e.preventDefault(); e.stopPropagation();
+      setOpen("interest");
+    };
+    document.addEventListener("click", intercept, true);
+    return () => document.removeEventListener("click", intercept, true);
+  }, [onePage]);
+  const lenis = useLenis();
+  const [here, setHere] = useState("#top");
+  const links = onePage ? onePageNav : nav.map(([l, h]) => [l, h === "/" ? home : h]);
+  const active = (h: string) => (onePage ? h === here : h === home ? path === h : path.startsWith(h));
+  // highlight the section in view
+  useEffect(() => {
+    if (!onePage) return;
+    const ids = onePageNav.map(([, h]) => h.slice(1));
+    const on = () => {
+      const line = window.innerHeight * 0.35;
+      let cur = "#top", best = -Infinity;
+      for (const id of ids.slice(1)) { const t = document.getElementById(id)?.getBoundingClientRect().top; if (t !== undefined && t <= line && t > best) { best = t; cur = `#${id}`; } }
+      setHere(cur);
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [onePage]);
+  const go = (e: React.MouseEvent, h: string) => {
+    setOpen(null);
+    if (!onePage || !h.startsWith("#")) return;
+    const el = document.querySelector(h);
+    if (!el) return;
+    e.preventDefault();
+    window.history.replaceState(null, "", h === "#top" ? window.location.pathname : h);
+    if (lenis) lenis.scrollTo(h === "#top" ? 0 : (el as HTMLElement), { offset: h === "#top" ? 0 : -72 });
+    else el.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <>
@@ -75,7 +119,7 @@ export function SiteHeader({ inner, sticky, home = "/", topbar = true }: { inner
         )}
         <div className="ez-header-wrap ez-header-bar">
           <Link href={home} className="ez-logo"><img src={SUMMIT_LOGO} alt={`${SUMMIT.name}, NATHEALTH`} width={1587} height={788} /></Link>
-          <nav className="ez-nav" aria-label="Main">{links.map(([l, h]) => <a key={h} href={h} className={active(h) ? "active" : ""} aria-current={active(h) ? "page" : undefined}>{l}</a>)}</nav>
+          <nav className="ez-nav" aria-label="Main">{links.map(([l, h]) => <a key={h} href={h} onClick={(e) => go(e, h)} className={active(h) ? "active" : ""} aria-current={active(h) ? (onePage ? "location" : "page") : undefined}>{l}</a>)}</nav>
           <div className="ez-header-right">
             <button type="button" className="ez-round" aria-label="Search" onClick={() => setOpen("search")}><Search size={18} /></button>
             <Link href={INTEREST} className="ez-btn ez-header-btn">Show Interest<ArrowUpRight size={16} /></Link>
@@ -86,6 +130,7 @@ export function SiteHeader({ inner, sticky, home = "/", topbar = true }: { inner
 
       <AnimatePresence>
         {open === "search" && <SearchPanel key="s" onClose={() => setOpen(null)} />}
+        {open === "interest" && <InterestModal key="i" onClose={() => setOpen(null)} />}
         {open === "menu" && (
           <motion.div key="m" className="ez-offcanvas-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} onClick={() => setOpen(null)} data-lenis-prevent>
             <motion.aside className="ez-offcanvas" role="dialog" aria-modal aria-label="Menu" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.45, ease: [0.645, 0.045, 0.355, 1] }} onClick={(e) => e.stopPropagation()}>
@@ -93,7 +138,7 @@ export function SiteHeader({ inner, sticky, home = "/", topbar = true }: { inner
                 <img src={SUMMIT_LOGO} alt={`${SUMMIT.name}, NATHEALTH`} width={1587} height={788} />
                 <button type="button" className="ez-round" aria-label="Close menu" onClick={() => setOpen(null)}><X size={20} /></button>
               </div>
-              <nav aria-label="Mobile">{links.map(([l, h]) => <a key={h} href={h} className={active(h) ? "active" : ""}>{l}</a>)}</nav>
+              <nav aria-label="Mobile">{links.map(([l, h]) => <a key={h} href={h} onClick={(e) => go(e, h)} className={active(h) ? "active" : ""}>{l}</a>)}</nav>
               <Link href={INTEREST} className="ez-btn">Show Interest<ArrowUpRight size={16} /></Link>
               <ul>
                 <li><MapPin size={18} /><span>{ADDRESS}</span></li>

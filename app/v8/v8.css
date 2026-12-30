@@ -2,11 +2,24 @@
 
 /* Colours are /v7's blue (user, 2026-12-17: an Evenza purple palette was tried and reverted). The agenda keeps a white background. */
 
-/* the strip above the header keeps only the social icons (user, 2026-12-17), on the right */
+/* compact header (user, 2026-12-29: the menu was too big and there was too much space above it; the social icons stay) */
+.v8 .ez-header-wrap { width: min(1320px, calc(100% - 48px)); }
+/* the social icons stay in a slim strip above the pill; only its padding is trimmed */
+.v8 .ez-topbar { padding: 7px 36px 6px; } /* inset so the icons sit over the pill, not past its rounded end */
 .ez-topbar .ez-topbar-right { margin-left: auto; }
+.v8 .ez-topbar-social { gap: 12px !important; }
+.v8 .ez-header-bar { padding: 8px 10px 8px 22px; gap: 20px; }
+.v8 .ez-header.sticky .ez-header-bar { padding: 8px 0; }
+.v8 .ez-logo img { height: 60px; }
+.v8 .ez-nav { gap: 30px; }
+.v8 .ez-nav a { font-size: 14.5px; }
+.v8 .ez-header-right { gap: 10px; }
+.v8 .ez-round { width: 44px; height: 44px; }
+.v8 .ez-header-btn { padding: 14px 26px; font-size: 14px; }
+.v8 section[id], .v8 div[id] { scroll-margin-top: 72px; }
 
 /* ---- hero ---- */
-.v8-hero { position: relative; z-index: 9; isolation: isolate; overflow: hidden; padding: 260px 0 110px; text-align: center; background: var(--bg); }
+.v8-hero { position: relative; z-index: 9; isolation: isolate; overflow: hidden; padding: 190px 0 110px; text-align: center; background: var(--bg); }
 /* the 12th summit hall, slowly settling in (Ken Burns); stage kept in view */
 .v8-hero-bg { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; animation: v8-settle 14s cubic-bezier(.2,.6,.3,1) both; }
 @keyframes v8-settle { from { transform: scale(1.12); } to { transform: scale(1.02); } }
@@ -14,9 +27,9 @@
 /* navy wash: deep under the header and the countdown, lighter in the middle so the hall shows; a vignette frames the text */
 .v8-hero-shade { position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(var(--navy), .25), rgba(var(--navy), .7) 100%),
-    linear-gradient(180deg, rgba(var(--navy), .92) 0%, rgba(var(--navy), .55) 28%, rgba(var(--navy), .5) 55%, rgba(var(--navy), .9) 82%, var(--bg) 100%),
-    linear-gradient(120deg, color-mix(in srgb, var(--theme) 28%, transparent), transparent 45%, color-mix(in srgb, var(--theme) 22%, transparent)); }
+    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(var(--navy), .16), rgba(var(--navy), .55) 100%),
+    linear-gradient(180deg, rgba(var(--navy), .78) 0%, rgba(var(--navy), .4) 28%, rgba(var(--navy), .36) 55%, rgba(var(--navy), .8) 82%, var(--bg) 100%),
+    linear-gradient(120deg, color-mix(in srgb, var(--theme) 22%, transparent), transparent 45%, color-mix(in srgb, var(--theme) 17%, transparent)); }
 .v8-hero-credit { position: absolute; right: 24px; bottom: 14px; margin: 0; color: rgba(255,255,255,.55); font-size: 12px; letter-spacing: .3px; }
 .v8-hero-inner { display: flex; flex-direction: column; align-items: center; }
 .v8-hero-tag { display: inline-block; padding: 8px 20px; border: 1px solid rgba(255,255,255,.35); border-radius: 50px; background: rgba(255,255,255,.08); backdrop-filter: blur(6px);
@@ -67,15 +80,26 @@
 .v8-days button:hover:not(.active) { color: var(--theme); }
 .v8-days button.active { background: var(--theme); color: #fff; box-shadow: 0 8px 20px color-mix(in srgb, var(--theme) 30%, transparent); }
 .v8-sessions { border-top: 1px solid #E7E7EA; }
-.v8-session { display: grid; grid-template-columns: 150px 250px 1fr 290px; align-items: center; gap: 40px; padding: 36px 0; border-bottom: 1px solid #E7E7EA; }
-.v8-session-img { display: block; width: 150px; height: 150px; border-radius: 50%; overflow: hidden; background: var(--soft); }
+/* listing as on /vnext: number, title and description on the left, the session photo on the right (user, 2026-12-30) */
+.v8-session { position: relative; isolation: isolate; display: grid; grid-template-columns: 56px 210px 1fr 230px; align-items: center; gap: 12px 24px; padding: 30px 12px; border-bottom: 1px solid #E7E7EA; transition: padding .5s cubic-bezier(.2,.7,.2,1); }
+.v8-session::before { content: ""; position: absolute; inset: 0 -14px; z-index: -1; border-radius: 16px; background: var(--soft); opacity: 0; transition: opacity .4s; }
+.v8-session:hover { padding-left: 26px; }
+.v8-session:hover::before { opacity: 1; }
+.v8-session-img { grid-column: 4; grid-row: 1; display: block; width: 230px; height: 150px; border-radius: 30px 30px 30px 6px; overflow: hidden; background: var(--soft); }
 .v8-session-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
 .v8-session:hover .v8-session-img img { transform: scale(1.08); }
 .v8-session-time h3 { font: 700 26px/1.25 "Bricolage Grotesque", sans-serif !important; color: var(--header) !important; }
 .v8-session-time p { margin-top: 8px; color: var(--text); font-size: 17px; }
+.v8-session-n { grid-column: 1; grid-row: 1; align-self: start; padding-top: 10px; color: #8A8FA3; font: 600 16px "Bricolage Grotesque", sans-serif; letter-spacing: 2px; transition: color .3s; }
+.v8-session:hover .v8-session-n { color: var(--theme); }
+.v8-session-body { grid-column: 3; grid-row: 1; align-self: start; }
+.v8-session-when { grid-column: 2; grid-row: 1; align-self: start; padding-top: 9px; }
+.v8-session-when b { display: block; color: var(--theme); font: 600 15px "Bricolage Grotesque", sans-serif; }
+.v8-session-when span { display: block; margin-top: 4px; color: #8A8FA3; font-size: 13.5px; }
+.v8-session-when em { display: block; margin-top: 2px; color: #8A8FA3; font-size: 13.5px; font-style: normal; line-height: 1.4; }
 .v8-session-body h4 { font: 700 26px/1.25 "Bricolage Grotesque", sans-serif !important; color: var(--header) !important; transition: color .3s; }
 .v8-session:hover .v8-session-body h4 { color: var(--theme) !important; }
-.v8-session-body p { margin-top: 10px; color: var(--text); font-size: 17px; line-height: 1.6; }
+.v8-session-body p { margin-top: 10px; max-width: 40em; color: var(--text); font-size: 17px; line-height: 1.6; }
 .v8-session-place { display: flex; align-items: center; gap: 16px; }
 .v8-session-place > span { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 1px solid #DCDCE2; color: var(--theme); transition: background .3s, color .3s; }
 .v8-session:hover .v8-session-place > span { background: var(--theme); border-color: var(--theme); color: #fff; }
@@ -91,28 +115,24 @@
 /* ---- responsive ---- */
 @media (max-width: 1399px) {
   .v8-hero h1 { font-size: 88px !important; }
-  .v8-session { grid-template-columns: 130px 210px 1fr 220px; gap: 28px; }
-  .v8-session-img { width: 130px; height: 130px; }
+  .v8-session { grid-template-columns: 48px 190px 1fr 200px; gap: 12px 22px; }
+  .v8-session-img { width: 200px; height: 134px; }
 }
 @media (max-width: 1199px) {
-  .v8-hero { padding-top: 180px; }
+  .v8 .ez-header:not(.inner):not(.sticky) .ez-header-bar { margin-top: 0; padding: 8px 10px 8px 18px; }
+  .v8 .ez-header.sticky .ez-header-bar { padding: 8px 0; }
+  .v8-hero { padding-top: 140px; }
   .v8-hero h1 { font-size: 72px !important; }
-  .v8-session { grid-template-columns: 120px 1fr; grid-template-areas: "img time" "img body" "img place"; gap: 10px 30px; }
-  .v8-session-img { grid-area: img; align-self: start; width: 120px; height: 120px; }
-  .v8-session-time { grid-area: time; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
-  .v8-session-time p { margin: 0; }
-  .v8-session-body { grid-area: body; }
-  .v8-session-place { grid-area: place; margin-top: 6px; }
-  .v8-session-place > span { width: 44px; height: 44px; }
-  .v8-session-place p span { display: inline; }
-  .v8-session-place p span:first-child::after { content: ","; }
-  .v8-session-place p { font-size: 15px; }
+  .v8-session { grid-template-columns: 40px 170px 1fr 170px; gap: 10px 18px; }
+  .v8-session-img { width: 170px; height: 118px; }
 }
 @media (max-width: 991px) {
   .v8-hero h1 { font-size: 60px !important; }
 }
 @media (max-width: 767px) {
-  .v8-hero { padding: 150px 0 70px; }
+  .v8-hero { padding: 120px 0 70px; }
+  .v8 .ez-logo img { height: 48px; }
+  .v8 .ez-round { width: 40px; height: 40px; }
   .v8-hero-tag { font-size: 11px; letter-spacing: 1px; padding: 7px 14px; }
   .v8-hero h1 { font-size: 46px !important; letter-spacing: -.5px; }
   .v8-hero-meta li { font-size: 18px; }
@@ -130,13 +150,225 @@
   .v8-days button { flex: 1; min-width: 0; padding: 12px 10px; }
   .v8-days b { font-size: 19px; }
   .v8-days span { font-size: 12px; }
-  .v8-session { grid-template-columns: 76px 1fr; gap: 8px 18px; padding: 26px 0; }
-  .v8-session-img { width: 76px; height: 76px; }
-  .v8-session-time h3 { font-size: 19px !important; }
-  .v8-session-time p { font-size: 14px; }
+  .v8-session { grid-template-columns: 1fr 104px; gap: 6px 16px; padding: 24px 0; }
+  .v8-session:hover { padding-left: 0; }
+  .v8-session::before { display: none; }
+  .v8-session-n { grid-column: 1; grid-row: 1; padding: 0; font-size: 14px; }
+  .v8-session-when { grid-column: 1; grid-row: 2; padding: 0; }
+  .v8-session-when b, .v8-session-when span { display: inline; font-size: 13px; }
+  .v8-session-when span::before { content: " · "; }
+  .v8-session-when em { display: block; margin-top: 2px; font-size: 12.5px; }
+  .v8-session-body { grid-column: 1; grid-row: 3; }
+  .v8-session-img { grid-column: 2; grid-row: 1 / span 3; width: 104px; height: 76px; border-radius: 20px 20px 20px 4px; }
+  .v8-session-body p { font-size: 15px; line-height: 1.5; }
   .v8-session-body h4 { font-size: 20px !important; }
-  .v8-session-body p { font-size: 15px; }
   .v8-press { margin-top: 60px; }
   .v8-press-title { font-size: 19px !important; gap: 14px; }
 }
 @media (max-width: 400px) { .v8-hero h1 { font-size: 40px !important; } }
+
+/* ---- about the summit ---- */
+.v8-summit { background: var(--soft); }
+.v8-summit-theme { max-width: 760px; margin: -6px auto 0 !important; text-align: center; color: var(--header); font: 600 24px/1.45 "Bricolage Grotesque", sans-serif; }
+.v8-summit-text { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 60px; margin-top: 56px; }
+.v8-summit-text p { color: var(--text); font-size: 18px; line-height: 1.75; }
+.v8-summit-close { max-width: 980px; margin: 64px auto 0 !important; padding-top: 44px; border-top: 1px solid #DCE3F0; text-align: center; color: var(--header); font: 700 32px/1.35 "Bricolage Grotesque", sans-serif; text-wrap: balance; }
+
+/* ---- speakers of the 12th summit ---- */
+.v8-speakers { background: #fff; }
+.v8-groups button { min-width: 260px; }
+.v8-spk-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 48px 24px; }
+.v8-spk { text-align: center; }
+.v8-spk-thumb { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 50%; background: var(--soft); box-shadow: 0 0 0 0 var(--theme); transition: box-shadow .4s; }
+.v8-spk:hover .v8-spk-thumb { box-shadow: 0 0 0 5px var(--theme); }
+.v8-spk-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 0%); transition: transform .6s; }
+.v8-spk:hover .v8-spk-thumb img { transform: scale(1.07); }
+.v8-spk-mono { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(160deg, #E4ECFC, #F5F8FD); color: var(--theme); font: 700 56px "Bricolage Grotesque", sans-serif; }
+.v8-spk h3 { margin-top: 20px !important; font: 700 20px/1.25 "Bricolage Grotesque", sans-serif !important; color: var(--header) !important; transition: color .3s; }
+.v8-spk:hover h3 { color: var(--theme) !important; }
+.v8-spk p { margin-top: 6px; color: var(--text); font-size: 15px; line-height: 1.5; text-wrap: balance; }
+.v8-spk-more { display: flex; justify-content: center; margin-top: 64px; }
+
+/* ---- leader's voice ---- */
+.ez-story-media button.v8-voice-tile { display: grid; place-items: center; overflow: hidden; background: var(--tone); }
+/* soft light in one corner and faint rings, so each tile is a quiet gradient rather than a blank box; four tones cycle along the row */
+/* texture (user, 2026-12-29): fine film grain (SVG noise, white speckle) plus faint diagonal hatching, over the light and shade */
+.v8-voice-tile::before { content: ""; position: absolute; inset: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px,
+    repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 1px, transparent 1px 10px),
+    radial-gradient(circle at 18% 12%, rgba(255,255,255,.26), transparent 50%),
+    radial-gradient(circle at 92% 100%, rgba(0,8,40,.5), transparent 62%); }
+.v8-voice-tile::after { content: ""; position: absolute; right: -22%; bottom: -46%; width: 90%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 28px rgba(255,255,255,.06), 0 0 0 64px rgba(255,255,255,.045), 0 0 0 104px rgba(255,255,255,.03); }
+.v8-tone-0 { --tone: linear-gradient(135deg, #2563EB, #0B2A8A); }
+.v8-tone-1 { --tone: linear-gradient(135deg, #0EA5E9, #1E3A8A); }
+.v8-tone-2 { --tone: linear-gradient(135deg, #4F46E5, #1E1B6B); }
+.v8-tone-3 { --tone: linear-gradient(135deg, #1D4ED8, #0E7490); }
+.ez-story-media button.v8-voice-tile span { z-index: 2; top: 50%; transition: transform .5s cubic-bezier(.16,1,.3,1), background .4s, color .4s; }
+.ez-story-media button.v8-voice-tile:hover span { transform: translate(-50%, -50%) scale(1.14); }
+
+/* shorter cards: wide tiles instead of tall ones, less padding, a shorter section */
+.v8 .ez-stories { padding: 90px 0; }
+.v8 .ez-story { padding: 22px; }
+.v8 .ez-story-media { margin-top: 16px; aspect-ratio: 16 / 10; }
+.v8 .ez-story-info { margin-top: 16px; }
+.v8 .ez-story-info h4 { font-size: 21px !important; }
+.v8 .ez-story-info p { margin-top: 2px; }
+.v8 .ez-stories-slider { margin-top: 44px; }
+
+/* the video pop-up */
+/* the videos are vertical (1080×1920), so the pop-up is a tall 9:16 frame that fits the window height */
+.v8-vbox { width: min(100%, calc((100vh - 210px) * 9 / 16)); }
+.v8-vbox iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 16px; background: #000; }
+.v8-vname { display: block; margin-top: 16px; color: #fff; text-align: center; font: 600 20px "Bricolage Grotesque", sans-serif; }
+.v8-vname em { display: block; margin-top: 2px; color: rgba(255,255,255,.7); font: 400 14px "DM Sans", sans-serif; font-style: normal; }
+
+@media (max-width: 1199px) {
+  .v8-spk-grid { grid-template-columns: repeat(3, 1fr); }
+  .v8-summit-text { gap: 20px 40px; }
+  .v8-summit-close { font-size: 26px; }
+}
+@media (max-width: 767px) {
+  .v8-summit-theme { font-size: 19px; }
+  .v8-summit-text { grid-template-columns: 1fr; margin-top: 36px; }
+  .v8-summit-text p { font-size: 16px; }
+  .v8-summit-close { margin-top: 44px !important; padding-top: 32px; font-size: 21px; }
+  .v8-groups button { min-width: 0; }
+  .v8-spk-grid { grid-template-columns: repeat(2, 1fr); gap: 36px 16px; }
+  .v8-spk-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+  .v8-spk h3 { font-size: 18px !important; margin-top: 14px !important; }
+  .v8-spk p { font-size: 14px; }
+  .v8-spk-mono { font-size: 40px; }
+  .v8-spk-more { margin-top: 44px; }
+  .v8 .ez-stories { padding: 64px 0; }
+  .v8 .ez-story { padding: 18px; }
+}
+.v8-summit .ez-container { display: block; }
+.v8-summit .ez-container > div { width: 100%; }
+
+/* ---- previous summits (user, 2026-12-29: show the last summits' highlights next to the new event) ---- */
+.v8-past { background: var(--soft); }
+.v8-past-note { max-width: 680px; margin: 22px auto 0 !important; text-align: center; color: var(--text); font-size: 18px; line-height: 1.6; text-wrap: balance; }
+.v8-past-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 60px; }
+.v8-past-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 30px; background: #fff; box-shadow: 0 10px 40px rgba(var(--navy), .07); transition: transform .5s, box-shadow .5s; }
+.v8-past-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(var(--navy), .14); }
+.v8-past-photo { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.v8-past-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.16,1,.3,1); }
+.v8-past-card:hover .v8-past-photo img { transform: scale(1.06); }
+.v8-past-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(var(--navy), .55)); pointer-events: none; }
+.v8-past-badge { position: absolute; z-index: 2; left: 24px; bottom: 20px; display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 18px; border-radius: 50px; background: #fff; color: var(--header); font: 500 14px "Bricolage Grotesque", sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+.v8-past-badge b { color: var(--accent); font-size: 22px; letter-spacing: 0; }
+.v8-past-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 32px 36px 40px; }
+.v8-past-meta { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.v8-past-meta li { display: flex; align-items: center; gap: 8px; color: var(--theme); font-weight: 600; font-size: 15px; }
+.v8-past-body h3 { margin-top: 16px !important; font: 700 26px/1.25 "Bricolage Grotesque", sans-serif !important; color: var(--header) !important; text-wrap: balance; }
+.v8-past-topics { display: grid; gap: 10px; margin-top: 22px !important; }
+.v8-past-topics li { position: relative; padding-left: 22px; color: var(--text); font-size: 15.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.v8-past-topics li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.v8-past-earlier { margin-top: 50px; }
+.v8-past-earlier h4 { margin-bottom: 20px !important; font: 600 20px "Bricolage Grotesque", sans-serif !important; color: var(--header) !important; }
+.v8-past-earlier ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.v8-past-earlier li { display: flex; }
+.v8-past-mini { flex: 1; display: grid; align-content: start; gap: 4px; padding: 22px 26px; border: 1px solid #DCE3F1; border-radius: 20px; background: #fff; transition: border-color .3s, transform .4s; }
+.v8-past-mini:hover { border-color: var(--theme); transform: translateY(-3px); }
+.v8-past-earlier b { font: 700 19px "Bricolage Grotesque", sans-serif; color: var(--theme); }
+.v8-past-earlier span { color: var(--header); font-size: 15px; font-weight: 500; }
+.v8-past-earlier em { color: var(--text); font-size: 14.5px; font-style: normal; line-height: 1.45; }
+
+/* ---- gallery: two rows of photos drifting in opposite directions, faster while scrolling (from /vnext) ---- */
+.v8-gallery { padding-bottom: 60px; overflow: hidden; }
+.v8-band { display: grid; gap: 14px; margin-top: 56px; }
+.v8-drift { overflow: hidden; }
+.v8-drift-track { display: flex; gap: 14px; width: max-content; will-change: transform; }
+.v8-drift-copy { display: contents; }
+.v8-shot { flex: none; display: block; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--soft); cursor: zoom-in; }
+.v8-shot img { display: block; height: clamp(150px, 19vw, 270px); width: auto; transition: transform .7s cubic-bezier(.16,1,.3,1); }
+.v8-shot:hover img, .v8-shot:focus-visible img { transform: scale(1.05); }
+.v8-lb { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 56px 72px; background: rgba(var(--navy), .94); }
+.v8-lb figure { display: grid; gap: 14px; justify-items: center; margin: 0; max-width: 100%; }
+.v8-lb img { max-width: 100%; max-height: calc(100vh - 170px); border-radius: 14px; object-fit: contain; }
+.v8-lb figcaption { color: rgba(255,255,255,.8); font-size: 15px; text-align: center; }
+.v8-lb button { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; cursor: pointer; transition: background .3s; }
+.v8-lb button:hover { background: var(--theme); border-color: var(--theme); }
+.v8-lb-x { top: 22px; right: 22px; }
+.v8-lb-prev { left: 18px; top: 50%; translate: 0 -50%; }
+.v8-lb-next { right: 18px; top: 50%; translate: 0 -50%; }
+.v8-media { padding: 0 0 100px; }
+.v8-media .v8-press { margin-top: 0; }
+
+/* the footer is a solid deep blue, no picture (user, 2026-12-29) */
+.v8 .ez-footer { background: var(--bg) !important; }
+.v8 .ez-footer::before { display: none; }
+
+/* subscribe band: a summit photo under a blue gradient that is dense behind the text and opens up to the picture on the right, with faint rings */
+.v8 .ez-cta { padding: 96px 0; background-image: url(/images/summit-2026/panel-group.webp) !important; background-position: center 28%; background-size: cover; overflow: hidden; }
+.v8 .ez-cta::before { background: linear-gradient(100deg, rgba(0,13,68,.97) 0%, rgba(11,42,138,.9) 40%, rgba(37,99,235,.5) 100%); }
+.v8 .ez-cta::after { content: ""; position: absolute; z-index: -1; right: -4%; top: -70%; width: 460px; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 34px rgba(255,255,255,.05), 0 0 0 78px rgba(255,255,255,.035), 0 0 0 128px rgba(255,255,255,.025); pointer-events: none; }
+.v8 .ez-cta-title { font-size: 42px !important; line-height: 1.2 !important; max-width: 580px; }
+.v8 .ez-cta-title::before { content: "Stay updated"; display: block; margin-bottom: 14px; color: #9DBEFF; font: 600 14px "DM Sans", sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.v8 .ez-cta form { max-width: 560px; }
+.v8 .ez-cta input { height: 68px; padding-left: 28px; box-shadow: 0 18px 44px rgba(0,8,40,.35); }
+.v8 .ez-cta .ez-btn { top: 5px; right: 5px; bottom: 5px; padding-inline: 28px; }
+
+@media (max-width: 1199px) {
+  .v8-past-grid { gap: 20px; }
+  .v8-past-body { padding: 26px 26px 30px; }
+  .v8-past-body h3 { font-size: 22px !important; }
+}
+@media (max-width: 767px) {
+  .v8-past-grid, .v8-past-earlier ul { grid-template-columns: 1fr; }
+  .v8-past-note { font-size: 16px; }
+  .v8-past-grid { margin-top: 40px; }
+  .v8-past-body h3 { font-size: 20px !important; }
+  .v8-past-badge { left: 16px; bottom: 14px; }
+  .v8-lb { padding: 64px 12px 28px; }
+  .v8-lb-prev, .v8-lb-next { top: auto; bottom: 14px; translate: none; width: 44px; height: 44px; }
+  .v8-lb-prev { left: calc(50% - 56px); }
+  .v8-lb-next { right: calc(50% - 56px); }
+  .v8-lb img { max-height: calc(100vh - 220px); }
+}
+
+/* About Us photos: dark-backdrop pictures plus a soft shadow, so they stand out from the white section instead of blending into it */
+/* Photo hover (user, 2026-12-29): the frame lifts and its shadow deepens while the picture zooms slowly inside it.
+   The frame (not the img) carries the rounded corners, overflow and shadow, so the zoom stays inside the shape. CSS `scale` is used so it
+   composes with the reveal and parallax transforms that framer-motion sets on the same img. */
+.v8 .ez-about-image1 > div, .v8 .ez-about-image2, .v8 .ez-about-image3 { overflow: hidden; box-shadow: 0 16px 36px rgba(var(--navy), .18); transition: transform .6s cubic-bezier(.16,1,.3,1), box-shadow .6s; }
+.v8 .ez-about-image1 > div { border-radius: 100px 0 100px 100px; }
+.v8 .ez-about-image2 { border-radius: 100px 100px 100px 0; }
+.v8 .ez-about-image3 { border-radius: 100px 0 100px 100px; }
+.v8 .ez-about-image1 > div:hover, .v8 .ez-about-image2:hover, .v8 .ez-about-image3:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(var(--navy), .3); }
+.v8 :is(.ez-about-image1, .ez-about-image2, .ez-about-image3, .ez-reasons-thumb, .ez-stories-thumb, .ez-faq2-thumb) img { transition: scale 1.1s cubic-bezier(.16,1,.3,1); }
+.v8 :is(.ez-about-image1 > div, .ez-about-image2, .ez-about-image3, .ez-reasons-thumb, .ez-stories-thumb, .ez-faq2-thumb):hover img { scale: 1.08; }
+.v8 .ez-stories-thumb { overflow: hidden; border-radius: 0 376px 0 0; }
+@media (max-width: 1600px) { .v8 .ez-stories-thumb { border-radius: 0 230px 0 0; } }
+@media (max-width: 1199px) { .v8 .ez-stories-thumb { border-radius: 0; } }
+.v8 .ez-about-image1::before { display: none; } /* no blue outline round the first About photo (user, 2026-12-29) */
+.v8 .ez-about-image1 { padding-left: 0; }
+
+/* ---- Leader's Voice, version B: a frame of each video (portrait of the speaker) as the card picture ---- */
+.v8-compare { position: absolute; z-index: 5; top: 22px; left: 24px; padding: 6px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 30px; background: rgba(0,8,40,.55); color: #fff; font: 600 13px "DM Sans", sans-serif; letter-spacing: .04em; } /* temporary: remove once one version is chosen */
+.v8 .v8-story-still .ez-story-media { aspect-ratio: 5 / 4; }
+.ez-story-media button.v8-still { background: var(--header); }
+.ez-story-media button.v8-still img { object-position: 50% 16%; }
+.v8-still::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 58%, rgba(0,8,40,.5)); pointer-events: none; }
+.ez-story-media button.v8-still span { z-index: 2; top: auto; left: auto; right: 14px; bottom: 14px; width: 54px; height: 54px; transform: none; box-shadow: 0 0 0 8px rgba(255,255,255,.28); }
+.ez-story-media button.v8-still:hover span { transform: scale(1.12); }
+.v8-story-still .ez-story-info p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; line-height: 1.45; }
+.v8-still::after { display: none; }
+
+/* 13th summit partners: 4 platinum, 1 gold, 5 silver, 1 bronze, each tier on one row on wide screens */
+@media (min-width: 1200px) {
+  .v8 .ez-spon-platinum { --n: 4; --h: 150px; }
+  .v8 .ez-spon-gold { --n: 4; --h: 150px; }
+  .v8 .ez-spon-silver { --n: 5; --h: 130px; }
+  .v8 .ez-spon-bronze { --n: 4; --h: 130px; }
+  .v8 .ez-spon-bronze ul { max-width: none; }
+}
+.ez-spon-tier.ez-spon-platinum h3 { font-size: 26px !important; }
+
+@media (max-width: 767px) {
+  .v8 .ez-cta { padding: 64px 0; }
+  .v8 .ez-cta-title { font-size: 30px !important; }
+  .v8 .ez-cta::after { display: none; }
+}
+

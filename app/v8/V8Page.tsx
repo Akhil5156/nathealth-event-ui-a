@@ -2,16 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarDays, Check, MapPin, Play, Plus, X } from "lucide-react";
+import { CalendarDays, Check, MapPin, Play, X } from "lucide-react";
 import { Counter, InlineVideo, SUMMIT_VIDEO, Wow, useCountdown } from "../v5/V5Page";
-import { SUMMIT, art, galleryPhotos, galleryTitle, lineup } from "../v7/data";
-import { AboutNat } from "../v7/sections/AboutNat";
+import { SUMMIT } from "../v7/data";
 import { Faq } from "../v7/sections/Faq";
-import { SpeakerCard } from "../v7/sections/SpeakerCard";
 import { Sponsors } from "../v7/sections/Sponsors";
-import { Stories } from "../v7/sections/Stories";
 import { BrandSlider, Parallax, SecTitle, ThemeBtn, V7Frame } from "../v7/shared";
 import { AGENDA_NOTE, agenda } from "./agenda";
+import { AboutSummit, AboutUs, LeadersVoice, Speakers12 } from "./ContentSections";
+import { PastSummits, PhotoGallery } from "./Gallery";
+import { partnerTiers } from "./partners";
 import "./v8.css";
 
 // The main landing page (/), in the order the user set on 2026-12-17: hero with countdown, about NATHEALTH, schedule & agenda,
@@ -29,9 +29,6 @@ const objectives = [
   ["Be the voice of the healthcare ecosystem", "Help shape policy and regulations", "Encourage innovation"],
   ["Support best practices and accreditation", "Help bridge the skill and capacity gap", "Foster collaboration between federations"]
 ];
-
-const homeLineup = [0, 1, 4, 5, 8].map((i) => lineup[i]); // two speakers, two experts, one special invitee
-const gallery = galleryPhotos.slice(0, 8);
 
 function VideoModal({ onClose }: { onClose: () => void }) {
   useEffect(() => {
@@ -106,12 +103,12 @@ function Agenda() {
           </div>
         </Wow>
         <motion.ul key={day} className="v8-sessions" role="tabpanel" id="v8-day-panel" aria-labelledby={`v8-day-${day}`} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
-          {d.sessions.map((x) => (
+          {d.sessions.map((x, i) => (
             <li key={x.title} className="v8-session">
-              <span className="v8-session-img"><img src={x.img} alt="" loading="lazy" /></span>
-              <div className="v8-session-time"><h3>{x.time}</h3><p>{d.date}</p></div>
+              <span className="v8-session-n">{String(i + 1).padStart(2, "0")}</span>
+              <time className="v8-session-when"><b>{x.time}</b><span>{d.date}</span><em>{x.place[0]} · {x.place[1]}</em></time>
               <div className="v8-session-body"><h4>{x.title}</h4><p>{x.desc}</p></div>
-              <div className="v8-session-place"><span><MapPin size={22} strokeWidth={1.5} /></span><p><span>{x.place[0]}</span> <span>{x.place[1]}</span></p></div>
+              <span className="v8-session-img"><img src={x.img} alt="" loading="lazy" /></span>
             </li>
           ))}
         </motion.ul>
@@ -122,9 +119,10 @@ function Agenda() {
 
 export default function V8Page() {
   return (
-    <V7Frame topbar={false} className="v8">
+    <V7Frame topbar={false} onePage className="v8">
       <Hero />
-      <AboutNat />
+      <AboutUs />
+      <AboutSummit />
 
       <Agenda />
 
@@ -132,7 +130,7 @@ export default function V8Page() {
       <section className="ez-reasons" id="vision">
         <div className="ez-reasons-wrapper">
           <div className="ez-reasons-thumb">
-            <Parallax src={art("audience")} alt="" />
+            <Parallax src="/images/summit-2026/award-group.webp" alt="An award presented on stage at the 12th Annual Summit, 2026" />
             <InlineVideo src={SUMMIT_VIDEO} className="ez-video-btn" label="Play the Annual Summit 2024 video" size={20} />
             <span className="ez-film-note">Annual Summit 2024 film</span>
           </div>
@@ -152,41 +150,25 @@ export default function V8Page() {
         </div>
       </section>
 
-      {/* Speakers */}
-      <section className="ez-section v8-speakers" id="speakers">
-        <div className="ez-container">
-          <div className="ez-title-area">
-            <SecTitle sub="Summit Speakers" title="Speakers To Be Announced Soon" />
-            <Wow delay={0.3}><ThemeBtn href="/v7/speakers">View The Line-Up</ThemeBtn></Wow>
-          </div>
-          <div className="ez-home-speakers">
-            {homeLineup.map((x, i) => <SpeakerCard key={x.slug} profile={x} delay={0.15 * i} />)}
-          </div>
-        </div>
-      </section>
+      <Speakers12 />
 
-      <Sponsors />
+      <Sponsors tiers={partnerTiers} sub="13th Arogya Bharat Summit 2027" title="Our Summit Partners" noun="Partners" />
 
-      <Stories sub="Leaders' Videos" title="Healthcare Leaders at the 12th Summit" />
+      <LeadersVoice />
 
-      {/* Gallery, then press coverage */}
-      <section className="ez-section v8-media" id="gallery">
-        <div className="ez-container ez-gallery-title"><SecTitle sub="Gallery" title={galleryTitle} center /></div>
-        <div className="ez-gallery">
-          {gallery.map(({ src, alt }, i) => (
-            <Wow key={src} delay={0.2 * ((i % 4) + 1)} className="ez-gallery-item">
-              <img src={src} alt={alt} loading="lazy" />
-              <span className="ez-gallery-icon"><Plus size={38} /></span>
-            </Wow>
-          ))}
-        </div>
+      <PastSummits />
+
+      <PhotoGallery />
+
+      {/* Press coverage */}
+      <section className="ez-section v8-media" id="press">
         <div className="ez-container v8-press">
           <h3 className="v8-press-title"><span>Our Summits in the News</span></h3>
           <BrandSlider />
         </div>
       </section>
 
-      <Faq />
+      <Faq img="/images/summit-2026/nathealth-team.webp" />
     </V7Frame>
   );
 }

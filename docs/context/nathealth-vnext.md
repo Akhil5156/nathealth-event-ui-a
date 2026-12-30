@@ -1,4 +1,4 @@
-# /vnext: the next landing page (subtle and clean)
+# /vnext (NOT the live page; the live page is app/v8 at `/`): the next landing page (subtle and clean)
 
 Built 2026-12-24 at the user's request: take the best of v1–v8 and the old WordPress one-pager (Elementor + Essential Addons: basic section structure, the animation does the work), but quieter. The user's notes: the v7/v8 sections had grown too large and looked over-worked; wanted a subtle, clean UI with good scroll animation and a pointer effect. `/vnext` is a review route (noindex, listed in robots.ts); it does not replace `/` until the user says so.
 
@@ -24,3 +24,6 @@ Built 2026-12-24 at the user's request: take the best of v1–v8 and the old Wor
 ## To decide
 - Promote `/vnext` to `/` (move into `app/page.tsx`, drop `noindex`) or keep v8 and port pieces.
 - Inner pages (/v7/about etc.) still use the v7 look; the vnext header and footer link to them.
+
+## 2026-12-29
+The user said /vnext is not wanted as the live version (the first version, app/v8, is the final design). It was briefly pushed to `/` and rolled back (revert commit a387d00). /vnext stays as a separate noindex page. The shared Drive content went into app/v8 instead (see nathealth-v8.md).

@@ -80,15 +80,19 @@ export function Parallax({ src, alt }: { src: string; alt: string }) {
 export function BrandSlider() {
   const [step, setStep] = useState(0);
   const [jump, setJump] = useState(false);
+  const at = useRef(0);
+  at.current = step;
+  // The list is shown twice, so after `media.length` steps the picture is identical to step 0: snap back there (no transition), then carry on.
+  // The earlier version waited with a second timer that its own interval kept cancelling, so the track ran off the end and the row went blank.
   useEffect(() => {
-    const id = setInterval(() => setStep((s) => s + 1), 2000);
+    const id = setInterval(() => {
+      if (at.current >= media.length) {
+        setJump(true); setStep(0);
+        requestAnimationFrame(() => requestAnimationFrame(() => { setJump(false); setStep(1); }));
+      } else setStep((s) => s + 1);
+    }, 2000);
     return () => clearInterval(id);
   }, []);
-  useEffect(() => {
-    if (step < media.length) return;
-    const t = setTimeout(() => { setJump(true); setStep(0); requestAnimationFrame(() => requestAnimationFrame(() => setJump(false))); }, 2000);
-    return () => clearTimeout(t);
-  }, [step]);
   return (
     <div className="ez-brand-viewport">
       <div className="ez-brand-track" style={{ transform: `translateX(calc(${-step} * (100% + 30px) / var(--per)))`, transition: jump ? "none" : "transform 2s ease" }}>
@@ -108,7 +112,7 @@ export function Footer() {
     <footer className="ez-footer" id="contact" style={{ backgroundImage: `url(${art("audience")})` }}>
       <div className="ez-container ez-footer-grid">
         <Wow delay={0.2}>
-          <Link href="/" className="ez-footer-logo"><img src="/images/nathealth-logo.webp" alt="NATHEALTH, Healthcare Federation of India" /></Link>
+          <Link href="/" className="ez-footer-logo"><img src="/images/nathealth-logo.webp" alt="NATHEALTH, Healthcare Federation of India" width={830} height={190} /></Link>
           <p className="ez-footer-text">A credible and unified voice of the healthcare ecosystem, working to improve access and quality of healthcare in India.</p>
           <div className="ez-footer-social">{social.map(({ Icon, href, label }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}><Icon size={15} /></a>)}</div>
         </Wow>
@@ -191,10 +195,10 @@ export function Breadcrumb({ title, img = "stage" }: { title: string; img?: Para
 
 // Page frame for every /v7 page: preloader, cursor, header, newsletter CTA and footer.
 // inner: the template's inner-page header (see-through over the banner, thin line below) instead of the home page's white pill header
-export function V7Frame({ children, cta = true, inner = false, home, topbar, className = "" }: { children: React.ReactNode; cta?: boolean; inner?: boolean; home?: string; topbar?: boolean; className?: string }) {
+export function V7Frame({ children, cta = true, inner = false, home, topbar, onePage = false, className = "" }: { children: React.ReactNode; cta?: boolean; inner?: boolean; home?: string; topbar?: boolean; onePage?: boolean; className?: string }) {
   useSmoothWheel();
   return (
-    <Shell className={`v5-violet v7${inner ? " v7-inner" : ""}${className ? ` ${className}` : ""}`} preloaderLogo={SUMMIT_LOGO} header={(sticky) => <SiteHeader inner={inner} sticky={sticky} home={home} topbar={topbar} />} footer={<Footer />}>
+    <Shell className={`v5-violet v7${inner ? " v7-inner" : ""}${className ? ` ${className}` : ""}`} preloaderLogo={SUMMIT_LOGO} header={(sticky) => <SiteHeader inner={inner} sticky={sticky} home={home} topbar={topbar} onePage={onePage} />} footer={<Footer />}>
       {children}
       {cta && <Cta />}
     </Shell>

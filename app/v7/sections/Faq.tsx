@@ -11,7 +11,7 @@ const MAIL = "secretariat@nathealth.co.in";
 const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
 
 // index-2 "Faq Section2": one answer open at a time, a second click closes it.
-export function Faq() {
+export function Faq({ img }: { img?: string } = {}) {
   const [open, setOpen] = useState(0);
   return (
     <section className="ez-section" id="faq">
@@ -34,7 +34,7 @@ export function Faq() {
           </div>
         </div>
         <div className="ez-faq2-thumb">
-          <ImgReveal src={art("roundtable")} alt="" />
+          <ImgReveal src={img ?? art("roundtable")} alt="" />
           <svg className="ez-faq2-wave" viewBox="0 0 513 176" preserveAspectRatio="none" aria-hidden>
             <defs><linearGradient id="ez-wave" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#1E3A8A" /><stop offset=".6" stopColor="#2563EB" /></linearGradient></defs>
             <path fill="url(#ez-wave)" opacity=".88" d="M0 6C70 -8 150 8 220 42C310 86 410 130 513 140V176H0Z" />

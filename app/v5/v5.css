@@ -44,7 +44,9 @@
 .v5-link:hover { color: var(--theme); }
 
 /* Preloader */
-.v5-preloader { position: fixed; inset: 0; z-index: 999999; background: #fff; display: flex; align-items: center; justify-content: center; }
+.v5-preloader { position: fixed; inset: 0; z-index: 999999; background: #fff; display: flex; align-items: center; justify-content: center; animation: v5-preloader-out .5s ease 3s forwards; }
+/* safety net (2026-12-30): if the script is slow or stalls (dev server recompiling, DevTools open), the loader still leaves after 3 s and never blocks the page */
+@keyframes v5-preloader-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 /* template preloader: 180px ring (thin navy track, thicker theme arc, 2s turn) around the centred logo */
 .v5-spinner-wrap { position: relative; width: 180px; height: 180px; }
 .v5-spinner { position: absolute; inset: 0; border-radius: 100%; border: 2px solid var(--header); border-top: 3px solid var(--theme); animation: v5-spin 2s linear infinite; }
