@@ -62,7 +62,7 @@
 
 .v8-modal { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 24px; background: rgba(0,8,40,.88); }
 .v8-modal-box { position: relative; width: min(1100px, 100%); }
-.v8-modal-box video { display: block; width: 100%; max-height: 80vh; border-radius: 16px; background: #000; }
+.v8-modal-box video { display: block; width: 100%; max-height: 80vh; max-height: 80dvh; border-radius: 16px; background: #000; }
 .v8-modal-close { position: absolute; top: -52px; right: 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: none; color: #fff; cursor: pointer; }
 .v8-modal-close:hover { background: var(--accent); border-color: var(--accent); }
 
@@ -218,7 +218,7 @@
 
 /* the video pop-up */
 /* the videos are vertical (1080×1920), so the pop-up is a tall 9:16 frame that fits the window height */
-.v8-vbox { width: min(100%, calc((100vh - 210px) * 9 / 16)); }
+.v8-vbox { width: min(100%, calc((100vh - 210px) * 9 / 16)); width: min(100%, calc((100dvh - 210px) * 9 / 16)); } /* dvh: phone browsers' 100vh is taller than the visible page */
 .v8-vbox iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 16px; background: #000; }
 .v8-vname { display: block; margin-top: 16px; color: #fff; text-align: center; font: 600 20px "Bricolage Grotesque", sans-serif; }
 .v8-vname em { display: block; margin-top: 2px; color: rgba(255,255,255,.7); font: 400 14px "DM Sans", sans-serif; font-style: normal; }
@@ -286,7 +286,7 @@
 .v8-shot:hover img, .v8-shot:focus-visible img { transform: scale(1.05); }
 .v8-lb { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 56px 72px; background: rgba(var(--navy), .94); }
 .v8-lb figure { display: grid; gap: 14px; justify-items: center; margin: 0; max-width: 100%; }
-.v8-lb img { max-width: 100%; max-height: calc(100vh - 170px); border-radius: 14px; object-fit: contain; }
+.v8-lb img { max-width: 100%; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); border-radius: 14px; object-fit: contain; }
 .v8-lb figcaption { color: rgba(255,255,255,.8); font-size: 15px; text-align: center; }
 .v8-lb button { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; cursor: pointer; transition: background .3s; }
 .v8-lb button:hover { background: var(--theme); border-color: var(--theme); }
@@ -325,7 +325,7 @@
   .v8-lb-prev, .v8-lb-next { top: auto; bottom: 14px; translate: none; width: 44px; height: 44px; }
   .v8-lb-prev { left: calc(50% - 56px); }
   .v8-lb-next { right: calc(50% - 56px); }
-  .v8-lb img { max-height: calc(100vh - 220px); }
+  .v8-lb img { max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); }
 }
 
 /* About Us photos: dark-backdrop pictures plus a soft shadow, so they stand out from the white section instead of blending into it */
@@ -372,3 +372,20 @@
   .v8 .ez-cta::after { display: none; }
 }
 
+
+/* ---- mobile and tablet audit (2026-12-30) ---- */
+.v8-spk-grid { margin-top: 48px; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  .v8-spk-grid > :last-child:nth-child(3n+1) { grid-column: 2; } /* ten speakers in three columns: centre the last one */
+}
+@media (max-width: 767px) {
+  .v8-spk-grid { margin-top: 32px; }
+  .v8-hero-meta { padding-top: 26px; }
+  .v8 .ez-about-image1 img { aspect-ratio: 4 / 4.8; } /* the first About photo was 630px tall on a phone */
+  .v8 .ez-faq2-support { padding: 20px 12px 2px 22px; }
+  .v8 .ez-faq2-support h3 { font-size: 36px !important; }
+  .v8 .ez-faq2-support a { display: block; font-size: 13px; overflow-wrap: anywhere; }
+  .v8 .ez-footer-bottom .ez-container { padding-right: 76px; } /* room for the back-to-top button */
+  .v7 .v5-top { right: 14px; bottom: 14px; width: 44px; height: 44px; }
+  .v8-media { padding-bottom: 24px; }
+}
